@@ -153,7 +153,7 @@
     <div class="card">
       <h2>התקדמות השיעורים</h2>
       <div class="ring-row">
-        <svg width="88" height="88" viewBox="0 0 88 88" role="img" aria-label="טבעת התקדמות שיעורים">
+        <svg width="88" height="88" viewBox="0 0 88 88" role="img" id="ringImg" aria-label="טבעת התקדמות שיעורים: 0 מתוך 12 הועברו">
           <circle cx="44" cy="44" r="38" fill="none" stroke="#E0E7FF" stroke-width="9"></circle>
           <circle id="ringProg" cx="44" cy="44" r="38" fill="none" stroke="#0F766E" stroke-width="9" stroke-linecap="round" stroke-dasharray="238.7" stroke-dashoffset="238.7" transform="rotate(-90 44 44)"></circle>
         </svg>
@@ -13107,6 +13107,9 @@ module.exports = {
     var done = deliveryLog.delivered.length % (total + 1);
     var shown = Math.min(done, total);
     $('ringText').textContent = shown + '/' + total + ' הועברו';
+    // the ring is role="img": its name carries the value, or a screen reader hears only "ring"
+    var img = $('ringImg');
+    if (img && img.setAttribute) img.setAttribute('aria-label', 'טבעת התקדמות שיעורים: ' + shown + ' מתוך ' + total + ' הועברו');
     var ring = $('ringProg');
     if (ring && ring.setAttribute) ring.setAttribute('stroke-dashoffset', String(238.7 * (1 - shown / total)));
   }
