@@ -82,6 +82,7 @@
   .scholarship-milestones-bar { display:flex; gap:8px; margin:12px 0; flex-wrap:wrap; }
   .scholarship-milestone-checkpoint { flex:1; min-width:60px; padding:6px 8px; border:1px solid var(--line); border-radius:6px; text-align:center; font-size:13px; background:var(--card); color:var(--muted); }
   .scholarship-milestone-checkpoint.reached { background:#e0f2fe; border-color:var(--key); color:var(--key); font-weight:600; }
+  .next-step { margin-top:8px; padding:8px 10px; border-inline-start:4px solid var(--key); background:#F0FDFA; border-radius:8px; }
   table.pc-result { width:100%; border-collapse:collapse; margin-top:8px; font-size:.85rem; } .pc-question { border:1px solid var(--line, #ccc); border-radius:8px; margin:8px 0; }
   table.leaderboard-table { width:100%; border-collapse:collapse; margin-top:8px; font-size:.85rem; }
   table.leaderboard-table th, table.leaderboard-table td { padding:8px 6px; text-align:start; border-bottom:1px solid var(--line); }
@@ -548,6 +549,11 @@
       </div>
       <div class="actions"><button type="button" class="act" id="logSession" aria-describedby="sessionStatus">רשום שיעור</button></div>
       <p class="status" id="sessionStatus" role="status"></p>
+      <!-- Next step (P1): after a lesson is logged, one short prompt says what to do next for this pair. -->
+      <section id="sessionNextStep" class="next-step" aria-live="polite" aria-label="הצעד הבא" hidden>
+        <p id="sessionNextStepText"></p>
+        <button type="button" class="ghost" id="sessionNextStepGo" hidden>למסך היחידות</button>
+      </section>
     </div>
     <!-- Pair challenge: the student and the pupil of one pair answer the same three questions in a subject
          they share and see both results side by side. Local only: nothing is logged or stored. -->
@@ -8828,6 +8834,47 @@ module.exports = { BANK, SIDES, challengeFor, score, compare, summaryHe };
   __registry["pair-challenge"] = module.exports;
 })();
 
+/* ===== src/lib/next-step.js ===== */
+(function () {
+  var module = { exports: {} };
+'use strict';
+// PeerEd - the next step after a lesson is logged. Given how the lesson ended and how many lessons this pair
+// has held so far (attendance), it answers one short Hebrew prompt and which screen to open for it. Pure:
+// no DOM, no clock, no storage, and nothing about who the pair is.
+
+const OUTCOMES = Object.freeze(['held', 'missed', 'cut_short']);
+const SCREENS = Object.freeze(['sessions', 'units']);
+
+function nextStep(input) {
+  const o = input || {};
+  if (OUTCOMES.indexOf(o.outcome) === -1) throw new Error('invalid outcome: expected one of ' + OUTCOMES.join(', '));
+  const held = Number.isInteger(o.heldCount) && o.heldCount > 0 ? o.heldCount : 0;
+  if (o.outcome === 'missed') {
+    return { screen: 'sessions', textHe: 'השיעור לא התקיים. הצעד הבא: לקבוע לזוג מועד חלופי באחת השעות המשותפות ולרשום אותו כאן.' };
+  }
+  if (o.outcome === 'cut_short') {
+    return { screen: 'sessions', textHe: 'השיעור נקטע באמצע. הצעד הבא: להשלים את אותה יחידה בשיעור הבא של הזוג.' };
+  }
+  if (held <= 1) {
+    return { screen: 'sessions', textHe: 'השיעור הראשון של הזוג התקיים! הצעד הבא: לקבוע שיעור שני עוד השבוע כדי לבנות רצף.' };
+  }
+  if (held % 3 === 0) {
+    return { screen: 'units', textHe: held + ' שיעורים התקיימו לזוג. הצעד הבא: לבחור יחידה מאושרת חדשה במסך "יחידות".' };
+  }
+  return { screen: 'sessions', textHe: 'השיעור התקיים (' + held + ' עד עכשיו). הצעד הבא: לקבוע את השיעור הבא באותה שעה משותפת.' };
+}
+
+// How many lessons a pair held, from the attendance entries (pairIndex + status) the sessions screen keeps.
+function heldCountFor(entries, pairIndex) {
+  return (Array.isArray(entries) ? entries : []).filter(function (e) {
+    return e && e.pairIndex === pairIndex && e.status === 'held';
+  }).length;
+}
+
+module.exports = { OUTCOMES, SCREENS, nextStep, heldCountFor };
+  __registry["next-step"] = module.exports;
+})();
+
 /* ===== src/lib/lang-he.js ===== */
 (function () {
   var module = { exports: {} };
@@ -10120,6 +10167,7 @@ module.exports = {
       scheduleLib = __registry.schedule, capacityLib = __registry.capacity,
       reportsLib = __registry.reports, semesterLib = __registry.semester,
       attendance = __registry.attendance, i18n = __registry.i18n,
+      nextStepLib = __registry['next-step'],
       pairChallenge = __registry['pair-challenge'];
   var $ = function (id) { return document.getElementById(id); };
   // Offline PWA registration (stage 12): same-origin http(s) only. On file:// or without the API this
@@ -12728,8 +12776,26 @@ module.exports = {
     var logged = state.log.entries[state.log.entries.length - 1];
     say('sessionStatus', 'נרשם שיעור ' + logged.seq + '. איך הסתיים: ' + (OUTCOME_HE[logged.outcome] || logged.outcome) +
       '. ביומן אין מי לימד את מי - רק אזור, שעה, מקצוע, יחידה ותוצאה.');
+    showNextStep(logged.outcome, Number($('sessionPair').value));
     save('sessionStatus');
   });
+
+  // ---------- next step after a lesson (P1) ----------
+  // What to say comes from next-step.js; the count of held lessons is this pair's attendance entries.
+  function showNextStep(outcome, pairIndex) {
+    var box = $('sessionNextStep');
+    if (!nextStepLib || !box) return;
+    var step = nextStepLib.nextStep({ outcome: outcome, heldCount: nextStepLib.heldCountFor(state.attendance, pairIndex) });
+    $('sessionNextStepText').textContent = step.textHe;
+    $('sessionNextStepGo').hidden = step.screen !== 'units';
+    box.hidden = false;
+  }
+  if ($('sessionNextStepGo')) {
+    $('sessionNextStepGo').addEventListener('click', function () {
+      var unitsTab = $('nav-units');
+      if (unitsTab) unitsTab.click();
+    });
+  }
 
   // ---------- pair challenge (P1) ----------
   // The same pairs as the session form (matchPairs over the roster); questions, scoring and the side-by-side
@@ -12796,6 +12862,7 @@ module.exports = {
       say('pairChallengeStatus', res.summaryHe);
     });
   }
+
 
   var lastScholarshipReportText = '';
   function renderScholarshipReport(report, targetHours) {
