@@ -1,0 +1,3 @@
+# writed is an intentional wrong answer in a grammar question (pair challenge).
+[default.extend-words]
+writed = "writed"
