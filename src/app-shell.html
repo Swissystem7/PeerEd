@@ -82,6 +82,7 @@
   .scholarship-milestones-bar { display:flex; gap:8px; margin:12px 0; flex-wrap:wrap; }
   .scholarship-milestone-checkpoint { flex:1; min-width:60px; padding:6px 8px; border:1px solid var(--line); border-radius:6px; text-align:center; font-size:13px; background:var(--card); color:var(--muted); }
   .scholarship-milestone-checkpoint.reached { background:#e0f2fe; border-color:var(--key); color:var(--key); font-weight:600; }
+  table.pc-result { width:100%; border-collapse:collapse; margin-top:8px; font-size:.85rem; } .pc-question { border:1px solid var(--line, #ccc); border-radius:8px; margin:8px 0; }
   table.leaderboard-table { width:100%; border-collapse:collapse; margin-top:8px; font-size:.85rem; }
   table.leaderboard-table th, table.leaderboard-table td { padding:8px 6px; text-align:start; border-bottom:1px solid var(--line); }
   table.leaderboard-table th { color:var(--muted); font-size:.78rem; font-weight:700; }
@@ -548,6 +549,24 @@
       <div class="actions"><button type="button" class="act" id="logSession" aria-describedby="sessionStatus">רשום שיעור</button></div>
       <p class="status" id="sessionStatus" role="status"></p>
     </div>
+    <!-- Pair challenge: the student and the pupil of one pair answer the same three questions in a subject
+         they share and see both results side by side. Local only: nothing is logged or stored. -->
+    <div class="card" id="pairChallengeCard">
+      <h2 id="pairChallengeHeading">אתגר זוגי</h2>
+      <p class="hint" id="pairChallengeHint">הסטודנט והתלמיד עונים על אותן שלוש שאלות במקצוע משותף, ורואים את התוצאות זו לצד זו.
+        האתגר לא נשמר ולא נרשם ביומן.</p>
+      <div class="row">
+        <div><label for="pairChallengePair">זוג</label>
+          <select id="pairChallengePair" aria-describedby="pairChallengeStatus"></select></div>
+        <div><label for="pairChallengeSubject">מקצוע</label>
+          <select id="pairChallengeSubject" aria-describedby="pairChallengeStatus"></select></div>
+      </div>
+      <div class="actions"><button type="button" class="act" id="pairChallengeStart" aria-describedby="pairChallengeStatus">התחל אתגר</button></div>
+      <section id="pairChallengeQuestions" aria-label="שאלות האתגר הזוגי"></section>
+      <div class="actions"><button type="button" class="act" id="pairChallengeCompare" aria-describedby="pairChallengeStatus" hidden>השווה תוצאות</button></div>
+      <section id="pairChallengeResult" aria-live="polite" aria-label="תוצאות האתגר הזוגי"></section>
+      <p class="status" id="pairChallengeStatus" role="status"></p>
+    </div>
     <div class="card" id="scholarshipReportCard">
       <h2 id="scholarshipReportHeading">דוח שעות מלגה</h2>
       <p class="hint" id="scholarshipReportHint">דוח אנונימי לפי זוגות וסיכום שעות מלגה ומפגשי AI, ללא פרטים מזהים (PII).</p>
@@ -848,7 +867,8 @@
       guideLib = __registry['guide-he'], pwaLib = __registry.pwa, match2Lib = __registry.match2,
       scheduleLib = __registry.schedule, capacityLib = __registry.capacity,
       reportsLib = __registry.reports, semesterLib = __registry.semester,
-      attendance = __registry.attendance, i18n = __registry.i18n;
+      attendance = __registry.attendance, i18n = __registry.i18n,
+      pairChallenge = __registry['pair-challenge'];
   var $ = function (id) { return document.getElementById(id); };
   // Offline PWA registration (stage 12): same-origin http(s) only. On file:// or without the API this
   // is a silent no-op, so the single file keeps working opened from disk. A refused Blob-URL worker is
@@ -3025,6 +3045,7 @@
     }
     renderSessionChoices(pairs);
     updatePairTotalHoursBadge();
+    renderPairChallengeForm(pairs, r);
   }
 
   function sessionRow(e) {
@@ -3457,6 +3478,72 @@
       '. ביומן אין מי לימד את מי - רק אזור, שעה, מקצוע, יחידה ותוצאה.');
     save('sessionStatus');
   });
+
+  // ---------- pair challenge (P1) ----------
+  // The same pairs as the session form (matchPairs over the roster); questions, scoring and the side-by-side
+  // result come from pair-challenge.js. Nothing is stored: the challenge lives only on this screen.
+  var pairChallengeNow = null;
+  function renderPairChallengeForm(pairs, r) {
+    if (!pairChallenge || !$('pairChallengePair')) return;
+    fillSelect('pairChallengePair', pairs.map(function (p, i) { return String(i); }), function (v, i) {
+      var p = pairs[i];
+      return 'זוג ' + (i + 1) + ' · ' + ROLE_HE.student + ' #' + r.students[p.studentIndex].number + ' עם ' +
+        ROLE_HE.pupil + ' #' + r.pupils[p.pupilIndex].number;
+    }, NO_PAIR_HE);
+    if (pairs.length && !pairs[Number($('pairChallengePair').value)]) $('pairChallengePair').value = '0';
+    renderPairChallengeSubjects();
+  }
+  function renderPairChallengeSubjects() {
+    var pair = currentPairs()[Number($('pairChallengePair').value)];
+    var subjects = pair ? pair.sharedSubjects.filter(function (s) { return pairChallenge.BANK[s]; }) : [];
+    fillSelect('pairChallengeSubject', subjects, function (s) { return SUBJECT_HE[s] || s; }, 'אין מקצוע משותף לאתגר');
+    if (subjects.length && subjects.indexOf($('pairChallengeSubject').value) === -1) $('pairChallengeSubject').value = subjects[0];
+    $('pairChallengeStart').disabled = !subjects.length;
+  }
+  function pairChallengeAnswers(side) {
+    return pairChallengeNow.questions.map(function (q, i) { return $('pc-' + side + '-' + i).value; });
+  }
+  if ($('pairChallengePair')) {
+    $('pairChallengePair').addEventListener('change', renderPairChallengeSubjects);
+    $('pairChallengeStart').addEventListener('click', function () {
+      var subject = $('pairChallengeSubject').value;
+      pairChallengeNow = pairChallenge.challengeFor(subject);
+      $('pairChallengeResult').innerHTML = '';
+      if (!pairChallengeNow) {
+        $('pairChallengeQuestions').innerHTML = '';
+        $('pairChallengeCompare').hidden = true;
+        say('pairChallengeStatus', 'אין זוג עם מקצוע משותף לאתגר. הזוגות נגזרים מהרשימה במסך "אנשים".', true);
+        return;
+      }
+      $('pairChallengeQuestions').innerHTML = pairChallengeNow.questions.map(function (q, i) {
+        var opts = '<option value="">בחר תשובה</option>' + q.options.map(function (o, k) {
+          return '<option value="' + k + '">' + esc(o) + '</option>';
+        }).join('');
+        return '<fieldset class="pc-question"><legend>שאלה ' + (i + 1) + ': ' + esc(q.prompt) + '</legend>' +
+          pairChallenge.SIDES.map(function (side) {
+            var id = 'pc-' + side + '-' + i;
+            return '<label for="' + id + '">' + esc(ROLE_HE[side]) + '</label><select id="' + id + '">' + opts + '</select>';
+          }).join('') + '</fieldset>';
+      }).join('');
+      $('pairChallengeCompare').hidden = false;
+      say('pairChallengeStatus', 'האתגר מוכן: ' + pairChallengeNow.questions.length + ' שאלות ב' +
+        (SUBJECT_HE[subject] || subject) + '. כל אחד בוחר תשובה, ואז "השווה תוצאות".');
+    });
+    $('pairChallengeCompare').addEventListener('click', function () {
+      if (!pairChallengeNow) return;
+      var res = pairChallenge.compare(pairChallengeNow, pairChallengeAnswers('student'), pairChallengeAnswers('pupil'));
+      var mark = function (ok) { return ok ? '✓ נכון' : '✗ לא נכון'; };
+      $('pairChallengeResult').innerHTML = '<table class="pc-result"><caption>תוצאות זו לצד זו</caption>' +
+        '<thead><tr><th scope="col">שאלה</th><th scope="col">' + esc(ROLE_HE.student) + '</th><th scope="col">' +
+        esc(ROLE_HE.pupil) + '</th><th scope="col">התשובה הנכונה</th></tr></thead><tbody>' +
+        res.rows.map(function (row) {
+          return '<tr><th scope="row">' + row.n + '</th><td>' + mark(row.student) + '</td><td>' + mark(row.pupil) +
+            '</td><td>' + esc(row.answer) + '</td></tr>';
+        }).join('') + '</tbody><tfoot><tr><th scope="row">סה"כ</th><td>' + res.student.correct + '/' + res.student.total +
+        '</td><td>' + res.pupil.correct + '/' + res.pupil.total + '</td><td></td></tr></tfoot></table>';
+      say('pairChallengeStatus', res.summaryHe);
+    });
+  }
 
   var lastScholarshipReportText = '';
   function renderScholarshipReport(report, targetHours) {
