@@ -300,6 +300,13 @@ function revokeParentConsent(profile) {
   return setParentConsent(profile, false);
 }
 
+// One more free hour, for someone who agreed to move by an hour (the class map). The hours they had stay.
+function addHour(profile, slot) {
+  assertProfileObject(profile);
+  const input = withoutRetentionStamp(profile);
+  return makeProfile(Object.assign(input, { availability: (input.availability || []).concat([slot]) }));
+}
+
 function checkBlocked(profile, userId) {
   assertPeerUserId(userId);
   assertProfileObject(profile);
@@ -438,6 +445,7 @@ module.exports = {
   setParentConsent,
   grantParentConsent,
   revokeParentConsent,
+  addHour,
   checkBlocked,
   blockUser,
   reportEvent,

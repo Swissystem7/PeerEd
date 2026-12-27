@@ -56,7 +56,7 @@ test('session history: filters narrow the list, a status edit is saved and survi
     page.on('pageerror', (e) => errors.push(String(e)));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (route) => route.fulfill({ status: 204, body: '' }));
-    await page.goto(origin + '/app.html');
+    await page.goto(origin + '/app.html#people');
     const saved = store.serialize({ people: [], queue: emptyQueue(), log: emptyLog(), attendance: RECORDS });
     await page.evaluate(([k, v]) => localStorage.setItem(k, v), [store.DEFAULT_KEY, saved]);
     await page.reload();
