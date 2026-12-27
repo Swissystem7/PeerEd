@@ -29,7 +29,7 @@ test('contactLink: email, https link, issue-form fallback, or nothing', () => {
 
 // Since 28.9 the public contact channel for all his apps is his Google Form
 // "משוב על האפליקציות", with the app field pre-filled as PeerEd (an exact option of the form).
-const OWNER_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSdT8YduNx-VWKM3bWGUJdiSj4Sw9D-EA6R6c-oYVYCQmOVXxQ/viewform?usp=pp_url&entry.368039752=PeerEd';
+const OWNER_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSelVq7RR2cvFw06kFtNe7pUvoGRJqYlQ6C0TjcxQQQxOmAgNg/viewform?usp=pp_url&hl=iw&entry.1082034994=PeerEd';
 
 test('the shipped config: CONTACT is the owner\'s Google Form; the fallback is this repo\'s issue form', () => {
   assert.equal(contact.CONTACT, OWNER_FORM);

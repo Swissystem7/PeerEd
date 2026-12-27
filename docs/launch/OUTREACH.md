@@ -21,13 +21,13 @@
 אני אבירן, סטודנט באפקה. בניתי כלי חינמי שעוזר לרכז לשבץ חונכים לחניכים לפי אזור, שעות פנויות ומקצוע. הכלי מוצא כמה שיותר זוגות, מסביר למה מי שנשאר בלי זוג לא שובץ, ומוריד את הזוגות לקובץ CSV.
 הוא רץ בדפדפן, בלי שרת, ולא מקבל שם, טלפון או ת"ז. עובדים עם מספרים מהרשימה שלכם.
 בקשה אחת: 10 דקות הדגמה, בזום או בטלפון, עם מי שמשבץ אצלכם, ולשמוע אם זה היה חוסך זמן בשיבוץ השנה. אם זה לא רלוונטי, זה בסדר גמור.
-לתיאום או למשוב: https://docs.google.com/forms/d/e/1FAIpQLSdT8YduNx-VWKM3bWGUJdiSj4Sw9D-EA6R6c-oYVYCQmOVXxQ/viewform?usp=pp_url&entry.368039752=PeerEd
+לתיאום או למשוב: https://docs.google.com/forms/d/e/1FAIpQLSelVq7RR2cvFw06kFtNe7pUvoGRJqYlQ6C0TjcxQQQxOmAgNg/viewform?usp=pp_url&hl=iw&entry.1082034994=PeerEd
 תודה,
 אבירן
 
 ## נוסח 2 — וואטסאפ או לינקדאין
 היי, אני אבירן, סטודנט באפקה. בניתי כלי חינמי לשיבוץ חונכים לחניכים לפי אזור, שעות ומקצוע, בלי שום מידע אישי (רק מספרים מהרשימה). הוא מראה גם למה מי שנשאר בלי זוג לא שובץ. יש לך 10 דקות שאראה לך? אם לא רלוונטי, הכול טוב.
-https://docs.google.com/forms/d/e/1FAIpQLSdT8YduNx-VWKM3bWGUJdiSj4Sw9D-EA6R6c-oYVYCQmOVXxQ/viewform?usp=pp_url&entry.368039752=PeerEd
+https://docs.google.com/forms/d/e/1FAIpQLSelVq7RR2cvFw06kFtNe7pUvoGRJqYlQ6C0TjcxQQQxOmAgNg/viewform?usp=pp_url&hl=iw&entry.1082034994=PeerEd
 
 ## סדר שליחה מומלץ
 1. פר"ח מרכז, אחריי! ועיריית הרצליה — טיוטות Gmail מוכנות בחשבון של הבעלים מ-28.9 (נוסח 1, עם פתיח מותאם; נושא "כלי שיבוץ חינמי לחונכים/למלגאים — בלי מידע אישי"). רק לקרוא וללחוץ "שלח".
