@@ -35,6 +35,6 @@
 דבר אחד: **10 דקות הדגמה** (זום או טלפון) עם מי שמשבץ אצלכם, ותשובה כנה: האם זה היה חוסך לכם זמן בשיבוץ השנה.
 
 ## יצירת קשר ומשוב
-[טופס "משוב על האפליקציות" (PeerEd ממולא מראש)](https://docs.google.com/forms/d/e/1FAIpQLSdT8YduNx-VWKM3bWGUJdiSj4Sw9D-EA6R6c-oYVYCQmOVXxQ/viewform?usp=pp_url&entry.368039752=PeerEd)
+[טופס "משוב על האפליקציות" (PeerEd ממולא מראש)](https://docs.google.com/forms/d/e/1FAIpQLSelVq7RR2cvFw06kFtNe7pUvoGRJqYlQ6C0TjcxQQQxOmAgNg/viewform?usp=pp_url&hl=iw&entry.1082034994=PeerEd)
 
 אבירן
