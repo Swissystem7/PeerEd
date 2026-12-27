@@ -58,9 +58,10 @@ class El {
     this.nodes = [];
     if (this.tag === 'select') this.typed = undefined;
     let top = this;
-    for (const [, close, open, attrs, single, text] of this.html.replace(/<!--[\s\S]*?-->/g, '').matchAll(/<\/([\w-]+)>|<([\w-]+)((?:\s+[\w:-]+(?:=(?:"[^"]*"|'[^']*'))?)*)\s*(\/?)>|([^<]+)/g)) {
+    for (const [, close, open, attrs, single, text] of this.html.matchAll(/<!--[\s\S]*?-->|<\/([\w-]+)>|<([\w-]+)((?:\s+[\w:-]+(?:=(?:"[^"]*"|'[^']*'))?)*)\s*(\/?)>|([^<]+)/g)) {
       if (text) { top.nodes.push(plain(text)); continue; }
       if (close) { assert.equal(close, top.tag, 'tags close in order'); top = top.parent; continue; }
+      if (!open) continue; // a comment
       const el = new El(open, top);
       for (const a of attrs.matchAll(/([\w:-]+)(?:=(?:"([^"]*)"|'([^']*)'))?/g)) el.attrs[a[1]] = plain(a[2] ?? a[3] ?? '');
       el.checked = 'checked' in el.attrs;
@@ -107,7 +108,7 @@ class El {
 function openClass(opts) {
   const o = { hash: '', store: {}, width: 390, calm: false, ...opts };
   const html = fs.readFileSync(path.join(ROOT, 'app.html'), 'utf8');
-  const body = /<body[^>]*>([\s\S]*?)<script>/.exec(html)[1];
+  const body = html.slice(html.indexOf('>', html.indexOf('<body')) + 1, html.indexOf('<script>'));
   const doc = new El('#document');
   doc.width = o.width;
   doc.documentElement = new El('html', doc);
@@ -147,7 +148,7 @@ function openClass(opts) {
     URL: { createObjectURL: (b) => { downloads.push(b.text); return 'blob:test'; }, revokeObjectURL() {} }
   };
   vm.createContext(ctx);
-  for (const [, code] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) vm.runInContext(code, ctx);
+  html.split('<script>').slice(1).forEach((part) => vm.runInContext(part.split('</script>')[0], ctx));
 
   const $ = (id) => { const el = doc.getElementById(id); assert.ok(el, 'no element #' + id); return el; };
   return Object.assign($, {
