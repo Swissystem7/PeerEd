@@ -39,6 +39,7 @@ const ACCEPTED_FIELDS = Object.freeze([
 	"queue",
 	"log",
 	"attendance",
+	"across",
 ]);
 const INVALID_STATE_ERROR = 'invalid stored state';
 const INVALID_STORED_PERSON_PREFIX = 'invalid stored person';
@@ -196,6 +197,28 @@ function storedPerson(person, at) {
 	}
 }
 
+// The pairs from two regions the coordinator accepted on the class map: two list positions each, and no
+// other key, so nothing can ride in on them. They are written only when there are any, so a document
+// without them is the same bytes as before.
+function loadAcross(list, people) {
+	if (list === undefined) return [];
+	const bad = new Error(`${INVALID_STATE_ERROR}: across`);
+	if (!Array.isArray(list)) throw bad;
+	return list.map((pair) => {
+		if (pair === null || typeof pair !== "object" || Array.isArray(pair)) throw bad;
+		if (Object.keys(pair).some((k) => k !== "student" && k !== "pupil"))
+			throw new Error(PERSONAL_DATA_ERROR);
+		if (
+			!Number.isInteger(pair.student) ||
+			!Number.isInteger(pair.pupil) ||
+			people[pair.student]?.role !== "student" ||
+			people[pair.pupil]?.role !== "pupil"
+		)
+			throw bad;
+		return Object.freeze({ student: pair.student, pupil: pair.pupil });
+	});
+}
+
 // Re-validate a plain document (parsed JSON) into a frozen state. Order matters: the queue is rebuilt
 // first because the log's rows are checked against it.
 function fromDocument(doc) {
@@ -220,11 +243,13 @@ function fromDocument(doc) {
 	const attendance = deserializeAttendance(
 		doc.attendance === undefined ? [] : doc.attendance,
 	);
+	const across = loadAcross(doc.across, people);
 	return Object.freeze({
 		people: Object.freeze(people),
 		queue: queue,
 		log: log,
 		attendance: attendance,
+		...(across.length ? { across: Object.freeze(across) } : {}),
 	});
 }
 
@@ -258,6 +283,7 @@ function serialize(state) {
 		queue: state.queue,
 		log: state.log,
 		attendance: attendance,
+		...(state.across?.length ? { across: loadAcross(state.across, people) } : {}),
 	});
 }
 

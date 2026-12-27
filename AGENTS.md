@@ -15,7 +15,7 @@ Install, lint, build, and test commands below are taken from `package.json` and 
 |---|---|---|
 | Install | none defined | There are no `dependencies`, no `devDependencies`, and **no lockfile**. `npm install` is not a required step; `npm ci` fails by design. Node 18 or newer is required (`node:test`). Optional local tools are invoked via `npx` in other scripts (knip, size-limit, Playwright). |
 | Lint | none defined | There is no lint script and no `biome.json` or `@biomejs/biome`. Related existing checks (not a lint runner): `npm run check:html`, `npm run check:a11y-static`, `npm run check:i18n`, `npm run check:deadcode`, `npm run check:size`, `npm run doctor`. |
-| Build | `npm run build` | Runs `node scripts/build-app.js` and regenerates `app.html` from `src/app-shell.html` + `src/lib/*.js`. After source changes, commit the regenerated `app.html`. Related: `npm run build:check` (fails if `app.html` is stale), `npm run check:build` (rebuild, then fail if `git diff` shows `app.html` changed). |
+| Build | `npm run build` | Runs `node scripts/build-app.js` and regenerates `app.html` from `src/app-shell.html` + `src/lib/*.js` + `src/class-home.css` + `src/fonts/`. After source changes, commit the regenerated `app.html`. Related: `npm run build:check` (fails if `app.html` is stale), `npm run check:build` (rebuild, then fail if `git diff` shows `app.html` changed). |
 | Test | `npm test` | Runs `node --test` (the whole suite). Other existing scripts: `npm run test:e2e` (Chromium checks in `e2e/`; needs Playwright installed locally, otherwise skipped per README). |
 
 Before opening a PR, run every lint, build, and test command that exists in the table above.

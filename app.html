@@ -7,11 +7,11 @@
 <title>PeerEd</title>
 <link rel="icon" href="data:,">
 <style>
-  :root { --bg:#F7F5FF; --card:#FFFFFF; --line:#6D6A8F; --ink:#1E1B4B; --muted:#475569;
-          --key:#0F766E; --warm:#9A3412; --bad:#B91C1C; --ok:#15803D; --hero:#0F766E; --hero2:#4338CA; --emg:#9A3412; }
+  :root { --bg:#fff7dc; --card:#fffdf6; --line:#7d6c45; --ink:#12372a; --muted:#475569;
+          --key:#0F766E; --warm:#9A3412; --bad:#B91C1C; --ok:#0f6b4b; --hero:#164a37; --act:#c9184f; --emg:#9A3412; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   body { margin:0; background:var(--bg); color:var(--ink);
-         font-family:Rubik,Assistant,Arial,"Segoe UI",sans-serif; min-height:100vh;
+         font-family:Assistant,Arial,"Segoe UI",sans-serif; min-height:100vh;
          padding-bottom:calc(78px + env(safe-area-inset-bottom, 0px)); }
   /* viewport-fit=cover lets the page draw under the notch and the home indicator, so the fixed tab bar
      and the content above it add the safe-area insets; without them the tabs sit under the iPhone home
@@ -22,7 +22,7 @@
           padding-right:max(14px, env(safe-area-inset-right, 0px)); }
   header h1 { font-size:1.5rem; margin:4px 0 2px; letter-spacing:-.01em; }
   header p { color:var(--muted); font-size:.85rem; line-height:1.6; margin:0; }
-  nav { position:fixed; bottom:calc(10px + env(safe-area-inset-bottom, 0px)); left:16px; right:16px; display:flex; background:#FFFFFF; border:1px solid var(--line); border-radius:999px; box-shadow:0 10px 30px rgba(49,46,129,.15);
+  nav { position:fixed; bottom:calc(10px + env(safe-area-inset-bottom, 0px)); left:16px; right:16px; display:flex; background:#FFFFFF; border:1px solid var(--line); border-radius:999px; box-shadow:0 10px 30px rgba(122,74,31,.25);
         border-top:1px solid var(--line); z-index:20;
         padding-bottom:env(safe-area-inset-bottom, 0px);
         padding-left:env(safe-area-inset-left, 0px); padding-right:env(safe-area-inset-right, 0px); }
@@ -41,13 +41,13 @@
                             background:#FFFFFF; color:var(--ink); font:inherit; font-size:1rem; }
   textarea { min-height:110px; resize:vertical; font-size:.92rem; }
   .row { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:9px; }
-  button.act { background:var(--key); background-image:linear-gradient(90deg,#0F766E,#4338CA); color:#FFFFFF; min-height:48px; border:0; border-radius:9px; padding:11px 15px; font:inherit; font-weight:700; cursor:pointer; }
-  button.ghost { background:#EEF2FF; color:var(--ink); border:1px solid var(--line); border-radius:9px;
+  button.act { background:var(--act); color:#FFFFFF; min-height:48px; border:0; border-radius:9px; padding:11px 15px; font:inherit; font-weight:700; cursor:pointer; }
+  button.ghost { background:#fff3cf; color:var(--ink); border:1px solid var(--line); border-radius:9px;
                  padding:9px 13px; min-height:44px; font:inherit; cursor:pointer; }
   button.small { padding:5px 9px; font-size:.76rem; }
   .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:11px; }
   .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:5px; }
-  .chip { background:#F1F5F9; border:1px solid var(--line); color:var(--muted); min-height:44px; border-radius:999px;
+  .chip { background:#fffaf0; border:1px solid var(--line); color:var(--muted); min-height:44px; border-radius:999px;
           padding:6px 11px; font:inherit; font-size:.8rem; cursor:pointer; }
   .chip[aria-pressed="true"] { background:rgba(15,118,110,.16); border-color:var(--key); color:var(--ink); }
   .grid-hours { display:grid; grid-template-columns:auto repeat(7,1fr); gap:3px; margin-top:6px;
@@ -56,11 +56,11 @@
   .grid-hours button { background:#FFFFFF; border:1px solid var(--line); border-radius:5px; padding:6px 0; min-height:44px;
                        cursor:pointer; color:transparent; font-size:.6rem; }
   .grid-hours button[aria-pressed="true"] { background:var(--key); border-color:var(--key); color:#FFFFFF; }
-  .item { border:1px solid var(--line); border-radius:18px; padding:11px; margin-top:9px; background:#F8FAFC; }
+  .item { border:1px solid var(--line); border-radius:8px; padding:11px; margin-top:9px; background:#fffaf0; }
   .item b { display:block; font-size:.96rem; margin-bottom:3px; }
   .item .meta { color:var(--muted); font-size:.78rem; line-height:1.55; }
   .pair { border-inline-start:3px solid var(--ok); }
-  .pill { background:#EEF2FF; border-radius:999px; padding:2px 9px; font-size:.72rem; color:var(--muted); }
+  .pill { background:#f6ecd0; border-radius:999px; padding:2px 9px; font-size:.72rem; color:var(--muted); }
   .status-tag { display:inline-block; font-weight:normal; margin-inline-start:6px; vertical-align:middle; }
   .status { min-height:1.2em; color:var(--ok); font-size:.84rem; margin-top:8px; line-height:1.5; }
   .status.bad { color:var(--bad); }
@@ -94,16 +94,16 @@
   a { color:var(--key); }
   .flag { background:rgba(185,28,28,.08); border:1px solid rgba(185,28,28,.3); color:var(--bad);
           border-radius:8px; padding:8px 10px; font-size:.82rem; margin-top:7px; line-height:1.5; }
-  .hero { background:var(--hero); background-image:linear-gradient(180deg,#0F766E 0,#4338CA 100%); border-radius:24px; padding:20px; color:#FFFFFF; margin:12px 0; }
+  .hero { background:var(--hero); border-bottom:9px solid #c17f45; border-radius:8px; padding:20px; color:#FFFFFF; margin:12px 0; }
   .hero.emergency { background:var(--emg); background-image:linear-gradient(180deg,#C2410C 0,#9A3412 78%,#F7F5FF 100%); }
   .hero h2 { font-size:1.55rem; margin:0 0 6px; line-height:1.2; }
   .hero p { color:#FFFFFF; font-size:.92rem; line-height:1.6; margin:0; }
   .mode-toggle { display:flex; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.33); border-radius:999px; padding:4px; gap:4px; margin-top:14px; }
   .mode-toggle button { flex:1; min-height:44px; border:0; border-radius:999px; background:transparent; color:#FFFFFF; font:inherit; font-weight:700; cursor:pointer; transition:transform .25s; }
-  .mode-toggle button[aria-pressed="true"] { background:#FFFFFF; color:var(--ink); box-shadow:0 4px 12px rgba(30,27,75,.2); }
+  .mode-toggle button[aria-pressed="true"] { background:#FFFFFF; color:var(--ink); box-shadow:0 4px 12px rgba(60,35,0,.2); }
   .emg-banner { background:#FFEDD5; color:var(--emg); border-radius:14px; padding:10px 12px; font-size:.88rem; line-height:1.6; margin:12px 0; font-weight:700; }
   .action-grid { display:grid; gap:12px; margin:12px 0; }
-  .action-card { background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:24px; padding:16px; font:inherit; font-size:1.05rem; font-weight:700; cursor:pointer; min-height:56px; text-align:start; box-shadow:0 8px 24px rgba(49,46,129,.10); }
+  .action-card { background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:16px; font:inherit; font-size:1.05rem; font-weight:700; cursor:pointer; min-height:56px; text-align:start; }
   .ring-row { display:flex; align-items:center; gap:14px; }
   .ring-num { color:var(--ink); font-weight:700; }
   /* Glass cards (Figma v2): the solid white above is the fallback; where backdrop-filter
@@ -130,10 +130,185 @@
   details.advanced summary { color:var(--ink); font-weight:700; cursor:pointer; min-height:44px; padding:10px 0; }
   @media (prefers-reduced-motion: reduce) { * { transition:none; } }
 </style>
+<style>
+/* The class map (src/lib/class-home.js), scoped to .kl, and the look the screens behind it share with it.
+   It comes after the shell's own stylesheet, whose rules for plain elements (nav, header, label, input ...)
+   are set back here. Nothing in it loads anything: the drawings are inline SVG. */
+.kl{--ink:#12372a;--board:#164a37;--floor:#ffe08a;--floor2:#f9d06b;--st:#0f6b4b;--pu:#c9184f;--paper:#fffdf6;--mute:#4e6458;--wood:#c17f45;--wood2:#9a5f2e;--line:#d9cfae;
+--disp:"Suez One","Assistant",Arial,serif;
+min-height:100vh;display:flex;flex-direction:column;background:var(--floor);color:var(--ink);font:500 16px/1.4 "Assistant",Arial,sans-serif;overflow-x:clip}
+body.kl-on{padding-bottom:0;background:#12372a}
+.kl *{min-width:0}
+.kl :is(h1,h2,p,ul,ol){margin:0;padding:0;letter-spacing:0}.kl :is(ul,ol){list-style:none}.kl a{color:inherit}.kl :is(button,input){font:inherit;color:inherit}.kl button{cursor:pointer}.kl [hidden]{display:none!important}
+.kl :is(h1,h2){font-family:var(--disp);font-weight:400}
+.kl :is(a,button,input):focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+.kl :is(h1,.sheet):focus{outline:none}
+.kl .board :focus-visible,.kl footer :focus-visible{outline-color:#ffd23f}
+.kl .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* the board */
+.kl .board{background:var(--board);color:#f6fbe9;border-bottom:9px solid var(--wood);box-shadow:0 3px 0 var(--wood2);position:relative;z-index:5;padding-top:env(safe-area-inset-top,0px)}
+.kl .bar{display:flex;justify-content:space-between;align-items:center;padding:4px 16px 0}
+.kl .logo{font:400 24px/1 var(--disp);text-decoration:none;min-height:44px;display:flex;align-items:center}.kl .logo i{font-style:normal;color:#ffd23f}
+.kl .bar nav{position:static;display:flex;background:none;border:0;border-radius:0;box-shadow:none;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.kl .bar nav a{min-height:44px;display:grid;place-items:center;padding:0 12px;text-decoration:none;font-weight:700;font-size:17px}.kl .bar nav a:last-child{margin-inline-end:-12px}.kl .bar nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px;text-decoration-color:#ffd23f}
+.kl .chalk{padding:2px 16px 13px}.kl .chalk h1{font-size:clamp(35px,10vw,46px);line-height:1.05}.kl .chalk p{color:inherit;font-size:17px;line-height:1.4;font-weight:600;margin-top:3px}
+.kl .chalk em{display:inline-block;font-style:normal;font-size:14px;line-height:1.5;font-weight:700;color:#ffd23f;border:1.5px solid;border-radius:6px;padding:0 7px;margin-inline-start:4px}
+.kl .note{background:#fde7ed;color:#7d0f32;padding:12px 16px;font-weight:600}.kl .note p{max-width:1000px;margin:auto}.kl .note a{display:block;max-width:1000px;margin:auto;font-weight:800;padding:10px 0 4px}
+/* the week */
+.kl .week{display:flex;gap:5px;padding:12px 12px 4px;align-items:stretch}
+.kl .week button{border:0;background:rgba(255,255,255,.62);border-radius:9px;min-height:46px;flex:1 1 0;font-weight:800;font-size:16px;line-height:1;padding:7px 2px 3px}.kl .week button:first-child{flex:1.9 1 0;font-size:15px;padding:3px}
+.kl .week i{display:block;font-style:normal;color:var(--pu);font-size:17px;line-height:.7;letter-spacing:-1px;height:11px;margin-top:2px}
+.kl .week button[aria-pressed=true]{background:var(--ink);color:#fff}.kl .week button[aria-pressed=true] i{color:#ffd23f}
+.kl .week .re{flex:1.9 1 0;background:var(--pu);color:#fff;display:flex;align-items:center;justify-content:center;gap:5px;padding:3px}.kl .re svg{width:19px;flex:none;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:520px){.kl .week.full .re svg{display:none}}
+/* Cyrillic words are longer */
+:lang(ru) .kl .week .re{font-size:14.5px}:lang(ru) .kl .re svg{display:none}
+/* the floor */
+.kl .floor{position:relative;isolation:isolate;max-width:1240px;margin:auto;overflow:hidden}
+.kl #klView-class,.kl #klView-more{background:repeating-linear-gradient(90deg,transparent 0 76px,rgba(154,95,46,.1) 76px 78px),linear-gradient(var(--floor),var(--floor2));padding-bottom:16px}
+.kl .pp{position:absolute;border:0;background:none;padding:0;transform:translateX(-50%);transition:left .85s cubic-bezier(.45,.05,.35,1),top .85s cubic-bezier(.45,.05,.35,1),opacity .25s}
+.kl .pp>svg{display:block;width:100%;height:100%;overflow:visible}
+.kl .still .pp,.kl .still .desk,.kl .still.floor .pp,.kl .still.floor .desk{transition:none;animation:none}
+.kl .pupil>svg{transform:scale(.94);transform-origin:50% 100%}.kl .pupil.sit>svg{transform-origin:50% 60%}
+.kl .pp.sit .legs{visibility:hidden}
+.kl .pp.sit .hd{animation:kl-nod 3.6s ease-in-out infinite;transform-origin:40px 52px}.kl .pp:nth-child(3n) .hd{animation-delay:-1.3s!important}.kl .pp:nth-child(2n) .hd{animation-delay:-2.4s!important}
+.kl .many .pp.sit .hd{animation:none}
+@keyframes kl-nod{0%,60%,100%{transform:none}70%{transform:rotate(4deg)}80%{transform:rotate(-2deg)}}
+.kl .walk>svg{animation:kl-bob .22s linear 4 alternate}.kl .walk .l1{animation:kl-leg .22s linear 4 alternate}.kl .walk .l2{animation:kl-leg .22s linear 4 alternate-reverse}
+@keyframes kl-bob{to{translate:0 -5px}}@keyframes kl-leg{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+.kl .why{position:absolute;left:50%;top:-13px;margin-left:8px;width:29px;height:29px;border-radius:50% 50% 50% 4px;background:#fff;display:none;place-items:center}.kl .pp.wait .why{display:grid}.kl .why svg{width:19px;fill:none;stroke:var(--pu);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.kl .pp.pick .why{background:var(--pu)}.kl .pp.pick .why svg{stroke:#fff}.kl .pp.pick>svg{animation:kl-hop .5s ease-out}
+.kl .hop .hd{animation:kl-hop .45s ease-out .85s 2!important}@keyframes kl-hop{40%{transform:translateY(-12px)}}
+.kl .desk{position:absolute;transform:translateX(-50%);border:0;padding:calc(9px*var(--k)) 8px calc(6px*var(--k));background:linear-gradient(var(--wood) 0 calc(8px*var(--k)),var(--paper) calc(8px*var(--k)));border-radius:4px 4px 3px 3px;box-shadow:0 5px 0 rgba(122,74,31,.38);text-align:center;transition:opacity .25s;height:calc(58px*var(--k))}
+.kl .desk.new{animation:kl-pop .5s cubic-bezier(.2,1.5,.4,1)}@keyframes kl-pop{from{transform:translateX(-50%) translateY(16px) scale(.8);opacity:0}}
+.kl .desk b{display:block;font:400 calc(18px*var(--k)) / 1.25 var(--disp);white-space:nowrap}.kl .desk small{display:block;font-size:calc(14px*min(var(--k),1.15));font-weight:700;line-height:1.1;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kl .desk .ob{position:absolute;left:50%;top:calc(-34px*var(--k));width:calc(40px*var(--k));transform:translateX(-50%)}.kl .ob svg{display:block;width:100%}
+.kl .desk.far{background:linear-gradient(var(--pu) 0 calc(8px*var(--k)),var(--paper) calc(8px*var(--k)))}
+.kl .desk.free{background:linear-gradient(var(--wood) 0 calc(8px*var(--k)),#fff3c9 calc(8px*var(--k)))}.kl .desk.free small{color:var(--pu);font-size:15.5px;text-decoration:underline;text-underline-offset:3px;line-height:1.25}
+.kl .pp.off{opacity:.22}.kl .desk.off{background:linear-gradient(#ddb776 0 calc(8px*var(--k)),#fbe7ae calc(8px*var(--k)));box-shadow:none;color:#6a5926}.kl .desk.off small{color:#6a5926}.kl .desk.off .ob{opacity:.3}
+.kl .counter{position:absolute;inset-inline:0;background:linear-gradient(var(--wood) 0 9px,var(--board) 9px);color:#f6fbe9;padding:14px 16px 0;display:flex;justify-content:space-between;align-items:baseline;gap:10px;transition:opacity .3s;pointer-events:none}
+.kl .counter.off{opacity:0}.kl .counter b{font:400 19px/1.2 var(--disp);white-space:nowrap}.kl .counter small{font-size:14.5px;font-weight:600}
+/* why someone waits */
+.kl .sheet{position:fixed;inset-inline:0;bottom:0;z-index:30;background:var(--paper);border-radius:20px 20px 0 0;box-shadow:0 -8px 40px rgba(60,35,0,.35);padding:18px 16px calc(20px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:84px 1fr;gap:14px;animation:kl-up .28s ease-out}
+@keyframes kl-up{from{transform:translateY(40%);opacity:0}}
+.kl .sheet .who svg{display:block;width:84px;margin-top:-52px}.kl .sheet h2{font-size:26px;line-height:1.1}.kl .fx{color:var(--mute);font-weight:600;margin-top:2px}.kl .sheet .fx{margin-top:2px;padding-inline-end:36px}.kl .sheet .rs{font-size:18px;font-weight:600;margin:8px 0 14px}
+.kl :is(.go,.gh){display:block;width:100%;min-height:52px;border-radius:12px;border:0;background:var(--pu);color:#fff;font-weight:800;font-size:17.5px;padding:8px 14px;line-height:1.2}.kl .gh{background:none;border:2px solid var(--ink);color:var(--ink);margin-top:8px}
+.kl .x{position:absolute;inset-inline-end:8px;top:8px;width:44px;height:44px;border:0;background:none;font-size:30px;line-height:1}
+/* one desk, and someone new */
+.kl .stage{background:repeating-linear-gradient(90deg,transparent 0 76px,rgba(154,95,46,.1) 76px 78px),linear-gradient(var(--floor),var(--floor2));overflow:hidden;position:relative}
+.kl .duo{position:relative;max-width:440px;height:274px;margin:auto}
+.kl .big{position:absolute;width:146px;top:62px}.kl .big>svg{display:block;width:100%}.kl .big.a{right:12%}.kl .big.b{left:12%}.kl .big .legs{visibility:hidden}.kl .big.act .hd{animation:kl-nod 1.8s infinite;transform-origin:40px 52px}
+.kl .big u{position:absolute;z-index:3;bottom:calc(100% - 13px);left:50%;transform:translateX(-50%);background:#fff;border-radius:14px;padding:7px 12px;font-weight:800;font-size:16px;text-decoration:none;white-space:nowrap;animation:kl-pop2 .3s cubic-bezier(.2,1.5,.4,1)}.kl .big u::after{content:"";position:absolute;top:100%;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:#fff}
+@keyframes kl-pop2{from{scale:.4;opacity:0}}
+.kl .big u.ok{background:#1b7a50;color:#fff}.kl .big u.ok::after{border-top-color:#1b7a50}.kl .big u.no{background:var(--pu);color:#fff}.kl .big u.no::after{border-top-color:var(--pu)}
+.kl .think{display:flex;gap:4px}.kl .think i{width:8px;height:8px;border-radius:50%;background:var(--ink);animation:kl-dot 1s infinite alternate}.kl .think i:nth-child(2){animation-delay:.2s}.kl .think i:nth-child(3){animation-delay:.4s}@keyframes kl-dot{to{opacity:.2}}
+.kl .bdesk{position:absolute;bottom:0;inset-inline:16px;height:72px;background:linear-gradient(var(--wood) 0 14px,var(--paper) 14px);border-radius:6px 6px 0 0;padding:26px 14px 0}.kl .bdesk .ob{position:absolute;width:76px;left:50%;margin-left:-38px;top:-64px}
+.kl .bdesk p{display:flex;justify-content:space-around}.kl .bdesk b{font-weight:800;font-size:17px}.kl .sa{color:var(--st)}.kl .sb{color:var(--pu)}
+.kl .work{background:var(--paper);padding:16px 16px 26px}
+.kl .paper{max-width:560px;margin:auto}
+.kl .tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.kl :is(.tabs,.ends,.regs) button{border:2px solid var(--ink);background:none;border-radius:99px;min-height:44px;padding:4px 16px;font-weight:700}.kl :is(.tabs,.ends,.regs) [aria-pressed=true]{background:var(--ink);color:#fff}
+.kl .turn{display:flex;justify-content:space-between;font-weight:700;font-size:17px}.kl .turn span{color:var(--mute);font-weight:600}.kl .turn b.a{color:var(--st)}.kl .turn b.b{color:var(--pu)}
+.kl .paper h2{font-size:26px;line-height:1.2;margin:6px 0 14px}
+.kl .ans{display:grid;grid-template-columns:1fr 1fr;gap:9px}.kl .ans button{min-height:60px;border:2px solid var(--ink);border-radius:12px;background:#fff;font-weight:800;font-size:19px;padding:6px 10px;display:flex;align-items:center;justify-content:center;gap:7px;color:var(--ink)}.kl .ans .right{background:#1b7a50;border-color:#1b7a50;color:#fff}
+.kl .ans i{font-style:normal;font-size:14px;width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--st);color:#fff;box-shadow:0 0 0 2px #fff}.kl .ans i.sb{background:var(--pu)}
+.kl .paper .go{margin-top:12px}.kl .back{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:8px;font-weight:700;text-underline-offset:4px}
+.kl :is(.un,.lk){display:block;margin:10px auto 0;min-height:44px;border:0;background:none;padding:4px 10px;font-weight:700;text-decoration:underline;text-underline-offset:4px}.kl .un{color:var(--pu)}
+.kl .cmp li{display:grid;grid-template-columns:1fr 44px 44px;gap:8px;align-items:center;padding:9px 0;border-bottom:2px solid var(--line)}.kl .cmp li>span b{display:block;font-weight:800;font-size:17px}.kl .cmp i{position:relative;font-style:normal;font-weight:800;text-align:center;font-size:17px}.kl .cmp .mis{background:#fde7ed;border-radius:8px;padding:6px 0}.kl .cmp em{font-style:normal;background:#ffd23f;border-radius:5px;padding:0 7px;font-weight:800;font-size:14px;margin-inline-end:7px}
+.kl .cmp+.turn{margin:16px 0 8px}.kl .ends{display:flex;gap:8px;flex-wrap:wrap}.kl .nx{margin-top:12px;font-weight:700;font-size:17px;background:#e3f1df;padding:12px 14px;border-radius:12px}.kl .nb{margin-top:10px;font-weight:600;font-size:15px;color:var(--mute)}
+.kl .solo{position:relative;height:178px;max-width:440px;margin:auto}.kl .solo .big{width:118px;top:4px;right:auto;left:50%;transform:translateX(-50%)}.kl .solo .big .legs{visibility:visible}
+.kl .hold{position:absolute;inset:16px 14px auto;display:flex;flex-wrap:wrap;justify-content:space-between;row-gap:8px;pointer-events:none}.kl .hold li{width:52px;animation:kl-pop2 .3s}.kl .hold li:nth-child(2n+1){margin-inline-end:calc(100% - 104px - 2px)}
+.kl .form{max-width:none}.kl .form>*{max-width:560px;margin-inline:auto}.kl .form h2{font-size:22px;margin-top:16px;margin-bottom:6px}.kl .form>.nb{text-align:center}
+.kl .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kl .two button{min-height:52px;border:2px solid;border-radius:12px;background:none;font-weight:800;font-size:17px}.kl .two .student{color:var(--st)}.kl .two .pupil{color:var(--pu)}.kl .two .student[aria-pressed=true]{background:var(--st);color:#fff}.kl .two .pupil[aria-pressed=true]{background:var(--pu);color:#fff}
+.kl .subs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kl .subs button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 2px 7px;font-weight:700;font-size:15px;min-height:84px}.kl .subs svg{display:block;width:44px;margin:0 auto 3px}.kl .subs [aria-pressed=true]{border-color:var(--ink);background:#ffe9a6;box-shadow:inset 0 0 0 1px var(--ink)}
+.kl .wk{border-collapse:separate;border-spacing:5px;width:100%;table-layout:fixed;margin-inline:auto}.kl .wk th{font-weight:700;font-size:15px}.kl .wk td button{width:100%;height:44px;border:2px solid var(--line);background:#fff;border-radius:9px;display:grid;place-items:center;padding:0}.kl .wk svg{width:22px;fill:none;stroke:#ffd23f;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}.kl .wk td button[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}.kl .wk [aria-pressed=true] svg{visibility:visible}
+.kl .regs{display:flex;flex-wrap:wrap;gap:8px}
+.kl .ok{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;margin-top:16px;min-height:44px;color:inherit}.kl .big .ok{margin:0}.kl .ok input{width:26px;height:26px;min-height:0;flex:none;margin:0;padding:0;accent-color:var(--pu)}.kl .ok small{font-weight:600;font-size:14.5px;color:var(--mute);margin-inline-start:10px}
+.kl .err{color:var(--pu);font-weight:800;min-height:1.5em;margin-top:8px}
+/* everything else: each kind of work is a desk with something on it */
+.kl .shelves{max-width:1200px;margin:auto;padding:0 16px 10px;display:grid;gap:4px 28px}
+.kl .shelf{position:relative;padding-top:58px;align-self:start}
+.kl .shelf .on{position:absolute;inset-inline-end:22px;top:12px;height:48px;display:flex;align-items:flex-end;overflow:hidden}.kl .shelf .on svg{display:block;width:52px;margin-bottom:-1px}
+.kl .shelf.people .on{top:0;height:60px}.kl .shelf.people .on svg{width:58px;align-self:flex-start;margin:4px -2px 0}
+.kl .shelf h2{font-size:24px;line-height:1.1;position:absolute;top:26px;inset-inline-start:4px}
+.kl .shelf ul{background:linear-gradient(var(--wood) 0 9px,var(--paper) 9px);border-radius:5px 5px 4px 4px;box-shadow:0 5px 0 rgba(122,74,31,.38);padding:9px 0 0}
+.kl .shelf li+li{border-top:2px solid #efe6c9}
+.kl .shelf li a{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 9px;min-height:50px;align-content:center;padding:7px 14px;text-decoration:none}.kl .shelf li b{font-weight:800;font-size:17.5px}.kl .shelf li small{font-size:15px;font-weight:600;color:var(--mute)}
+.kl .shelf li a:hover b,.kl .shelf li a:focus-visible b{text-decoration:underline;text-underline-offset:4px}
+.kl main{flex:1;display:flex;flex-direction:column}.kl main>section{width:100%;flex:1}
+.kl footer{padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#e9f2dd;font-size:15px}.kl footer>*{max-width:1200px;margin-inline:auto}.kl footer p+p{margin-top:6px;color:#bcd0bd}
+.kl .langs{display:flex;gap:4px;margin-top:8px}.kl .langs button{min-height:44px;border:0;background:none;padding:4px 10px;font-weight:700;color:#bcd0bd}.kl .langs button:first-child{margin-inline-start:-10px}.kl .langs [aria-pressed=true]{color:#fff;text-decoration:underline;text-decoration-color:#ffd23f;text-decoration-thickness:3px;text-underline-offset:6px}
+@media(min-width:700px){
+ .kl .board{display:flex;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 36px 12px;gap:34px}.kl .bar{display:contents}.kl .bar nav{order:3;margin-inline-start:auto;gap:6px}.kl .bar nav a{font-size:18px}.kl .logo{font-size:30px}
+ .kl .chalk{order:2;padding:0;display:flex;align-items:baseline;gap:20px}.kl .chalk h1{font-size:50px;white-space:nowrap}.kl .chalk p{font-size:20px}
+ .kl .week{max-width:760px;margin:auto;padding-top:14px}
+ .kl .counter{padding-inline:28px;border-radius:6px 6px 0 0;justify-content:center;gap:18px}.kl .counter b{font-size:23px}.kl .counter small{font-size:17px}
+ .kl .sheet{inset-inline:auto;left:50%;transform:translateX(-50%);width:520px;bottom:24px;border-radius:20px;padding-bottom:20px}@keyframes kl-up{from{transform:translate(-50%,30px);opacity:0}}
+ .kl :is(#klView-seat,#klView-add):not([hidden]){display:grid;grid-template-columns:1.12fr 1fr;min-height:calc(100vh - 92px)}
+ .kl .stage{display:grid;align-items:end}.kl .duo{width:100%;max-width:640px;height:560px;margin:auto auto 0}.kl .big{width:290px;top:96px}.kl .big.a{right:7%}.kl .big.b{left:7%}.kl .bdesk{height:150px;padding-top:54px}.kl .bdesk .ob{width:120px;margin-left:-60px;top:-102px}.kl .bdesk b{font-size:23px}.kl .big u{font-size:21px}
+ .kl .work{padding:34px 44px;align-content:center}.kl .paper{margin:0;align-self:center}.kl .work:not(.form){display:grid}.kl .paper h2{font-size:34px}
+ .kl .form>*{margin-inline:0;max-width:600px}.kl .form h2{margin-top:12px}.kl .form>.nb{text-align:start}.kl .solo{width:100%;height:600px;max-width:640px;margin:auto auto 0}.kl .solo .big{width:320px;top:40px}.kl .hold{inset:60px 30px auto}.kl .hold li{width:104px}.kl .hold li:nth-child(2n+1){margin-inline-end:calc(100% - 210px)}.kl .subs{grid-template-columns:repeat(5,1fr)}
+ .kl .shelves{grid-template-columns:1fr 1fr;padding:8px 36px 24px;gap:18px 32px}
+}
+@media(min-width:700px) and (max-width:1040px){.kl .chalk{display:block}.kl .chalk h1{font-size:40px}.kl .chalk p{font-size:17px;margin-top:0}}
+@media(min-width:1080px){.kl .shelves{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){.kl *{animation:none!important;transition:none!important}}
+
+/* the screens behind the map: the same wood and paper, and a tab bar at the bottom of the page */
+#klass:has(#klMain[hidden]){min-height:0}
+#klass:has(#klMain[hidden]) .board{padding-block:calc(4px + env(safe-area-inset-top,0px)) 6px}
+#tools>header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#tools .toclass{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px}
+#tools h2{font-family:"Suez One","Assistant",Arial,serif;font-weight:400;font-size:1.3rem}
+#tools :is(.card,.action-card){background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--line)}#tools .card{border-top:7px solid #c17f45;border-radius:6px;margin:14px 0;box-shadow:none}
+#tools :is(.hint,label,.item .meta,.banner,.pill,.tl-min,.tl-dot,.grid-hours,.chip,.scholarship-milestone-checkpoint){font-size:.875rem}
+#tools label.check{font-size:.95rem}
+#tools .btn{min-height:44px;border:1px solid var(--line);border-radius:9px;background:#fff3cf;color:var(--ink);font:inherit;padding:9px 13px;cursor:pointer}
+#tools .scholarship-progress-track{background:#e8dcb6}
+#tools .hero h2{font-size:1.7rem}
+#toolTabs{position:fixed;inset-inline:0;bottom:0;z-index:20;display:flex;overflow-x:auto;background:#164a37;border-top:7px solid #c17f45;padding:0 4px env(safe-area-inset-bottom,0px)}
+#toolTabs[hidden]{display:none}
+#toolTabs button{flex:1 0 auto;min-height:52px;border:0;background:none;color:#f6fbe9;font:inherit;font-weight:700;font-size:.94rem;padding:4px 6px;cursor:pointer}
+#toolTabs button[aria-selected="true"]{text-decoration:underline;text-decoration-color:#ffd23f;text-decoration-thickness:3px;text-underline-offset:7px}
+#toolTabs button:focus-visible{outline:3px solid #ffd23f;outline-offset:-5px}
+@media print{.kl .board,#toolTabs{display:none}}
+</style>
 </head>
-<body>
-<main class="wrap">
+<body class="kl-on">
+<!-- ============ the class map: the opening screen (src/lib/class-home.js, src/class-home.css) ============
+     Everything under #tools is one tap away through "עוד"; when the map cannot start, #tools opens instead. -->
+<div class="kl" id="klass">
+  <header class="board">
+    <div class="bar"><a class="logo" href="#class" dir="ltr">Peer<i>Ed</i></a>
+      <nav id="klNav" aria-label="ראשי"><a href="#class" id="klNavClass">הכיתה</a><a href="#add" id="klNavAdd">להוסיף</a><a href="#more" id="klNavMore">עוד</a></nav></div>
+    <div class="chalk" id="klChalk"><h1 id="klTitle" tabindex="-1">מי לומד עם מי</h1><p><span id="klSub" aria-live="polite"></span> <em id="klExample" hidden>דוגמה</em></p></div>
+  </header>
+  <main id="klMain">
+    <div class="note" id="klNote" role="alert" hidden><p id="klNoteText"></p><a href="#people" id="klNoteLink">לרשימת המשתתפים</a></div>
+    <section id="klView-class" aria-labelledby="klTitle">
+      <div class="week" id="klWeek" role="group" aria-label="באיזה יום"></div>
+      <div class="floor" id="klFloor"><div class="counter off" id="klCounter"></div></div>
+    </section>
+    <section id="klView-seat" aria-labelledby="klTitle" hidden>
+      <div class="stage" id="klStage"></div>
+      <div class="work"><div class="paper" id="klPaper"></div></div>
+    </section>
+    <section id="klView-add" aria-labelledby="klTitle" hidden>
+      <div class="stage" id="klAddStage"></div>
+      <form class="work form" id="klForm"></form>
+    </section>
+    <section id="klView-more" aria-labelledby="klTitle" hidden><div class="shelves" id="klMore"></div></section>
+  </main>
+  <div class="sheet" id="klSheet" role="dialog" aria-labelledby="klWho" tabindex="-1" hidden></div>
+  <footer id="klEnd">
+    <p><b id="klPromise">בלי שם, בלי טלפון, בלי מייל.</b> <span id="klKept"></span></p>
+    <p id="klFoot"></p>
+    <div class="langs" id="klLangs" role="group" aria-label="שפה"><button type="button" data-lang="he" lang="he"><bdi>עברית</bdi></button><button type="button" data-lang="ar" lang="ar"><bdi>العربية</bdi></button><button type="button" data-lang="ru" lang="ru"><bdi>Русский</bdi></button></div>
+  </footer>
+</div>
+
+<main class="wrap" id="tools" hidden>
   <header>
+    <a class="toclass" href="#class" id="klBackHome">חזרה לכיתה</a>
     <h1>PeerEd</h1>
     <p>מחבר סטודנטים לתלמידי תיכון לפי אזור, זמינות ומקצוע. בלי שם, בלי טלפון, בלי מייל.</p>
     <label for="langSelect">שפה</label>
@@ -156,7 +331,7 @@
       <h2>התקדמות השיעורים</h2>
       <div class="ring-row">
         <svg width="88" height="88" viewBox="0 0 88 88" role="img" id="ringImg" aria-label="טבעת התקדמות שיעורים: 0 מתוך 12 הועברו">
-          <circle cx="44" cy="44" r="38" fill="none" stroke="#E0E7FF" stroke-width="9"></circle>
+          <circle cx="44" cy="44" r="38" fill="none" stroke="#efe6c9" stroke-width="9"></circle>
           <circle id="ringProg" cx="44" cy="44" r="38" fill="none" stroke="#0F766E" stroke-width="9" stroke-linecap="round" stroke-dasharray="238.7" stroke-dashoffset="238.7" transform="rotate(-90 44 44)"></circle>
         </svg>
         <span class="ring-num" id="ringText">0/12 הועברו</span>
@@ -372,7 +547,7 @@
     </div>
     <div class="card">
       <h2>לוח וקיבולת</h2>
-      <p class="hint">בונה לוח מהזוגות של השידוך המתקדם, בודק התנגשויות, מציע עד 3 חלופות, ומתריע כשיש יותר ביקוש מהיצע.</p>
+      <p class="hint">בונה לוח מהזוגות של השידוך המתקדם, ואם לא חישבתם אותו, מהזוגות שבמפת הכיתה. בודק התנגשויות, מציע עד 3 חלופות, ומתריע כשיש יותר ביקוש מהיצע.</p>
       <div class="actions"><button type="button" class="act" id="runSchedule" aria-describedby="scheduleStatus">בנה לוח</button></div>
       <p class="status" id="scheduleStatus" role="status"></p>
       <section id="scheduleOut" aria-live="polite" aria-label="לוח, התנגשויות וקיבולת"></section>
@@ -838,7 +1013,7 @@
   </section>
 </main>
 
-<div role="tablist" aria-label="ניווט">
+<div role="tablist" id="toolTabs" aria-label="ניווט" hidden>
   <button role="tab" type="button" id="nav-people" aria-controls="tab-people" aria-selected="true" tabindex="0">אנשים</button>
   <button role="tab" type="button" id="nav-match" aria-controls="tab-match" aria-selected="false" tabindex="-1">שידוך</button>
   <button role="tab" type="button" id="nav-text" aria-controls="tab-text" aria-selected="false" tabindex="-1">פרטיות</button>
@@ -1931,6 +2106,13 @@ function revokeParentConsent(profile) {
   return setParentConsent(profile, false);
 }
 
+// One more free hour, for someone who agreed to move by an hour (the class map). The hours they had stay.
+function addHour(profile, slot) {
+  assertProfileObject(profile);
+  const input = withoutRetentionStamp(profile);
+  return makeProfile(Object.assign(input, { availability: (input.availability || []).concat([slot]) }));
+}
+
 function checkBlocked(profile, userId) {
   assertPeerUserId(userId);
   assertProfileObject(profile);
@@ -2069,6 +2251,7 @@ module.exports = {
   setParentConsent,
   grantParentConsent,
   revokeParentConsent,
+  addHour,
   checkBlocked,
   blockUser,
   reportEvent,
@@ -8944,7 +9127,173 @@ module.exports = Object.freeze({
   'match.aiOnlyFilter': 'התאמת AI בלבד', 'match.aiOnlyEmpty': 'אין שידוכים עם חפיפת AI',
   matchAiOnlyFilter: 'התאמת AI בלבד', matchAiOnlyEmpty: 'אין שידוכים עם חפיפת AI',
   'people.missingAiFilter': 'ללא נושאי AI',
-  peopleMissingAiFilter: 'ללא נושאי AI'
+  peopleMissingAiFilter: 'ללא נושאי AI',
+  // the class map, the opening screen (class-home.js); {n}, {who} and the like are filled in there
+  'cls.nav': 'ראשי',
+  'cls.class': 'הכיתה',
+  'cls.add': 'להוסיף',
+  'cls.more': 'עוד',
+  'cls.title': 'מי לומד עם מי',
+  'cls.looking': '{n} בחדר. מחפשים אזור, שעה ומקצוע משותפים',
+  'cls.desks0': 'עוד אין זוג',
+  'cls.desks1': 'זוג אחד יושב ללמוד',
+  'cls.desks': '{n} זוגות יושבים ללמוד',
+  'cls.wait0': '. לכולם יש זוג',
+  'cls.wait1': ', אחד עוד מחכה',
+  'cls.wait': ', {n} עוד מחכים',
+  'cls.example': 'דוגמה',
+  'cls.exampleFoot': 'קבוצה לדוגמה. אף אחד כאן אינו אדם אמיתי.',
+  'cls.listFoot': 'המספר של כל אחד הוא המקום שלו ברשימת המשתתפים. את השמות שומרים אצלכם.',
+  'cls.promise': 'בלי שם, בלי טלפון, בלי מייל.',
+  'cls.kept': 'על כל אחד נשמרים רק תפקיד, אזור, שעות ומקצועות, רמה ונושאי AI אם בחרתם, ועל תלמיד גם אם יש אישור הורה.',
+  'cls.lang': 'שפה',
+  'cls.week': 'באיזה יום',
+  'cls.all': 'כל השבוע',
+  'cls.again': 'לשבץ',
+  'cls.day': 'יום {day}, {n} שולחנות',
+  'cls.waitTitle': 'מחכים לזוג',
+  'cls.waitHint': 'לחצו על מישהו כדי לראות למה',
+  'cls.noneTitle': 'אף אחד לא מחכה',
+  'cls.noneHint': 'אפשר להוסיף עוד סטודנט או תלמיד',
+  'cls.freeDesk': 'שולחן פנוי',
+  'cls.waits': '{who}, מחכה לזוג',
+  'cls.desk': '{a} ו{b}, {subject}, {slot}',
+  'cls.student': 'סטודנט',
+  'cls.pupil': 'תלמיד',
+  'cls.markStudent': 'ס',
+  'cls.markPupil': 'ת',
+  'cls.slot': 'יום {day} ב־{h}:00',
+  'cls.more2': 'ועוד {n}',
+  'cls.SUN': 'ראשון',
+  'cls.MON': 'שני',
+  'cls.TUE': 'שלישי',
+  'cls.WED': 'רביעי',
+  'cls.THU': 'חמישי',
+  'cls.FRI': 'שישי',
+  'cls.SAT': 'שבת',
+  'cls.SUN1': 'א׳',
+  'cls.MON1': 'ב׳',
+  'cls.TUE1': 'ג׳',
+  'cls.WED1': 'ד׳',
+  'cls.THU1': 'ה׳',
+  'cls.FRI1': 'ו׳',
+  'cls.SAT1': 'ש׳',
+  'cls.why.consent.pupil': 'חסר אישור הורה. בלי אישור לא נכנסים לשיבוץ.',
+  'cls.why.consent.student': 'לתלמידים באזור עוד אין אישור הורה.',
+  'cls.why.region.pupil': 'אין באזור אף סטודנט.',
+  'cls.why.region.student': 'אין באזור אף תלמיד.',
+  'cls.why.hour.pupil': 'אף סטודנט באזור לא פנוי באותה שעה.',
+  'cls.why.hour.student': 'אף תלמיד באזור לא פנוי באותה שעה.',
+  'cls.why.hour.gated': 'אף תלמיד באזור עם אישור הורה לא פנוי באותה שעה.',
+  'cls.why.subject.pupil': 'לאף סטודנט באזור אין מקצוע משותף.',
+  'cls.why.subject.student': 'לאף תלמיד באזור אין מקצוע משותף.',
+  'cls.why.subject.gated': 'לאף תלמיד באזור עם אישור הורה אין מקצוע משותף.',
+  'cls.why.together': 'מי שפנוי באותה שעה לא חולק מקצוע, ולהפך.',
+  'cls.why.taken': 'כל מי שמתאים כבר יושב עם מישהו אחר.',
+  'cls.needs': '{who} מתאים, ומחכה רק לאישור הורה.',
+  'cls.oneHour': 'חסרה רק שעה אחת.',
+  'cls.farNote': 'באזור אחר יש התאמה, והשיעורים בטקסט, אז המרחק לא מפריע.',
+  'cls.consent': 'התקבל אישור הורה',
+  'cls.consentFor': 'התקבל אישור ל{who}',
+  'cls.shift': 'להזיז לשעה {h}:00 וללמוד עם {who}',
+  'cls.far': 'לשבץ עם {who} {from}',
+  'cls.from.NORTH': 'מהצפון',
+  'cls.from.HAIFA': 'מחיפה',
+  'cls.from.CENTER': 'מהמרכז',
+  'cls.from.TEL_AVIV': 'מתל אביב',
+  'cls.from.JERUSALEM': 'מירושלים',
+  'cls.from.SOUTH': 'מהדרום',
+  'cls.findStudent': 'להוסיף סטודנט מתאים',
+  'cls.findPupil': 'להוסיף תלמיד מתאים',
+  'cls.close': 'לסגור',
+  'cls.notice': 'לרשימת המשתתפים',
+  'cls.shared': 'מקצוע משותף',
+  'cls.turnStudent': 'תור הסטודנט',
+  'cls.turnPupil': 'תור התלמיד',
+  'cls.question': 'שאלה {i} מתוך {n}',
+  'cls.haveAnswer': 'יש לי תשובה',
+  'cls.bothRight': 'שניכם צדקתם',
+  'cls.talk': 'על זה כדאי לדבר',
+  'cls.next': 'לשאלה הבאה',
+  'cls.result': 'מה יצא לנו',
+  'cls.workOn': 'על זה עובדים היום',
+  'cls.knewAll': 'שניכם ידעתם הכול',
+  'cls.together': 'יחד',
+  'cls.right': 'נכון',
+  'cls.wrong': 'לא נכון',
+  'cls.ended': 'איך נגמר השיעור?',
+  'cls.held': 'התקיים',
+  'cls.cut_short': 'נקטע',
+  'cls.missed': 'לא התקיים',
+  'cls.log': 'לרשום ביומן השיעורים',
+  'cls.logAcross': 'זה זוג משני אזורים. יומן השיעורים רושם רק זוג מאותו אזור.',
+  'cls.logExample': 'זה שיעור לדוגמה, והוא לא נרשם.',
+  'cls.unseat': 'לבטל את השיבוץ בין האזורים',
+  'cls.back': 'חזרה לכיתה',
+  'cls.newStudent': 'סטודנט חדש',
+  'cls.newPupil': 'תלמיד חדש',
+  'cls.addSub': 'בוחרים מה, מתי ואיפה. שם לא צריך',
+  'cls.role': 'תפקיד',
+  'cls.roleStudent': 'סטודנט מלמד',
+  'cls.rolePupil': 'תלמיד לומד',
+  'cls.what': 'מה',
+  'cls.when': 'מתי',
+  'cls.where': 'איפה',
+  'cls.morning': 'בוקר',
+  'cls.noon': 'צהריים',
+  'cls.afternoon': 'אחה״צ',
+  'cls.consentNote': 'נשמר רק כן או לא',
+  'cls.errSubject': 'חסר מקצוע אחד לפחות.',
+  'cls.errHour': 'חסרה שעה אחת לפחות.',
+  'cls.also': 'גם {slots}',
+  'cls.submit': 'להכניס לכיתה',
+  'cls.fullForm': 'שעה מדויקת, סוף שבוע, רמה ונושאי AI',
+  'cls.replaces': 'הראשון שתוסיפו יחליף את הקבוצה לדוגמה.',
+  'cls.moreSub': 'כל הכלים, לפי מה שצריך עכשיו',
+  'cls.m.people': 'אנשים',
+  'cls.m.list': 'רשימת המשתתפים',
+  'cls.m.list2': 'אישור הורה, סינון ומחיקה',
+  'cls.m.full': 'הוספה עם כל הפרטים',
+  'cls.m.import': 'ייבוא רשימה מוכנה',
+  'cls.m.import2': 'מודבקת כ־JSON או CSV, בלי שמות',
+  'cls.m.match': 'שיבוץ',
+  'cls.m.pairs': 'הזוגות ומי נשאר לבד',
+  'cls.m.pairs2': 'עם הסיבות וקובץ להורדה',
+  'cls.m.match2': 'שידוך מתקדם',
+  'cls.m.match22': 'ציון והסבר לכל זוג, ונעילת זוגות',
+  'cls.m.gaps': 'שעות שחסרים בהן סטודנטים',
+  'cls.m.backup': 'הצעות גיבוי',
+  'cls.m.schedule': 'לוח וקיבולת',
+  'cls.m.city': 'סיכום לרשות',
+  'cls.m.lessons': 'שיעורים',
+  'cls.m.today': 'השיעור של היום',
+  'cls.m.today2': 'וכמה שיעורים כבר עברו',
+  'cls.m.log': 'רישום שיעור',
+  'cls.m.log2': 'וסיכום של כל היומן',
+  'cls.m.history': 'היסטוריית מפגשים',
+  'cls.m.hours': 'שעות למלגה',
+  'cls.m.units': 'יחידות לימוד',
+  'cls.m.units2': 'הגשה ואישור',
+  'cls.m.emergency': 'חירום',
+  'cls.m.mode': 'מעבר למצב חירום',
+  'cls.m.mode2': 'שיעורים קצרים, גם בלי חיבור',
+  'cls.m.groups': 'קבוצות לפי מקום',
+  'cls.m.groups2': 'ספירות וגילים בלבד',
+  'cls.m.reports': 'דוחות ומעקב',
+  'cls.m.report': 'דוח לתקופה',
+  'cls.m.report2': 'שבוע, חודש או סמסטר, CSV ו־ICS',
+  'cls.m.dropout': 'זוגות שעלולים לפרוש',
+  'cls.m.balance': 'מאזן בין אזורים',
+  'cls.m.contest': 'תחרות כלים',
+  'cls.m.trends': 'מגמות בין מחזורים',
+  'cls.m.pilot': 'מוכנות לפיילוט',
+  'cls.m.pilot2': 'וכלי AI חינמיים לפי נושא',
+  'cls.m.help': 'עזרה ופרטיות',
+  'cls.m.guide': 'מדריך לרכז',
+  'cls.m.privacy': 'בדיקת טקסט לפני ששומרים',
+  'cls.m.privacy2': 'מוצאת שם פרטי קשר ומילים פוגעות',
+  'cls.m.wipe': 'מחיקה מהמכשיר הזה',
+  'cls.m.contact': 'משוב ושאלות'
 });
   __registry["lang-he"] = module.exports;
 })();
@@ -9017,7 +9366,173 @@ module.exports = Object.freeze({
   'match.aiOnlyFilter': 'تطابق الذكاء الاصطناعي فقط', 'match.aiOnlyEmpty': 'لا توجد مطابقات بتطابق الذكاء الاصطناعي',
   matchAiOnlyFilter: 'تطابق الذكاء الاصطناعي فقط', matchAiOnlyEmpty: 'لا توجد مطابقات بتطابق الذكاء الاصطناعي',
   'people.missingAiFilter': 'بدون مواضيع ذكاء اصطناعي',
-  peopleMissingAiFilter: 'بدون مواضيع ذكاء اصطناعي'
+  peopleMissingAiFilter: 'بدون مواضيع ذكاء اصطناعي',
+  // the class map, the opening screen (class-home.js); {n}, {who} and the like are filled in there
+  'cls.nav': 'الرئيسية',
+  'cls.class': 'الصف',
+  'cls.add': 'إضافة',
+  'cls.more': 'المزيد',
+  'cls.title': 'من يتعلم مع من',
+  'cls.looking': '{n} في الغرفة. نبحث عن منطقة وساعة وموضوع مشترك',
+  'cls.desks0': 'لا يوجد زوج بعد',
+  'cls.desks1': 'زوج واحد يتعلم',
+  'cls.desks': 'أزواج يتعلمون: {n}',
+  'cls.wait0': '. للجميع زوج',
+  'cls.wait1': '، وواحد ينتظر',
+  'cls.wait': '، ينتظرون: {n}',
+  'cls.example': 'مثال',
+  'cls.exampleFoot': 'مجموعة للمثال. لا أحد هنا شخص حقيقي.',
+  'cls.listFoot': 'رقم كل شخص هو مكانه في قائمة المشاركين. الأسماء تبقى عندكم.',
+  'cls.promise': 'بلا اسم، بلا هاتف، بلا بريد.',
+  'cls.kept': 'يُحفظ عن كل شخص فقط الدور والمنطقة والساعات والمواضيع، والمستوى ومواضيع الذكاء الاصطناعي إن اخترتم، وعن التلميذ أيضًا هل توجد موافقة أهل.',
+  'cls.lang': 'اللغة',
+  'cls.week': 'في أي يوم',
+  'cls.all': 'كل الأسبوع',
+  'cls.again': 'توزيع',
+  'cls.day': '{day}، طاولات: {n}',
+  'cls.waitTitle': 'ينتظرون زوجًا',
+  'cls.waitHint': 'اضغطوا على شخص لمعرفة السبب',
+  'cls.noneTitle': 'لا أحد ينتظر',
+  'cls.noneHint': 'يمكن إضافة طالب أو تلميذ آخر',
+  'cls.freeDesk': 'طاولة فارغة',
+  'cls.waits': '{who}، ينتظر زوجًا',
+  'cls.desk': '{a} و{b}، {subject}، {slot}',
+  'cls.student': 'طالب',
+  'cls.pupil': 'تلميذ',
+  'cls.markStudent': 'ط',
+  'cls.markPupil': 'ت',
+  'cls.slot': '{day} الساعة {h}:00',
+  'cls.more2': 'و{n} أخرى',
+  'cls.SUN': 'الأحد',
+  'cls.MON': 'الاثنين',
+  'cls.TUE': 'الثلاثاء',
+  'cls.WED': 'الأربعاء',
+  'cls.THU': 'الخميس',
+  'cls.FRI': 'الجمعة',
+  'cls.SAT': 'السبت',
+  'cls.SUN1': 'ح',
+  'cls.MON1': 'ن',
+  'cls.TUE1': 'ث',
+  'cls.WED1': 'ر',
+  'cls.THU1': 'خ',
+  'cls.FRI1': 'ج',
+  'cls.SAT1': 'س',
+  'cls.why.consent.pupil': 'تنقص موافقة الأهل. بدونها لا يدخل التلميذ التوزيع.',
+  'cls.why.consent.student': 'تلاميذ المنطقة ما زالوا بلا موافقة أهل.',
+  'cls.why.region.pupil': 'لا يوجد طالب في المنطقة.',
+  'cls.why.region.student': 'لا يوجد تلميذ في المنطقة.',
+  'cls.why.hour.pupil': 'لا طالب في المنطقة متفرغ في الساعة نفسها.',
+  'cls.why.hour.student': 'لا تلميذ في المنطقة متفرغ في الساعة نفسها.',
+  'cls.why.hour.gated': 'لا تلميذ في المنطقة لديه موافقة أهل ومتفرغ في الساعة نفسها.',
+  'cls.why.subject.pupil': 'لا موضوع مشترك مع أي طالب في المنطقة.',
+  'cls.why.subject.student': 'لا موضوع مشترك مع أي تلميذ في المنطقة.',
+  'cls.why.subject.gated': 'لا موضوع مشترك مع أي تلميذ لديه موافقة أهل في المنطقة.',
+  'cls.why.together': 'من هو متفرغ في الساعة نفسها لا يشارك الموضوع، والعكس.',
+  'cls.why.taken': 'كل من يناسب يجلس مع شخص آخر.',
+  'cls.needs': '{who} مناسب، وينتظر موافقة الأهل فقط.',
+  'cls.oneHour': 'تنقص ساعة واحدة فقط.',
+  'cls.farNote': 'يوجد تطابق في منطقة أخرى، والدروس نصية، فالمسافة لا تعيق.',
+  'cls.consent': 'وصلت موافقة الأهل',
+  'cls.consentFor': 'وصلت الموافقة: {who}',
+  'cls.shift': 'النقل إلى الساعة {h}:00 والتعلم مع {who}',
+  'cls.far': 'الجلوس مع {who} {from}',
+  'cls.from.NORTH': 'من الشمال',
+  'cls.from.HAIFA': 'من حيفا',
+  'cls.from.CENTER': 'من المركز',
+  'cls.from.TEL_AVIV': 'من تل أبيب',
+  'cls.from.JERUSALEM': 'من القدس',
+  'cls.from.SOUTH': 'من الجنوب',
+  'cls.findStudent': 'إضافة طالب مناسب',
+  'cls.findPupil': 'إضافة تلميذ مناسب',
+  'cls.close': 'إغلاق',
+  'cls.notice': 'إلى قائمة المشاركين',
+  'cls.shared': 'موضوع مشترك',
+  'cls.turnStudent': 'دور الطالب',
+  'cls.turnPupil': 'دور التلميذ',
+  'cls.question': 'سؤال {i} من {n}',
+  'cls.haveAnswer': 'عندي إجابة',
+  'cls.bothRight': 'كلاكما على صواب',
+  'cls.talk': 'هذا يستحق الحديث',
+  'cls.next': 'السؤال التالي',
+  'cls.result': 'ماذا حصلنا',
+  'cls.workOn': 'على هذا نعمل اليوم',
+  'cls.knewAll': 'كلاكما عرف كل شيء',
+  'cls.together': 'معًا',
+  'cls.right': 'صحيح',
+  'cls.wrong': 'خطأ',
+  'cls.ended': 'كيف انتهى الدرس؟',
+  'cls.held': 'عُقد',
+  'cls.cut_short': 'انقطع',
+  'cls.missed': 'لم يُعقد',
+  'cls.log': 'التسجيل في سجل الدروس',
+  'cls.logAcross': 'هذا زوج من منطقتين. سجل الدروس يسجل زوجًا من المنطقة نفسها فقط.',
+  'cls.logExample': 'هذا درس للمثال ولا يُسجل.',
+  'cls.unseat': 'إلغاء الجلوس بين المنطقتين',
+  'cls.back': 'عودة إلى الصف',
+  'cls.newStudent': 'طالب جديد',
+  'cls.newPupil': 'تلميذ جديد',
+  'cls.addSub': 'نختار ماذا ومتى وأين. لا حاجة إلى اسم',
+  'cls.role': 'الدور',
+  'cls.roleStudent': 'طالب يعلّم',
+  'cls.rolePupil': 'تلميذ يتعلم',
+  'cls.what': 'ماذا',
+  'cls.when': 'متى',
+  'cls.where': 'أين',
+  'cls.morning': 'صباحًا',
+  'cls.noon': 'ظهرًا',
+  'cls.afternoon': 'بعد الظهر',
+  'cls.consentNote': 'يُحفظ نعم أو لا فقط',
+  'cls.errSubject': 'ينقص موضوع واحد على الأقل.',
+  'cls.errHour': 'تنقص ساعة واحدة على الأقل.',
+  'cls.also': 'وأيضًا {slots}',
+  'cls.submit': 'إدخال إلى الصف',
+  'cls.fullForm': 'ساعة محددة، نهاية الأسبوع، المستوى ومواضيع الذكاء الاصطناعي',
+  'cls.replaces': 'أول من تضيفونه سيحل محل مجموعة المثال.',
+  'cls.moreSub': 'كل الأدوات، حسب ما تحتاجون الآن',
+  'cls.m.people': 'الأشخاص',
+  'cls.m.list': 'قائمة المشاركين',
+  'cls.m.list2': 'موافقة الأهل والتصفية والحذف',
+  'cls.m.full': 'إضافة بكل التفاصيل',
+  'cls.m.import': 'استيراد قائمة جاهزة',
+  'cls.m.import2': 'بصيغة JSON أو CSV، بلا أسماء',
+  'cls.m.match': 'التوزيع',
+  'cls.m.pairs': 'الأزواج ومن بقي وحده',
+  'cls.m.pairs2': 'مع الأسباب وملف للتنزيل',
+  'cls.m.match2': 'مطابقة متقدمة',
+  'cls.m.match22': 'درجة وشرح لكل زوج وتثبيت الأزواج',
+  'cls.m.gaps': 'ساعات ينقص فيها طلاب',
+  'cls.m.backup': 'اقتراحات بديلة',
+  'cls.m.schedule': 'الجدول والسعة',
+  'cls.m.city': 'ملخص للسلطة المحلية',
+  'cls.m.lessons': 'الدروس',
+  'cls.m.today': 'درس اليوم',
+  'cls.m.today2': 'وكم درسًا مر حتى الآن',
+  'cls.m.log': 'تسجيل درس',
+  'cls.m.log2': 'وملخص السجل كله',
+  'cls.m.history': 'سجل اللقاءات',
+  'cls.m.hours': 'ساعات المنحة',
+  'cls.m.units': 'وحدات التعليم',
+  'cls.m.units2': 'تقديم وموافقة',
+  'cls.m.emergency': 'الطوارئ',
+  'cls.m.mode': 'الانتقال إلى وضع الطوارئ',
+  'cls.m.mode2': 'دروس قصيرة، حتى بلا اتصال',
+  'cls.m.groups': 'مجموعات حسب المكان',
+  'cls.m.groups2': 'أعداد وأعمار فقط',
+  'cls.m.reports': 'تقارير ومتابعة',
+  'cls.m.report': 'تقرير لفترة',
+  'cls.m.report2': 'أسبوع أو شهر أو فصل، CSV وICS',
+  'cls.m.dropout': 'أزواج معرضة للانسحاب',
+  'cls.m.balance': 'التوازن بين المناطق',
+  'cls.m.contest': 'مسابقة أدوات',
+  'cls.m.trends': 'اتجاهات بين الدورات',
+  'cls.m.pilot': 'الجاهزية للتجربة',
+  'cls.m.pilot2': 'وأدوات ذكاء اصطناعي مجانية',
+  'cls.m.help': 'مساعدة وخصوصية',
+  'cls.m.guide': 'دليل المنسق',
+  'cls.m.privacy': 'فحص النص قبل الحفظ',
+  'cls.m.privacy2': 'يجد بيانات اتصال وكلمات مسيئة',
+  'cls.m.wipe': 'الحذف من هذا الجهاز',
+  'cls.m.contact': 'ملاحظات وأسئلة'
 });
   __registry["lang-ar"] = module.exports;
 })();
@@ -9090,7 +9605,173 @@ module.exports = Object.freeze({
   'match.aiOnlyFilter': 'Только совпадения ИИ', 'match.aiOnlyEmpty': 'Нет совпадений по темам ИИ',
   matchAiOnlyFilter: 'Только совпадения ИИ', matchAiOnlyEmpty: 'Нет совпадений по темам ИИ',
   'people.missingAiFilter': 'Без тем ИИ',
-  peopleMissingAiFilter: 'Без тем ИИ'
+  peopleMissingAiFilter: 'Без тем ИИ',
+  // the class map, the opening screen (class-home.js); {n}, {who} and the like are filled in there
+  'cls.nav': 'Главное',
+  'cls.class': 'Класс',
+  'cls.add': 'Добавить',
+  'cls.more': 'Ещё',
+  'cls.title': 'Кто с кем учится',
+  'cls.looking': 'В комнате: {n}. Ищем общий район, час и предмет',
+  'cls.desks0': 'Пар пока нет',
+  'cls.desks1': 'За партами: 1 пара',
+  'cls.desks': 'Пар за партами: {n}',
+  'cls.wait0': '. Пара есть у каждого',
+  'cls.wait1': ', ждёт: 1',
+  'cls.wait': ', ждут: {n}',
+  'cls.example': 'Пример',
+  'cls.exampleFoot': 'Группа для примера. Настоящих людей здесь нет.',
+  'cls.listFoot': 'Номер каждого - это его место в списке участников. Имена остаются у вас.',
+  'cls.promise': 'Без имени, без телефона, без почты.',
+  'cls.kept': 'О каждом хранятся только роль, район, часы и предметы, уровень и темы ИИ, если вы их выбрали, а об ученике ещё и есть ли согласие родителя.',
+  'cls.lang': 'Язык',
+  'cls.week': 'В какой день',
+  'cls.all': 'Вся неделя',
+  'cls.again': 'Подбор',
+  'cls.day': '{day}, парт: {n}',
+  'cls.waitTitle': 'Ждут пару',
+  'cls.waitHint': 'Нажмите, чтобы узнать почему',
+  'cls.noneTitle': 'Никто не ждёт',
+  'cls.noneHint': 'Можно добавить ещё',
+  'cls.freeDesk': 'Свободная парта',
+  'cls.waits': '{who}, ждёт пару',
+  'cls.desk': '{a} и {b}, {subject}, {slot}',
+  'cls.student': 'Студент',
+  'cls.pupil': 'Ученик',
+  'cls.markStudent': 'С',
+  'cls.markPupil': 'У',
+  'cls.slot': '{day}, {h}:00',
+  'cls.more2': 'и ещё {n}',
+  'cls.SUN': 'Воскресенье',
+  'cls.MON': 'Понедельник',
+  'cls.TUE': 'Вторник',
+  'cls.WED': 'Среда',
+  'cls.THU': 'Четверг',
+  'cls.FRI': 'Пятница',
+  'cls.SAT': 'Суббота',
+  'cls.SUN1': 'Вс',
+  'cls.MON1': 'Пн',
+  'cls.TUE1': 'Вт',
+  'cls.WED1': 'Ср',
+  'cls.THU1': 'Чт',
+  'cls.FRI1': 'Пт',
+  'cls.SAT1': 'Сб',
+  'cls.why.consent.pupil': 'Нет согласия родителя. Без него ученик не участвует в подборе.',
+  'cls.why.consent.student': 'У учеников района пока нет согласия родителей.',
+  'cls.why.region.pupil': 'В районе нет ни одного студента.',
+  'cls.why.region.student': 'В районе нет ни одного ученика.',
+  'cls.why.hour.pupil': 'Ни один студент района не свободен в тот же час.',
+  'cls.why.hour.student': 'Ни один ученик района не свободен в тот же час.',
+  'cls.why.hour.gated': 'Ни один ученик района с согласием родителя не свободен в тот же час.',
+  'cls.why.subject.pupil': 'Ни с одним студентом района нет общего предмета.',
+  'cls.why.subject.student': 'Ни с одним учеником района нет общего предмета.',
+  'cls.why.subject.gated': 'Ни с одним учеником района с согласием родителя нет общего предмета.',
+  'cls.why.together': 'Кто свободен в тот же час, не совпадает по предмету, и наоборот.',
+  'cls.why.taken': 'Все подходящие уже сидят с другими.',
+  'cls.needs': '{who} подходит и ждёт только согласия родителя.',
+  'cls.oneHour': 'Не хватает всего одного часа.',
+  'cls.farNote': 'В другом районе есть совпадение, а уроки текстовые, поэтому расстояние не мешает.',
+  'cls.consent': 'Согласие родителя получено',
+  'cls.consentFor': 'Согласие получено: {who}',
+  'cls.shift': 'Перенести на {h}:00 и учиться: {who}',
+  'cls.far': 'Посадить с: {who} {from}',
+  'cls.from.NORTH': '(Север)',
+  'cls.from.HAIFA': '(Хайфа)',
+  'cls.from.CENTER': '(Центр)',
+  'cls.from.TEL_AVIV': '(Тель-Авив)',
+  'cls.from.JERUSALEM': '(Иерусалим)',
+  'cls.from.SOUTH': '(Юг)',
+  'cls.findStudent': 'Добавить подходящего студента',
+  'cls.findPupil': 'Добавить подходящего ученика',
+  'cls.close': 'Закрыть',
+  'cls.notice': 'К списку участников',
+  'cls.shared': 'Общий предмет',
+  'cls.turnStudent': 'Очередь студента',
+  'cls.turnPupil': 'Очередь ученика',
+  'cls.question': 'Вопрос {i} из {n}',
+  'cls.haveAnswer': 'У меня есть ответ',
+  'cls.bothRight': 'Вы оба правы',
+  'cls.talk': 'Это стоит обсудить',
+  'cls.next': 'Следующий вопрос',
+  'cls.result': 'Что получилось',
+  'cls.workOn': 'Над этим работаем сегодня',
+  'cls.knewAll': 'Вы оба знали всё',
+  'cls.together': 'Вместе',
+  'cls.right': 'верно',
+  'cls.wrong': 'неверно',
+  'cls.ended': 'Как закончился урок?',
+  'cls.held': 'Состоялся',
+  'cls.cut_short': 'Прервался',
+  'cls.missed': 'Не состоялся',
+  'cls.log': 'Записать в журнал уроков',
+  'cls.logAcross': 'Это пара из двух районов. Журнал записывает только пары из одного района.',
+  'cls.logExample': 'Это урок для примера, он не записывается.',
+  'cls.unseat': 'Отменить пару из двух районов',
+  'cls.back': 'Назад в класс',
+  'cls.newStudent': 'Новый студент',
+  'cls.newPupil': 'Новый ученик',
+  'cls.addSub': 'Выбираем что, когда и где. Имя не нужно',
+  'cls.role': 'Роль',
+  'cls.roleStudent': 'Студент учит',
+  'cls.rolePupil': 'Ученик учится',
+  'cls.what': 'Что',
+  'cls.when': 'Когда',
+  'cls.where': 'Где',
+  'cls.morning': 'Утро',
+  'cls.noon': 'Полдень',
+  'cls.afternoon': 'После обеда',
+  'cls.consentNote': 'Хранится только да или нет',
+  'cls.errSubject': 'Выберите хотя бы один предмет.',
+  'cls.errHour': 'Выберите хотя бы один час.',
+  'cls.also': 'А также {slots}',
+  'cls.submit': 'Посадить в класс',
+  'cls.fullForm': 'Точный час, выходные, уровень и темы ИИ',
+  'cls.replaces': 'Первый добавленный участник заменит группу для примера.',
+  'cls.moreSub': 'Все инструменты под текущую задачу',
+  'cls.m.people': 'Люди',
+  'cls.m.list': 'Список участников',
+  'cls.m.list2': 'Согласие, фильтр и удаление',
+  'cls.m.full': 'Добавить со всеми данными',
+  'cls.m.import': 'Импорт готового списка',
+  'cls.m.import2': 'JSON или CSV, без имён',
+  'cls.m.match': 'Подбор',
+  'cls.m.pairs': 'Пары и кто остался',
+  'cls.m.pairs2': 'С причинами и файлом',
+  'cls.m.match2': 'Расширенный подбор',
+  'cls.m.match22': 'Оценка и объяснение пары, фиксация',
+  'cls.m.gaps': 'Часы, где не хватает студентов',
+  'cls.m.backup': 'Запасные варианты',
+  'cls.m.schedule': 'Расписание и нагрузка',
+  'cls.m.city': 'Сводка для муниципалитета',
+  'cls.m.lessons': 'Уроки',
+  'cls.m.today': 'Урок на сегодня',
+  'cls.m.today2': 'И сколько уроков уже прошло',
+  'cls.m.log': 'Записать урок',
+  'cls.m.log2': 'И сводка по журналу',
+  'cls.m.history': 'История встреч',
+  'cls.m.hours': 'Часы для стипендии',
+  'cls.m.units': 'Учебные блоки',
+  'cls.m.units2': 'Подача и утверждение',
+  'cls.m.emergency': 'Экстренный режим',
+  'cls.m.mode': 'Включить экстренный режим',
+  'cls.m.mode2': 'Короткие уроки, даже без связи',
+  'cls.m.groups': 'Группы по месту',
+  'cls.m.groups2': 'Только количество и возраст',
+  'cls.m.reports': 'Отчёты и контроль',
+  'cls.m.report': 'Отчёт за период',
+  'cls.m.report2': 'Неделя, месяц или семестр, CSV и ICS',
+  'cls.m.dropout': 'Пары под угрозой ухода',
+  'cls.m.balance': 'Баланс районов',
+  'cls.m.contest': 'Конкурс инструментов',
+  'cls.m.trends': 'Тренды по циклам',
+  'cls.m.pilot': 'Готовность к пилоту',
+  'cls.m.pilot2': 'И бесплатные ИИ-инструменты по темам',
+  'cls.m.help': 'Помощь и приватность',
+  'cls.m.guide': 'Руководство координатора',
+  'cls.m.privacy': 'Проверка текста перед сохранением',
+  'cls.m.privacy2': 'Находит контакты и грубые слова',
+  'cls.m.wipe': 'Удалить с этого устройства',
+  'cls.m.contact': 'Отзывы и вопросы'
 });
   __registry["lang-ru"] = module.exports;
 })();
@@ -9125,6 +9806,903 @@ function verifyExtraParity() {
 
 module.exports = { getExtraKeys, tExtra, verifyExtraParity };
   __registry["lang-extra"] = module.exports;
+})();
+
+/* ===== src/lib/seating.js ===== */
+(function () {
+  var module = { exports: {} };
+'use strict';
+// PeerEd - who sits with whom on the class map (the opening screen). Pure: no DOM, no clock, no storage.
+// The pairs are matchPairs() over the same roster every other screen reads, so the map cannot show a pair
+// the match screen and the lessons screen do not have. On top of them come the pairs from two regions that
+// the coordinator accepted: matchAcrossRegions() only suggests, a person decides, and that decision is all
+// that is kept - two list positions, { student, pupil }, nothing about who they are.
+
+const { matchPairs, matchAcrossRegions, explainUnmatched, hasParentConsent, shared } = require('./match.js');
+const { DAYS, normalizeSlot } = require('./profile.js');
+
+function slotKey(slot) {
+  const parts = String(slot).split('_');
+  return DAYS.indexOf(parts[0]) * 100 + Number(parts[1]);
+}
+
+// By weekday and hour, the way schedule.js puts a pair on its first free hour.
+function byTime(slots) {
+  return slots.slice().sort((a, b) => slotKey(a) - slotKey(b));
+}
+
+// Positions among students / among pupils, translated from and to the place in the list.
+function split(people) {
+  const students = [];
+  const pupils = [];
+  (Array.isArray(people) ? people : []).forEach((person, id) => {
+    if (person) (person.role === 'student' ? students : pupils).push({ id: id, person: person });
+  });
+  return { students: students, pupils: pupils, S: students.map((e) => e.person), P: pupils.map((e) => e.person) };
+}
+
+function acrossPair(r, si, pi) {
+  const s = r.students[si];
+  const p = r.pupils[pi];
+  if (!s || !p || !hasParentConsent(p.person)) return null;
+  const slots = shared(s.person.availability, p.person.availability);
+  const subjects = shared(s.person.subjects, p.person.subjects);
+  if (!slots.length || !subjects.length) return null;
+  return { studentIndex: si, pupilIndex: pi, studentRegion: s.person.region, pupilRegion: p.person.region,
+    sharedSlots: slots, sharedSubjects: subjects };
+}
+
+// The accepted pairs that hold for this list, and what the emergency pass still suggests for everyone else.
+// A local pair always comes first: a person who got one is not seated twice.
+function seatAcross(people, pairs, accepted) {
+  const r = split(people);
+  const usedS = new Set(pairs.map((p) => p.studentIndex));
+  const usedP = new Set(pairs.map((p) => p.pupilIndex));
+  const seated = [];
+  (Array.isArray(accepted) ? accepted : []).forEach((a) => {
+    const si = r.students.findIndex((e) => e.id === a.student);
+    const pi = r.pupils.findIndex((e) => e.id === a.pupil);
+    const pair = usedS.has(si) || usedP.has(pi) ? null : acrossPair(r, si, pi);
+    if (!pair) return;
+    usedS.add(si);
+    usedP.add(pi);
+    seated.push(pair);
+  });
+  return { seated: seated, offers: matchAcrossRegions(r.S, r.P, pairs.concat(seated)) };
+}
+
+// One hour away, same region: the closest person who would really sit with this one after the move.
+function nearestShift(people, id, waiting) {
+  const me = people[id];
+  let best = null;
+  waiting.forEach((u) => {
+    const other = people[u.id];
+    if (other.role === me.role || other.region !== me.region || !shared(me.subjects, other.subjects).length) return;
+    if (!hasParentConsent(me.role === 'pupil' ? me : other)) return;
+    me.availability.map(normalizeSlot).forEach((from) => {
+      other.availability.map(normalizeSlot).forEach((to) => {
+        if (from.slice(0, 3) !== to.slice(0, 3) || Math.abs(slotKey(from) - slotKey(to)) !== 1) return;
+        if (!best || slotKey(to) < slotKey(best.to)) best = { id: u.id, from: from, to: to };
+      });
+    });
+  });
+  return best;
+}
+
+// { pairs, wait }: a pair is { a, b } (list positions of the student and the pupil), its shared subjects and
+// hours, its region or two, and n, its place in matchPairs() - the number the lessons log goes by. Someone
+// waiting has the engine's reason, and the ways out that exist: near (an hour to move), far (an offer from
+// another region), needs (a pupil who fits and waits only for a parent's consent).
+function seating(people, accepted) {
+  const list = Array.isArray(people) ? people : [];
+  const r = split(list);
+  const local = matchPairs(r.S, r.P);
+  const across = seatAcross(list, local, accepted);
+  const desk = (c, n) => ({ a: r.students[c.studentIndex].id, b: r.pupils[c.pupilIndex].id, n: n,
+    subjects: c.sharedSubjects, slots: byTime(c.sharedSlots),
+    regions: c.region ? [c.region] : [c.studentRegion, c.pupilRegion] });
+  const pairs = local.map((c, n) => desk(c, n)).concat(across.seated.map((c) => desk(c, -1))).sort((x, y) => x.b - y.b);
+  const used = new Set(pairs.flatMap((d) => [d.a, d.b]));
+  const left = explainUnmatched(r.S, r.P, local);
+  const wait = left.pupils.map((u) => ({ id: r.pupils[u.index].id, why: u.reason }))
+    .concat(left.students.map((u) => ({ id: r.students[u.index].id, why: u.reason })))
+    .filter((u) => !used.has(u.id));
+  wait.forEach((u) => {
+    const me = list[u.id];
+    const offer = across.offers.find((o) => r[me.role === 'student' ? 'students' : 'pupils'][o[me.role + 'Index']].id === u.id);
+    if (offer) u.far = me.role === 'student' ? r.pupils[offer.pupilIndex].id : r.students[offer.studentIndex].id;
+    if (u.why === 'NO_SHARED_HOUR') u.near = nearestShift(list, u.id, wait);
+    if (me.role === 'student') {
+      const noConsent = r.pupils.filter((p) => p.person.region === me.region && !hasParentConsent(p.person));
+      u.gated = noConsent.length > 0;
+      const fits = noConsent.find((p) => shared(p.person.availability, me.availability).length && shared(p.person.subjects, me.subjects).length);
+      if (fits) u.needs = fits.id;
+    }
+  });
+  return { pairs: pairs, wait: wait };
+}
+
+// Add an accepted pair; a person sits at one desk, so an older pair with either of them goes.
+function accept(accepted, student, pupil) {
+  return dropPair(accepted, student, pupil).concat([{ student: student, pupil: pupil }]);
+}
+function dropPair(accepted, student, pupil) {
+  return accepted.filter((a) => a.student !== student && a.pupil !== pupil);
+}
+// Someone left the list: their pair goes, and everyone after them moves up a place, as the list does.
+function dropPerson(accepted, id) {
+  const up = (n) => (n > id ? n - 1 : n);
+  return accepted.filter((a) => a.student !== id && a.pupil !== id)
+    .map((a) => ({ student: up(a.student), pupil: up(a.pupil) }));
+}
+
+module.exports = { byTime, split, seatAcross, seating, accept, dropPair, dropPerson };
+  __registry["seating"] = module.exports;
+})();
+
+/* ===== src/lib/class-art.js ===== */
+(function () {
+  var module = { exports: {} };
+'use strict';
+// PeerEd - the drawings of the class map: people, the object each subject puts on a desk, and the sign over
+// someone who waits. Own drawings, inline SVG strings, picked by the place in the list: a person has no
+// picture here, no gender and no name, only a role and a number.
+
+const SK = ['#f3c9a5', '#d99a6c', '#a9693f', '#7a4a2e', '#eab68c'], HC = ['#2a1c17', '#5a3420', '#c98a3a', '#1b1b24', '#8a3b1c'];
+const GR = ['#0f6b4b', '#14806a', '#2f7a34', '#0c5a63', '#4b7f1f'], PK = ['#d81e5b', '#e5476b', '#b3156b', '#ec5f45', '#c92a86'];
+const hairs = [
+  c => `<path d="M21 32Q17 8 40 8T59 32Q56 21 47 19 34 24 25 20 22 24 21 32Z" fill="${c}"/>`,
+  c => `<path d="M20 58Q14 8 40 8T60 58Q53 60 53 46V26Q40 27 30 19 27 26 27 46 27 60 20 58Z" fill="${c}"/>`,
+  c => `<g fill="${c}"><circle cx="27" cy="19" r="9"/><circle cx="40" cy="13" r="10"/><circle cx="53" cy="19" r="9"/><circle cx="21" cy="28" r="6"/><circle cx="59" cy="28" r="6"/></g>`,
+  c => `<circle cx="40" cy="5" r="8" fill="${c}"/><path d="M21 31Q18 10 40 10T59 31Q54 19 40 19T21 31Z" fill="${c}"/>`,
+  c => `<path d="M21 28Q18 7 41 7 62 7 59 28 57 17 45 17L49 12Q34 18 26 17 22 21 21 28Z" fill="${c}"/>`,
+  c => `<path d="M22 30Q17 9 40 9T58 30Q54 20 40 20T22 30ZM57 24Q72 24 68 46 66 56 62 52 63 38 56 32Z" fill="${c}"/>`,
+  c => `<path d="M19 44Q14 7 40 7T61 44L54 46 54 27 26 27 26 46Z" fill="${c}"/>`
+];
+const back = { 1: 1, 6: 1 };
+// i picks the face, the hair and the colours. o.sit: arms on the desk; o.dir: 1 looks to the left of the picture, -1 to the right.
+function person(i, role, o = {}) {
+  const st = role === 'student', sk = SK[(i * 3 + (st ? 1 : 0)) % 5], hc = HC[(i * 2 + (st ? 3 : 0)) % 5], cl = (st ? GR : PK)[i % 5], h = (i * 5 + (st ? 2 : 0)) % 7, d = (o.dir || 0) * 3, gl = (i + (st ? 0 : 1)) % 4 === 0;
+  const leg = `<g class="legs"><path class="l1" d="M31 98V126" stroke="#23324a" stroke-width="12" stroke-linecap="round"/><path class="l2" d="M49 98V126" stroke="#23324a" stroke-width="12" stroke-linecap="round"/><path d="M26 131h11M44 131h11" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>`;
+  const hood = `<path d="M14 108Q12 62 30 57H50Q68 62 66 108Z" fill="${cl}"/><path d="M29 57.500H51Q40 73 29 57.500Z" fill="rgba(0,0,0,.24)"/>`;
+  const kit = st ? `<path d="M32 59L40 82 48 59" fill="none" stroke="#ffd23f" stroke-width="2.6"/><rect x="34" y="80" width="12" height="15" rx="2" fill="#fff"/><path d="M37 86h6M37 90h4" stroke="${cl}" stroke-width="1.8"/>` : `<path d="M26 58Q22 76 25 100M54 58Q58 76 55 100" fill="none" stroke="#23324a" stroke-width="5"/><path d="M36 62V74M44 62V74" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>`;
+  const arms = o.sit ? `<path d="M17 74Q8 98 28 101M63 74Q72 98 52 101" fill="none" stroke="${cl}" stroke-width="12" stroke-linecap="round"/><path d="M17 74Q8 98 28 101M63 74Q72 98 52 101" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="12" stroke-linecap="round"/><circle cx="31" cy="101" r="5.5" fill="${sk}"/><circle cx="49" cy="101" r="5.5" fill="${sk}"/>` : `<path d="M17 70Q9 84 13 100M63 70Q71 84 67 100" fill="none" stroke="${cl}" stroke-width="11" stroke-linecap="round"/><circle cx="13.5" cy="104" r="5" fill="${sk}"/><circle cx="66.5" cy="104" r="5" fill="${sk}"/>`;
+  const face = `<g transform="translate(${-d} 0)"><circle cx="33.5" cy="33" r="2.3" fill="#1d1a22"/><circle cx="46.5" cy="33" r="2.3" fill="#1d1a22"/><path d="M34 41Q40 47 46 41" fill="none" stroke="#1d1a22" stroke-width="2.2" stroke-linecap="round"/><circle cx="29" cy="39" r="3" fill="#e5476b" opacity=".28"/><circle cx="51" cy="39" r="3" fill="#e5476b" opacity=".28"/>${gl ? '<g fill="rgba(255,255,255,.35)" stroke="#1d1a22" stroke-width="2"><circle cx="33" cy="33" r="6"/><circle cx="47" cy="33" r="6"/></g>' : ''}</g>`;
+  return `<svg viewBox="0 0 80 138" aria-hidden="true">${leg}${back[h] ? `<g>${hairs[h](hc)}</g>` : ''}<g class="tor">${hood}${kit}${arms}</g><g class="hd"><rect x="34" y="46" width="12" height="13" fill="${sk}"/><path d="M34 52Q40 57 46 52V50H34Z" fill="rgba(0,0,0,.14)"/><circle cx="${40 - d * .2}" cy="33" r="18" fill="${sk}"/>${face}${back[h] ? `<path d="M22 31Q21 14 40 14T58 31Q54 23 46 20 34 28 22 31Z" fill="${hc}"/>` : hairs[h](hc)}</g></svg>`;
+}
+const P = {
+  MATH: '<path d="M6 40L40 40 40 10Z" fill="#ffd23f" stroke="#12372a" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 34h10V24Z" fill="#fff" stroke="#12372a" stroke-width="2"/><path d="M14 40v-4M20 40v-3M26 40v-4M32 40v-3" stroke="#12372a" stroke-width="1.8"/>',
+  PHYSICS: '<path d="M6 40V8H42V40" fill="none" stroke="#12372a" stroke-width="3"/><path d="M18 8v20M24 8v20M30 8v20M12 8L5 25" stroke="#12372a" stroke-width="1.4"/><g fill="#5a7d95"><circle cx="18" cy="31" r="4"/><circle cx="25" cy="31" r="4"/><circle cx="32" cy="31" r="4"/><circle cx="6" cy="27" r="4" fill="#d81e5b"/></g>',
+  CHEMISTRY: '<path d="M19 7h10M21 8v11L9 37q-1 4 3 4h24q4 0 3-4L27 19V8" fill="#fff" stroke="#12372a" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 30h18l4.5 7.500q.5 2-1.5 2H12q-2 0-1.5-2z" fill="#36b6a4"/><circle cx="21" cy="34" r="2" fill="#fff"/><circle cx="27" cy="36" r="1.5" fill="#fff"/>',
+  BIOLOGY: '<path d="M15 28h18l-2 13H17z" fill="#d9713c"/><path d="M24 28V15" stroke="#1a6b3c" stroke-width="2.5"/><path d="M24 20Q8 20 7 6 22 5 24 20ZM24 16Q26 4 41 4 41 16 24 20Z" fill="#3a9b4f"/>',
+  ENGLISH: '<path d="M24 14Q14 8 4 12V38Q14 34 24 40 34 34 44 38V12Q34 8 24 14Z" fill="#fff" stroke="#12372a" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 14V40" stroke="#12372a" stroke-width="2"/><text x="14" y="29" font-size="14" font-weight="800" text-anchor="middle" fill="#d81e5b" font-family="Assistant">A</text><text x="34" y="29" font-size="14" font-weight="800" text-anchor="middle" fill="#0c5a63" font-family="Assistant">z</text>',
+  HEBREW: '<path d="M10 6H36q4 0 4 4V41H12q-4 0-4-4V10q0-4 4-4Z" fill="#0c5a63"/><path d="M8 37q0-4 4-4H40V41H12q-4 0-4-4Z" fill="#fff" stroke="#12372a" stroke-width="1.5"/><text x="24" y="27" font-size="19" text-anchor="middle" fill="#ffd23f" font-family="Suez One">א</text>',
+  HISTORY: '<path d="M8 12h32M10 40h28" stroke="#12372a" stroke-width="5"/><path d="M13 15h22v22H13z" fill="#efe2c4"/><path d="M17 15v22M24 15v22M31 15v22" stroke="#b59b63" stroke-width="3"/>',
+  CS: '<rect x="9" y="9" width="30" height="21" rx="2" fill="#12372a"/><rect x="12" y="12" width="24" height="15" fill="#8ef0c4"/><path d="M17 16l-3 3.5 3 3.500M31 16l3 3.5-3 3.500M26 15l-4 9" fill="none" stroke="#12372a" stroke-width="1.8"/><path d="M4 32h40l-3 7H7z" fill="#8ba39a"/>',
+  CIVICS: '<path d="M18 4h15v20H18z" fill="#fff" stroke="#12372a" stroke-width="2.2"/><path d="M22 11l3 3 5-6" fill="none" stroke="#d81e5b" stroke-width="2.5"/><path d="M6 20h36v21H6z" fill="#4a86c5"/><path d="M14 21h21" stroke="#12372a" stroke-width="3.5"/>'
+};
+const prop = s => `<svg viewBox="0 0 48 44" aria-hidden="true">${P[s]}</svg>`;
+const IC = { NO_PARENT_CONSENT: '<path d="M5 19l1-5L16 4l4 4L10 18zM13 7l4 4M4 22h16"/>', NO_SHARED_HOUR: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>', NO_ONE_IN_REGION: '<path d="M12 22s7-7 7-13a7 7 0 0 0-14 0c0 6 7 13 7 13z"/><circle cx="12" cy="9" r="2"/>', NO_SHARED_SUBJECT: '<path d="M4 5q4-2 8 1 4-3 8-1v14q-4-2-8 1-4-3-8-1zM12 6v14"/>' };
+IC.NO_HOUR_AND_SUBJECT_TOGETHER = IC.NO_SHARED_HOUR; IC.PARTNERS_TAKEN = '<path d="M6 12h.1M12 12h.1M18 12h.1"/>';
+const icon = r => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[r]}</svg>`;
+
+module.exports = { person, prop, icon };
+  __registry["class-art"] = module.exports;
+})();
+
+/* ===== src/lib/class-example.js ===== */
+(function () {
+  var module = { exports: {} };
+'use strict';
+// PeerEd - the made-up group the class map shows until the coordinator adds someone. Codes only, like every
+// record here, and nobody in it is a real person. It is never saved: it lives on the screen, under the word
+// "example", and the first participant the coordinator adds takes its place.
+
+const { makeProfile } = require('./profile.js');
+
+const student = (region, availability, subjects) => ({ role: 'student', region, availability, subjects });
+const pupil = (region, availability, subjects, parentConsent) => ({ role: 'pupil', region, availability, subjects, parentConsent: parentConsent !== false });
+
+const GROUP = [
+  student('CENTER', ['SUN_16', 'MON_18', 'TUE_16'], ['MATH', 'CS']),
+  student('CENTER', ['SUN_16'], ['MATH']),
+  student('SOUTH', ['TUE_17', 'WED_17'], ['PHYSICS', 'ENGLISH']),
+  pupil('CENTER', ['MON_18', 'TUE_18'], ['CS', 'MATH', 'HEBREW']),
+  pupil('CENTER', ['SUN_16'], ['MATH', 'PHYSICS']),
+  pupil('SOUTH', ['WED_17'], ['ENGLISH']),
+  pupil('JERUSALEM', ['THU_16'], ['HISTORY'], false),
+  student('NORTH', ['MON_17', 'THU_17'], ['BIOLOGY', 'CHEMISTRY']),
+  pupil('NORTH', ['THU_17'], ['CHEMISTRY']),
+  student('HAIFA', ['TUE_18', 'WED_18'], ['ENGLISH', 'HEBREW']),
+  pupil('HAIFA', ['TUE_18'], ['HEBREW']),
+  student('JERUSALEM', ['THU_16', 'SUN_18'], ['HISTORY', 'CIVICS']),
+  student('TEL_AVIV', ['MON_16', 'WED_16'], ['PHYSICS', 'MATH']),
+  pupil('TEL_AVIV', ['MON_17'], ['PHYSICS']),
+  pupil('TEL_AVIV', ['WED_16'], ['PHYSICS']),
+  student('TEL_AVIV', ['MON_16'], ['PHYSICS', 'BIOLOGY']),
+  student('HAIFA', ['SUN_18'], ['CIVICS', 'HISTORY']),
+  pupil('NORTH', ['SUN_18'], ['CIVICS'])
+];
+
+const people = () => GROUP.map(makeProfile);
+
+module.exports = { people };
+  __registry["class-example"] = module.exports;
+})();
+
+/* ===== src/lib/class-home.js ===== */
+(function () {
+  var module = { exports: {} };
+'use strict';
+// PeerEd - the class map: the opening screen. A room where every pair of the roster sits at a desk and
+// whoever has no pair waits at the counter, a page for one desk (the pair challenge and how the lesson
+// ended), a short form that adds someone, and the page that leads to every other screen.
+//
+// Nothing is decided or kept here. The pairs come from seating.js, which runs the matchPairs() every other
+// screen runs; the questions from pair-challenge.js, the next step from next-step.js, the words from
+// lang-extra.js. The roster is the shell's: `app` hands it over and does the changing and the saving, so a
+// pair on this map is the pair in the match screen, the lessons log and the reports. With an empty roster
+// the map shows class-example.js, marked as an example, and what is tried on it stays on the screen.
+
+const art = require('./class-art.js');
+const example = require('./class-example.js');
+const seats = require('./seating.js');
+const challenge = require('./pair-challenge.js');
+const modes = require('./modes.js');
+const regions = require('./regions.js');
+const profile = require('./profile.js');
+const { nextStep } = require('./next-step.js');
+const { tExtra } = require('./lang-extra.js');
+
+const TOOLS = ['people', 'match', 'text', 'units', 'sessions', 'guide', 'reports'];
+const WORK_DAYS = profile.DAYS.slice(0, 5);
+const OUTCOMES = ['held', 'cut_short', 'missed'];
+const WHY = { NO_PARENT_CONSENT: 'consent', NO_ONE_IN_REGION: 'region', NO_SHARED_HOUR: 'hour', NO_SHARED_SUBJECT: 'subject' };
+const RELOAD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 1 2 5M5 20v-5h5"/></svg>';
+const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12l4 5 8-10"/></svg>';
+
+// The page "more": every screen and card behind the map, by what the coordinator came to do. Each row is
+// [its words, the id of the element to open at]; the second words, if there are any, end with 2.
+const MORE = [
+  ['people', [['list', 'peopleList'], ['full', 'role'], ['import', 'pilotBatchCard'], ['units', 'unitTitle']]],
+  ['match', [['pairs', 'runMatch'], ['match2', 'runMatch2'], ['gaps', 'availabilityHeatmapPanel'], ['backup', 'backupMatchesPanel'],
+    ['schedule', 'runSchedule'], ['city', 'summary']]],
+  ['lessons', [['today', 'todayCard'], ['log', 'logSession'], ['history', 'sessionHistoryList'], ['hours', 'scholarshipReportCard']]],
+  ['emergency', [['mode', 'homeHero'], ['groups', 'formGroups']]],
+  ['reports', [['report', 'runReport'], ['dropout', 'dropoutRiskCard'], ['balance', 'regionalImpactCard'], ['trends', 'cycleTrendsCard'],
+    ['contest', 'aiChallengeCard'], ['pilot', 'pilotToolsCard']]],
+  ['help', [['guide', 'guideSearch'], ['privacy', 'checkText'], ['contact', 'contactBox'], ['wipe', 'wipeBtn']]]
+];
+const SHELF = { match: 'MATH', lessons: 'ENGLISH', emergency: 'HISTORY', reports: 'CS', help: 'BIOLOGY' };
+
+const emptyDraft = (role, region) => ({ role: role, region: region, slots: [], subjects: [], ok: false });
+
+// Fonts from bytes, not from an address: the page has nothing to load, on a server or opened from a disk.
+function loadFonts(win, files) {
+  if (typeof win.FontFace !== 'function' || !win.document.fonts) return;
+  files.forEach((f) => {
+    const bytes = Uint8Array.from(win.atob(f.data), (c) => c.charCodeAt(0));
+    win.document.fonts.add(new win.FontFace(f.family, bytes, { weight: f.weight, unicodeRange: f.range }));
+  });
+}
+
+// null when the page has no browser around it that can draw the map; the shell then opens its screens directly.
+function mount(win, app) {
+  if (typeof win.matchMedia !== 'function') return null;
+  const doc = win.document;
+  const $ = (id) => doc.getElementById(id);
+  const floor = $('klFloor');
+  const sheet = $('klSheet');
+  const paper = $('klPaper');
+  const form = $('klForm');
+  const still = win.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  let sample = null;   // the example group, while the roster is empty
+  let room = null;     // { people, across, real }
+  let plan = null;     // seating() of the room
+  let shown = null;    // what the floor last drew, to know that the roster changed on another screen
+  let figures = [];
+  let desks = [];
+  let seated = 0;      // how many desks are filled so far
+  let day = 'ALL';
+  let view = '';
+  let open = null;     // who the sheet is about
+  let lesson = null;
+  let draft = emptyDraft('student', 'CENTER');
+  let arrived = null;  // the place in the list of someone just added
+  let timers = [];
+
+  const T = (key, vars) => tExtra('cls.' + key, app.lang()).replace(/\{(\w+)\}/g, (all, k) => (vars && k in vars ? vars[k] : all));
+  const who = (id) => T(room.people[id].role) + ' #' + (id + 1);
+  const time = (slot) => { const p = slot.split('_'); return T('slot', { day: T(p[0]), h: p[1] }); };
+  const short = (slot) => { const p = slot.split('_'); return T(p[0] + '1') + ' ' + p[1] + ':00'; };
+  const place = (desk) => desk.regions.map(app.region).join(' + ');
+  const later = (fn, ms) => timers.push(win.setTimeout(fn, ms));
+  const stop = () => { timers.forEach((t) => win.clearTimeout(t)); timers = []; };
+  const pressed = (on) => 'aria-pressed="' + (on ? 'true' : 'false') + '"';
+
+  function enter() {
+    const people = app.people();
+    if (people.length) { sample = null; room = { people: people, across: app.across(), real: true }; return; }
+    if (!sample) sample = { people: example.people(), across: [], real: false };
+    room = sample;
+  }
+  const print = () => room.people.concat(room.across.map((a) => a.student + '-' + a.pupil), room.real);
+  function changed() {
+    const now = print();
+    return !shown || now.length !== shown.length || now.some((x, i) => x !== shown[i]);
+  }
+
+  // ---------- the room ----------
+
+  function crowd() {
+    figures.concat(desks).forEach((el) => el.remove());
+    desks = [];
+    figures = room.people.map((person, id) => {
+      const b = doc.createElement('button');
+      b.type = 'button';
+      b.className = 'pp ' + person.role;
+      b.setAttribute('data-p', id);
+      floor.append(b);
+      return b;
+    });
+    floor.classList.toggle('many', figures.length > 60);
+    shown = print();
+  }
+
+  function measure() {
+    const W = floor.clientWidth;
+    const big = W > 700;
+    const n = Math.max(plan.pairs.length, 1);
+    const cols = W < 520 ? 2 : W < 700 ? 3 : n <= 6 ? 3 : n <= 8 ? 4 : 5;
+    const k = big ? (cols > 4 ? 1.12 : 1.3) : 1;
+    const cw = Math.min((W - (big ? 48 : 24)) / cols, 370);
+    return { W: W, big: big, cols: cols, k: k, rows: Math.ceil(n / cols), rh: (big ? 126 : 128) * k, cw: cw,
+      dw: Math.min(cw - (big ? 30 : 12), big ? 290 : 176), top: big ? 14 : 8 };
+  }
+  function at(el, x, y, z) { el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.zIndex = z; }
+  function deskXY(i, d) {
+    const r = Math.floor(i / d.cols);
+    const inRow = r === d.rows - 1 ? plan.pairs.length - r * d.cols : d.cols;
+    return [d.W / 2 + ((inRow - 1) / 2 - (i % d.cols)) * d.cw, d.top + r * d.rh];
+  }
+
+  function pose(id, how, dir) {
+    const el = figures[id];
+    const now = how + dir;
+    const before = el.getAttribute('data-m');
+    if (before === now) return;
+    el.setAttribute('data-m', now);
+    ['sit', 'stand', 'wait'].forEach((c) => el.classList.toggle(c, c === how));
+    const waiter = how === 'wait' ? plan.wait.find((w) => w.id === id) : null;
+    el.innerHTML = art.person(id, room.people[id].role, { sit: how === 'sit', dir: dir }) +
+      '<i class="why">' + (waiter ? art.icon(waiter.why) : '') + '</i>';
+    el.setAttribute('aria-label', waiter ? T('waits', { who: who(id) }) : who(id));
+    if (before && how !== 'stand' && !still) {
+      el.classList.add('walk');
+      win.setTimeout(() => el.classList.remove('walk'), 900);
+    }
+  }
+
+  // Everyone stands in the empty room, students on one side and pupils on the other.
+  function gather(ids, d, start) {
+    const cols = 3 + (d.big ? 2 : 0);
+    const zone = d.rows * d.rh;
+    const count = { student: 0, pupil: 0 };
+    ids.forEach((id) => { count[room.people[id].role] += 1; });
+    const step = Math.min(zone / 3.6, zone / Math.ceil(Math.max(count.student, count.pupil) / cols));
+    const turn = { student: 0, pupil: 0 };
+    ids.forEach((id) => {
+      const role = room.people[id].role;
+      const side = role === 'student' ? 1 : -1;
+      const t = turn[role];
+      turn[role] += 1;
+      if (start) {
+        const r = Math.floor(t / cols);
+        const y = d.top + 6 + r * step;
+        at(figures[id], d.W / 2 + side * (d.W * 0.09 + ((t % cols) + (r % 2) * 0.4) * d.W * 0.39 / cols), y, Math.round(y));
+      }
+      pose(id, 'stand', side);
+    });
+  }
+
+  // Whoever has no pair waits in rows behind the counter. Returns how much room the extra rows take.
+  function queue(d, by, pw) {
+    const list = plan.wait;
+    const width = d.W - 16 - pw;
+    const rows = Math.max(1, Math.ceil(list.length / (Math.max(0, Math.floor(width / 36)) + 1)));
+    const fit = Math.ceil(list.length / rows);
+    const deep = 78 * d.k;
+    list.forEach((w, j) => {
+      const r = Math.floor(j / fit);
+      const n = r === rows - 1 ? list.length - r * fit : fit;
+      const step = Math.min(pw * 1.02, width / Math.max(n - 1, 1));
+      const y = by + r * deep;
+      at(figures[w.id], d.W / 2 + ((n - 1) / 2 - (j - r * fit)) * step, y, Math.round(y) + 1);
+      pose(w.id, 'wait', 0);
+    });
+    return (rows - 1) * deep;
+  }
+
+  function deskButton(i, d) {
+    const q = plan.pairs[i];
+    const xy = deskXY(i, d);
+    const b = doc.createElement('button');
+    b.type = 'button';
+    b.className = 'desk' + (q.regions.length > 1 ? ' far' : '') + (i >= seated ? ' new' : '');
+    b.setAttribute('data-i', i);
+    b.setAttribute('data-day', q.slots[0].slice(0, 3));
+    b.style.width = d.dw + 'px';
+    at(b, xy[0], xy[1] + 62 * d.k, Math.round(xy[1]) + 2);
+    b.innerHTML = '<span class="ob">' + art.prop(q.subjects[0]) + '</span><b>' + app.subject(q.subjects[0]) + '</b><small>' +
+      short(q.slots[0]) + ' · ' + place(q) + '</small>';
+    b.setAttribute('aria-label', T('desk', { a: who(q.a), b: who(q.b), subject: app.subject(q.subjects[0]), slot: time(q.slots[0]) }));
+    floor.append(b);
+    return b;
+  }
+  // No pair yet in a real list: one free desk that asks for the person who is missing.
+  function freeDesk(d) {
+    const b = doc.createElement('button');
+    b.type = 'button';
+    b.className = 'desk free';
+    b.setAttribute('data-free', '1');
+    b.style.width = d.dw + 40 + 'px';
+    at(b, d.W / 2, d.top + 40 * d.k, 1);
+    b.innerHTML = '<b>' + T('freeDesk') + '</b><small>' + T(room.people[plan.wait[0].id].role === 'pupil' ? 'findStudent' : 'findPupil') + '</small>';
+    floor.append(b);
+    return b;
+  }
+
+  // n: how many pairs sit already; start: the first picture of the crowd.
+  function layout(n, start) {
+    const d = measure();
+    const pw = 66 * d.k;
+    const by = d.top + d.rows * d.rh + (d.big ? 24 : 10);
+    const done = !start && n === plan.pairs.length;
+    const sitting = new Set();
+    floor.style.setProperty('--k', d.k);
+    plan.pairs.slice(0, start ? 0 : n).forEach((q, i) => {
+      const xy = deskXY(i, d);
+      [[q.a, 1], [q.b, -1]].forEach((side) => {
+        sitting.add(side[0]);
+        at(figures[side[0]], xy[0] + side[1] * d.dw * 0.235, xy[1], Math.round(xy[1]) + 1);
+        pose(side[0], 'sit', side[1]);
+      });
+    });
+    let deep = 0;
+    if (done) deep = queue(d, by, pw);
+    else gather(room.people.map((_, id) => id).filter((id) => !sitting.has(id)), d, start);
+    figures.forEach((el) => { el.style.width = pw + 'px'; el.style.height = pw * 138 / 80 + 'px'; });
+    const counter = $('klCounter');
+    counter.classList.toggle('off', !done);
+    counter.style.top = by + deep + 66 * d.k + 'px';
+    counter.style.height = (d.big ? 62 : 52) + 'px';
+    counter.style.zIndex = Math.round(by + deep) + 3;
+    floor.style.height = by + deep + (d.big ? 156.2 : 124) + 'px';
+    desks.forEach((el) => el.remove());
+    desks = plan.pairs.slice(0, start ? 0 : n).map((_, i) => deskButton(i, d));
+    if (done && !plan.pairs.length) desks = [freeDesk(d)];
+    seated = start ? 0 : n;
+    dim();
+    board(done);
+  }
+
+  function board(done) {
+    const n = plan.pairs.length;
+    const w = plan.wait.length;
+    const some = (key, count) => T(key + (count < 2 ? count : ''), { n: count });
+    $('klTitle').textContent = T('title');
+    $('klSub').textContent = done ? some('desks', n) + some('wait', w) : T('looking', { n: room.people.length });
+    $('klCounter').innerHTML = !done ? '' : '<b>' + T(w ? 'waitTitle' : 'noneTitle') + '</b><small>' + T(w ? 'waitHint' : 'noneHint') + '</small>';
+    const count = {};
+    plan.pairs.slice(0, seated).forEach((q) => { const c = q.slots[0].slice(0, 3); count[c] = (count[c] || 0) + 1; });
+    const days = profile.DAYS.filter((c) => WORK_DAYS.indexOf(c) !== -1 || plan.pairs.some((q) => q.slots[0].slice(0, 3) === c));
+    $('klWeek').classList.toggle('full', days.length > 5);
+    $('klWeek').innerHTML = '<button type="button" data-d="ALL" ' + pressed(day === 'ALL') + '>' + T('all') + '</button>' +
+      days.map((c) => '<button type="button" data-d="' + c + '" ' + pressed(day === c) + ' aria-label="' + T('day', { day: T(c), n: count[c] || 0 }) + '">' +
+        T(c + '1') + '<i>' + ('•'.repeat(Math.min(count[c] || 0, 4)) || '&nbsp;') + '</i></button>').join('') +
+      '<button type="button" class="re" data-again="1">' + RELOAD + T('again') + '</button>';
+  }
+  function dim() {
+    const all = day === 'ALL';
+    desks.forEach((el) => {
+      const i = el.getAttribute('data-i');
+      if (i === null) return;
+      const off = !all && el.getAttribute('data-day') !== day;
+      el.classList.toggle('off', off);
+      [plan.pairs[i].a, plan.pairs[i].b].forEach((id) => figures[id].classList.toggle('off', off));
+    });
+    plan.wait.forEach((w) => figures[w.id].classList.toggle('off', !all));
+  }
+
+  function settle(fn) { // place without the walk
+    floor.classList.add('still');
+    fn();
+    void floor.offsetWidth;
+    floor.classList.remove('still');
+  }
+  function play() {
+    stop();
+    closeSheet();
+    plan = seats.seating(room.people, room.across);
+    day = 'ALL';
+    settle(() => layout(0, true));
+    const n = plan.pairs.length;
+    if (still) { layout(n); return; }
+    const gap = Math.min(380, 4200 / Math.max(n, 1));
+    if (!n) later(() => layout(0), 900);
+    plan.pairs.forEach((_, i) => later(() => layout(i + 1), 900 + i * gap));
+  }
+  // The same room after one change: the people it was about move, everyone else stays.
+  function resettle(ids) {
+    enter();
+    shown = print();
+    plan = seats.seating(room.people, room.across);
+    layout(plan.pairs.length);
+    notice();
+    ids.forEach((id) => {
+      figures[id].classList.add('hop');
+      win.setTimeout(() => figures[id] && figures[id].classList.remove('hop'), 1800);
+    });
+  }
+
+  $('klWeek').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.getAttribute('data-again')) { play(); return; }
+    day = b.getAttribute('data-d');
+    dim();
+    board(seated === plan.pairs.length);
+    const again = $('klWeek').querySelector('[data-d="' + day + '"]');
+    if (again) again.focus({ preventScroll: true });
+  });
+  floor.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.getAttribute('data-free')) { invite(plan.wait[0]); return; }
+    const id = b.getAttribute('data-p');
+    const i = id === null ? Number(b.getAttribute('data-i')) : plan.pairs.slice(0, seated).findIndex((q) => q.a === Number(id) || q.b === Number(id));
+    if (i !== -1) { win.location.hash = 'seat-' + i; return; }
+    const w = seated === plan.pairs.length && plan.wait.find((u) => u.id === Number(id));
+    if (w) openSheet(w);
+  });
+
+  // ---------- why someone waits, and what can be done ----------
+
+  function whyText(w) {
+    const role = room.people[w.id].role;
+    if (w.needs !== undefined) return T('needs', { who: who(w.needs) });
+    if (!WHY[w.why]) return T(w.why === 'PARTNERS_TAKEN' ? 'why.taken' : 'why.together');
+    return T('why.' + WHY[w.why] + '.' + (w.gated && /HOUR|SUBJECT/.test(w.why) ? 'gated' : role));
+  }
+  function invite(w) {
+    const x = room.people[w.id];
+    draft = emptyDraft(x.role === 'pupil' ? 'student' : 'pupil', x.region);
+    draft.slots = seats.byTime(x.availability).slice(0, 1);
+    draft.subjects = x.subjects.slice(0, 1);
+    win.location.hash = 'add';
+  }
+  function openSheet(w) {
+    const x = room.people[w.id];
+    const acts = [];
+    if (w.why === 'NO_PARENT_CONSENT' && x.role === 'pupil') acts.push(['consent', T('consent')]);
+    if (w.needs !== undefined) acts.push(['needs', T('consentFor', { who: who(w.needs) })]);
+    if (w.near) acts.push(['near', T('shift', { h: w.near.to.split('_')[1], who: who(w.near.id) })]);
+    if (w.far !== undefined) acts.push(['far', T('far', { who: who(w.far), from: T('from.' + room.people[w.far].region) })]);
+    if (!acts.length) acts.push(['find', T(x.role === 'pupil' ? 'findStudent' : 'findPupil')]);
+    const hours = seats.byTime(x.availability);
+    const facts = [app.region(x.region), hours.slice(0, 4).map(short).join(', ') + (hours.length > 4 ? ' ' + T('more2', { n: hours.length - 4 }) : ''),
+      x.subjects.map(app.subject).join(', ')];
+    open = w;
+    figures.forEach((el, id) => el.classList.toggle('pick', id === w.id));
+    sheet.innerHTML = '<div class="who">' + art.person(w.id, x.role) + '</div><div class="tx"><h2 id="klWho">' + who(w.id) + '</h2><p class="fx">' +
+      facts.join(' · ') + '</p><p class="rs">' + whyText(w) + (w.near ? ' ' + T('oneHour') : '') +
+      (w.far !== undefined && w.needs === undefined ? ' ' + T('farNote') : '') + '</p>' +
+      acts.map((a, i) => '<button type="button" class="' + (i ? 'gh' : 'go') + '" data-k="' + a[0] + '">' + a[1] + '</button>').join('') +
+      '</div><button type="button" class="x" data-k="close" aria-label="' + T('close') + '">×</button>';
+    sheet.hidden = false;
+    sheet.focus({ preventScroll: true });
+  }
+  function closeSheet(back) {
+    const w = open;
+    open = null;
+    sheet.hidden = true;
+    figures.forEach((el) => el.classList.remove('pick'));
+    if (back && w) figures[w.id].focus();
+  }
+  function act(kind, w) {
+    const wasWaiting = w.id;
+    if (kind === 'find') { invite(w); return; }
+    if (kind === 'consent' || kind === 'needs') {
+      const id = kind === 'needs' ? w.needs : w.id;
+      if (room.real) app.consent(id);
+      else sample.people[id] = profile.grantParentConsent(sample.people[id]);
+      resettle([id, wasWaiting]);
+    } else if (kind === 'near') {
+      if (room.real) app.addHour(w.id, w.near.to);
+      else sample.people[w.id] = profile.addHour(sample.people[w.id], w.near.to);
+      resettle([w.id, w.near.id]);
+    } else {
+      const pair = room.people[w.id].role === 'student' ? [w.id, w.far] : [w.far, w.id];
+      if (room.real) app.seat(pair[0], pair[1]);
+      else sample.across = seats.accept(sample.across, pair[0], pair[1]);
+      resettle(pair);
+    }
+    figures[wasWaiting].focus({ preventScroll: true });
+  }
+  sheet.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b || !open) return;
+    const kind = b.getAttribute('data-k');
+    const w = open;
+    closeSheet(kind === 'close');
+    if (kind !== 'close') act(kind, w);
+  });
+  win.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) closeSheet(true); });
+
+  // ---------- one desk: the lesson ----------
+
+  function newLesson(i, subject) { lesson = { i: i, subject: subject, q: 0, student: [], pupil: [], turn: 'student', end: null }; }
+  function bubble(side, Q, both) {
+    const pick = Q && lesson[side][lesson.q];
+    if (!Q) return '';
+    if (pick === undefined) return lesson.turn === side ? '<u class="think"><i></i><i></i><i></i></u>' : '';
+    return both ? '<u class="' + (pick === Q.answer ? 'ok' : 'no') + '"><bdi>' + Q.options[pick] + '</bdi></u>' : '<u>' + T('haveAnswer') + '</u>';
+  }
+  function mark(side, cls, more) {
+    return '<i class="' + (side === 'student' ? 'sa' : 'sb') + cls + '">' + T(side === 'student' ? 'markStudent' : 'markPupil') + more + '</i>';
+  }
+  function question(ch, Q, both) {
+    const S = lesson.student[lesson.q];
+    const P = lesson.pupil[lesson.q];
+    const head = both ? T(S === Q.answer && P === Q.answer ? 'bothRight' : 'talk')
+      : '<b class="' + (lesson.turn === 'student' ? 'a' : 'b') + '">' + T(lesson.turn === 'student' ? 'turnStudent' : 'turnPupil') + '</b>';
+    return '<p class="turn">' + head + '<span>' + T('question', { i: lesson.q + 1, n: ch.questions.length }) + '</span></p><h2 dir="auto">' + Q.prompt +
+      '</h2><div class="ans">' + Q.options.map((o, j) => '<button type="button" data-o="' + j + '"' + (both ? ' disabled' : '') +
+        (both && j === Q.answer ? ' class="right"' : '') + '><bdi>' + o + '</bdi>' + (both && S === j ? mark('student', '', '') : '') +
+        (both && P === j ? mark('pupil', '', '') : '') + '</button>').join('') + '</div>' +
+      (both ? '<button type="button" class="go" data-n="1">' + T(lesson.q + 1 < ch.questions.length ? 'next' : 'result') + '</button>' : '');
+  }
+  function outcome(ch, desk) {
+    const c = challenge.compare(ch, lesson.student, lesson.pupil);
+    const cell = (side, ok) => mark(side, ok ? '' : ' mis', '<span aria-hidden="true">' + (ok ? '✓' : '✗') + '</span><span class="vh"> ' +
+      T(ok ? 'right' : 'wrong') + '</span>');
+    let html = '<h2>' + T(c.together.length ? 'workOn' : 'knewAll') + '</h2><ol class="cmp">' + c.rows.map((r) => '<li><span>' +
+      (r.student && r.pupil ? '' : '<em>' + T('together') + '</em>') + '<bdi>' + r.prompt + '</bdi><b><bdi>' + r.answer + '</bdi></b></span>' +
+      cell('student', r.student) + cell('pupil', r.pupil) + '</li>').join('') + '</ol><p class="turn"><b>' + T('ended') + '</b></p><div class="ends">' +
+      OUTCOMES.map((k) => '<button type="button" data-e="' + k + '" ' + pressed(lesson.end === k) + '>' + T(k) + '</button>').join('') + '</div>';
+    if (!lesson.end) return html;
+    const before = room.real && desk.n !== -1 ? app.heldCount(desk.n) : 0;
+    html += '<p class="nx">' + nextStep({ outcome: lesson.end, heldCount: before + (lesson.end === 'held' ? 1 : 0) }).textHe.replace(/^.*?(?=הצעד הבא: )/, '') + '</p>';
+    if (!room.real) return html + '<p class="nb">' + T('logExample') + '</p>';
+    if (desk.n === -1) return html + '<p class="nb">' + T('logAcross') + '</p>';
+    return html + '<button type="button" class="go" data-log="1">' + T('log') + '</button>';
+  }
+  function renderSeat(i) {
+    const desk = plan.pairs[i];
+    if (!lesson || lesson.i !== i) newLesson(i, desk.subjects[0]);
+    const ch = challenge.challengeFor(lesson.subject);
+    const Q = ch.questions[lesson.q];
+    const both = !!Q && lesson.student[lesson.q] !== undefined && lesson.pupil[lesson.q] !== undefined;
+    $('klTitle').textContent = app.subject(lesson.subject);
+    $('klSub').textContent = time(desk.slots[0]) + ', ' + place(desk);
+    const side = (role, cls, id, dir) => '<div class="big ' + cls + (Q && !both && lesson.turn === role ? ' act' : '') + '">' + bubble(role, Q, both) +
+      art.person(id, role, { sit: true, dir: dir }) + '</div>';
+    $('klStage').innerHTML = '<div class="duo">' + side('student', 'a', desk.a, 1) + side('pupil', 'b', desk.b, -1) + '<div class="bdesk"><span class="ob">' +
+      art.prop(lesson.subject) + '</span><p><b class="sa">' + who(desk.a) + '</b><b class="sb">' + who(desk.b) + '</b></p></div></div>';
+    paper.innerHTML = (desk.subjects.length > 1 ? '<div class="tabs" role="group" aria-label="' + T('shared') + '">' + desk.subjects.map((s) =>
+      '<button type="button" data-s="' + s + '" ' + pressed(s === lesson.subject) + '>' + app.subject(s) + '</button>').join('') + '</div>' : '') +
+      (Q ? question(ch, Q, both) : outcome(ch, desk)) + (desk.regions.length > 1 ? '<button type="button" class="un" data-un="1">' + T('unseat') + '</button>' : '') +
+      '<a class="back" href="#class">' + T('back') + '</a>';
+  }
+  paper.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const get = (k) => b.getAttribute('data-' + k);
+    const desk = plan.pairs[lesson.i];
+    if (get('un')) {
+      if (room.real) app.unseat(desk.a, desk.b);
+      else sample.across = seats.dropPair(sample.across, desk.a, desk.b);
+      win.location.hash = 'class';
+      return;
+    }
+    if (get('log')) { app.logLesson(desk, lesson.subject, lesson.end); return; }
+    let focus = '';
+    if (get('s')) { newLesson(lesson.i, get('s')); focus = '[data-s="' + get('s') + '"]'; }
+    if (get('o')) {
+      lesson[lesson.turn][lesson.q] = Number(get('o'));
+      lesson.turn = lesson.turn === 'student' ? 'pupil' : 'student';
+      focus = lesson.turn === 'student' ? '[data-n]' : '[data-o]';
+    }
+    if (get('n')) { lesson.q += 1; lesson.turn = 'student'; focus = '[data-o],[data-e]'; }
+    if (get('e')) { lesson.end = get('e'); focus = '[data-e="' + lesson.end + '"]'; }
+    renderSeat(lesson.i);
+    const to = paper.querySelector(focus);
+    if (to) to.focus({ preventScroll: true });
+  });
+
+  // ---------- someone new, no name ----------
+
+  function renderAdd(error) {
+    const D = draft;
+    const student = D.role === 'student';
+    const inPeriod = (d, p) => modes.periodSlots(d, p).some((s) => D.slots.indexOf(s) !== -1);
+    const days = profile.DAYS.filter((d) => WORK_DAYS.indexOf(d) !== -1 || modes.PERIOD_NAMES.some((p) => inPeriod(d, p)));
+    const outside = D.slots.filter((s) => !modes.PERIOD_NAMES.some((p) => modes.periodSlots(s.slice(0, 3), p).indexOf(s) !== -1));
+    const heading = (key) => '<h2>' + T(key) + '</h2>';
+    const group = (cls, key, inner) => '<div class="' + cls + '" role="group" aria-label="' + T(key) + '">' + inner + '</div>';
+    $('klTitle').textContent = T(student ? 'newStudent' : 'newPupil');
+    $('klSub').textContent = T('addSub');
+    $('klAddStage').innerHTML = '<div class="solo"><div class="big ' + D.role + '">' + art.person(room.real ? room.people.length : 0, D.role) +
+      '</div><ul class="hold">' + D.subjects.map((s) => '<li>' + art.prop(s) + '</li>').join('') + '</ul></div>';
+    form.innerHTML = group('two', 'role', ['student', 'pupil'].map((r) => '<button type="button" class="' + r + '" data-r="' + r + '" ' + pressed(D.role === r) + '>' +
+      T(r === 'student' ? 'roleStudent' : 'rolePupil') + '</button>').join('')) +
+      heading('what') + group('subs', 'what', profile.SUBJECTS.map((s) => '<button type="button" data-s="' + s + '" ' + pressed(D.subjects.indexOf(s) !== -1) + '>' +
+        art.prop(s) + app.subject(s) + '</button>').join('')) +
+      heading('when') + '<table class="wk"><thead><tr><td></td>' + days.map((d) => '<th scope="col">' + T(d + '1') + '</th>').join('') + '</tr></thead><tbody>' +
+      modes.PERIOD_NAMES.map((p) => '<tr><th scope="row">' + T(p) + '</th>' + days.map((d) => '<td><button type="button" data-d="' + d + '" data-k="' + p + '" ' +
+        pressed(inPeriod(d, p)) + ' aria-label="' + T(d) + ', ' + T(p) + '">' + TICK + '</button></td>').join('') + '</tr>').join('') + '</tbody></table>' +
+      (outside.length ? '<p class="nb">' + T('also', { slots: outside.map(short).join(', ') }) + '</p>' : '') +
+      heading('where') + group('regs', 'where', regions.REGIONS.map((r) => '<button type="button" data-g="' + r + '" ' + pressed(D.region === r) + '>' + app.region(r) + '</button>').join('')) +
+      (student ? '' : '<label class="ok"><input type="checkbox" id="klOk"' + (D.ok ? ' checked' : '') + '><span>' + T('consent') + '<small>' + T('consentNote') + '</small></span></label>') +
+      '<p class="err" role="alert">' + (error || '') + '</p><button class="go" type="submit">' + T('submit') + '</button>' +
+      '<button type="button" class="lk" data-full="1">' + T('fullForm') + '</button>' + (room.real ? '' : '<p class="nb">' + T('replaces') + '</p>');
+  }
+  form.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b || b.getAttribute('type') === 'submit') return;
+    const get = (k) => b.getAttribute('data-' + k);
+    const D = draft;
+    if (get('full')) { app.fullForm(D); return; }
+    let focus = '';
+    if (get('r')) { D.role = get('r'); if (D.role === 'student') D.ok = false; focus = '[data-r="' + D.role + '"]'; }
+    if (get('s')) { const s = get('s'); D.subjects = D.subjects.indexOf(s) === -1 ? D.subjects.concat(s) : D.subjects.filter((x) => x !== s); focus = '[data-s="' + s + '"]'; }
+    if (get('g')) { D.region = get('g'); focus = '[data-g="' + D.region + '"]'; }
+    if (get('k')) {
+      const mine = modes.periodSlots(get('d'), get('k'));
+      const has = mine.some((s) => D.slots.indexOf(s) !== -1);
+      D.slots = D.slots.filter((s) => mine.indexOf(s) === -1).concat(has ? [] : mine);
+      focus = '[data-d="' + get('d') + '"][data-k="' + get('k') + '"]';
+    }
+    renderAdd();
+    const to = form.querySelector(focus);
+    if (to) to.focus({ preventScroll: true });
+  });
+  form.addEventListener('change', (e) => { if (e.target.id === 'klOk') draft.ok = e.target.checked; });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const D = draft;
+    if (!D.subjects.length) { renderAdd(T('errSubject')); return; }
+    if (!D.slots.length) { renderAdd(T('errHour')); return; }
+    const input = { role: D.role, region: D.region, availability: D.slots, subjects: D.subjects };
+    if (D.role === 'pupil') input.parentConsent = D.ok;
+    const refused = app.add(input);
+    if (refused) { renderAdd(refused); return; }
+    arrived = app.people().length - 1;
+    draft = emptyDraft(D.role, D.region);
+    win.location.hash = 'class';
+  });
+
+  // ---------- everything else ----------
+
+  function renderMore() {
+    $('klTitle').textContent = T('more');
+    $('klSub').textContent = T('moreSub');
+    $('klMore').innerHTML = MORE.map((group) => {
+      const name = group[0];
+      const on = name === 'people' ? art.person(1, 'pupil', { sit: true, dir: 1 }) + art.person(0, 'student', { sit: true, dir: -1 }) : art.prop(SHELF[name]);
+      return '<section class="shelf ' + name + '" aria-labelledby="klm-' + name + '"><div class="on">' + on + '</div><h2 id="klm-' + name + '">' + T('m.' + name) + '</h2><ul>' +
+        group[1].filter((row) => app.has(row[1])).map((row) => {
+          const note = T('m.' + row[0] + '2');
+          return '<li><a href="#go-' + row[1] + '"><b>' + T('m.' + row[0]) + '</b>' + (note.indexOf('cls.') === 0 ? '' : '<small>' + note + '</small>') + '</a></li>';
+        }).join('') + '</ul></section>';
+    }).join('');
+  }
+
+  // ---------- around the screens ----------
+
+  function notice() {
+    const text = app.problem();
+    $('klNote').hidden = !text;
+    $('klNoteText').textContent = text;
+    $('klNoteLink').textContent = T('notice');
+  }
+  function words() {
+    const fill = { klNavClass: 'class', klNavAdd: 'add', klNavMore: 'more', klExample: 'example', klPromise: 'promise', klKept: 'kept', klBackHome: 'back' };
+    Object.keys(fill).forEach((id) => { $(id).textContent = T(fill[id]); });
+    $('klFoot').textContent = T(room.real ? 'listFoot' : 'exampleFoot');
+    $('klNav').setAttribute('aria-label', T('nav'));
+    $('klWeek').setAttribute('aria-label', T('week'));
+    $('klLangs').setAttribute('aria-label', T('lang'));
+    $('klLangs').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.getAttribute('data-lang') === app.lang() ? 'true' : 'false'));
+  }
+  $('klLangs').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (b) app.setLang(b.getAttribute('data-lang'));
+  });
+
+  function showClass() {
+    lesson = null;
+    if (arrived !== null) {
+      const id = arrived;
+      arrived = null;
+      day = 'ALL';
+      plan = seats.seating(room.people, room.across);
+      seated = plan.pairs.length;
+      crowd();
+      settle(() => layout(plan.pairs.length));
+      const el = figures[id];
+      const to = el.style.top;
+      settle(() => { el.style.top = floor.clientHeight + 'px'; });
+      el.style.top = to;
+      el.classList.add('hop');
+      win.setTimeout(() => el.classList.remove('hop'), 1800);
+      const w = plan.wait.find((u) => u.id === id);
+      if (w) later(() => openSheet(w), still ? 0 : 900);
+      return;
+    }
+    if (changed()) { crowd(); play(); return; }
+    plan = seats.seating(room.people, room.across);
+    settle(() => layout(plan.pairs.length));
+  }
+
+  // #class, #seat-N, #add and #more are drawn here; #people, #match ... and #go-<id> open the other screens.
+  function route(event) {
+    const h = String(win.location.hash || '').slice(1);
+    const tool = h.indexOf('go-') === 0 ? h.slice(3) : TOOLS.indexOf(h) !== -1 ? 'nav-' + h : '';
+    if (!tool && view === 'tools' && h && !/^(class|seat-\d+|add|more)$/.test(h)) return; // a link inside a screen
+    enter();
+    stop();
+    closeSheet();
+    const seatNo = /^seat-(\d+)$/.exec(h);
+    if (seatNo) plan = seats.seating(room.people, room.across);
+    view = tool ? 'tools' : seatNo && plan.pairs[Number(seatNo[1])] ? 'seat' : h === 'add' || h === 'more' ? h : 'class';
+    ['class', 'seat', 'add', 'more'].forEach((v) => { $('klView-' + v).hidden = v !== view; });
+    $('klMain').hidden = view === 'tools';
+    $('klChalk').hidden = view === 'tools';
+    $('klEnd').hidden = view === 'tools';
+    $('tools').hidden = view !== 'tools';
+    $('toolTabs').hidden = view !== 'tools';
+    doc.body.classList.toggle('kl-on', view !== 'tools');
+    $('klExample').hidden = room.real || (view !== 'class' && view !== 'seat');
+    const here = { klNavClass: 'class', klNavAdd: 'add', klNavMore: 'more' };
+    const now = view === 'seat' ? 'class' : view === 'tools' ? 'more' : view;
+    Object.keys(here).forEach((id) => { if (here[id] === now) $(id).setAttribute('aria-current', view === 'seat' || view === 'tools' ? 'true' : 'page'); else $(id).removeAttribute('aria-current'); });
+    words();
+    notice();
+    if (view === 'tools') { app.open(tool); return; }
+    win.scrollTo(0, 0);
+    if (view === 'class') showClass();
+    if (view === 'seat') renderSeat(Number(seatNo[1]));
+    if (view === 'add') renderAdd();
+    if (view === 'more') renderMore();
+    if (event) $('klTitle').focus({ preventScroll: true });
+  }
+
+  win.addEventListener('hashchange', route);
+  let width = floor.clientWidth;
+  win.addEventListener('resize', () => {
+    if (view !== 'class' || floor.clientWidth === width) return;
+    width = floor.clientWidth;
+    settle(() => (seated || !timers.length || !plan.pairs.length ? layout(seated) : layout(0, true)));
+  });
+  route();
+  if (view === 'class') width = floor.clientWidth;
+
+  return {
+    // the language changed: the same place, in other words
+    refresh() {
+      if (figures.length) crowd();
+      if (view === 'tools') words();
+      else route();
+    },
+    // a tab was pressed inside the other screens: the address follows, so a reload opens the same one
+    toolShown(name) { if (view === 'tools') win.history.replaceState(null, '', '#' + name); }
+  };
+}
+
+module.exports = { mount, loadFonts, MORE };
+  __registry["class-home"] = module.exports;
 })();
 
 /* ===== src/lib/flow.js ===== */
@@ -9288,6 +10866,7 @@ const ACCEPTED_FIELDS = Object.freeze([
 	"queue",
 	"log",
 	"attendance",
+	"across",
 ]);
 const INVALID_STATE_ERROR = 'invalid stored state';
 const INVALID_STORED_PERSON_PREFIX = 'invalid stored person';
@@ -9445,6 +11024,28 @@ function storedPerson(person, at) {
 	}
 }
 
+// The pairs from two regions the coordinator accepted on the class map: two list positions each, and no
+// other key, so nothing can ride in on them. They are written only when there are any, so a document
+// without them is the same bytes as before.
+function loadAcross(list, people) {
+	if (list === undefined) return [];
+	const bad = new Error(`${INVALID_STATE_ERROR}: across`);
+	if (!Array.isArray(list)) throw bad;
+	return list.map((pair) => {
+		if (pair === null || typeof pair !== "object" || Array.isArray(pair)) throw bad;
+		if (Object.keys(pair).some((k) => k !== "student" && k !== "pupil"))
+			throw new Error(PERSONAL_DATA_ERROR);
+		if (
+			!Number.isInteger(pair.student) ||
+			!Number.isInteger(pair.pupil) ||
+			people[pair.student]?.role !== "student" ||
+			people[pair.pupil]?.role !== "pupil"
+		)
+			throw bad;
+		return Object.freeze({ student: pair.student, pupil: pair.pupil });
+	});
+}
+
 // Re-validate a plain document (parsed JSON) into a frozen state. Order matters: the queue is rebuilt
 // first because the log's rows are checked against it.
 function fromDocument(doc) {
@@ -9469,11 +11070,13 @@ function fromDocument(doc) {
 	const attendance = deserializeAttendance(
 		doc.attendance === undefined ? [] : doc.attendance,
 	);
+	const across = loadAcross(doc.across, people);
 	return Object.freeze({
 		people: Object.freeze(people),
 		queue: queue,
 		log: log,
 		attendance: attendance,
+		...(across.length ? { across: Object.freeze(across) } : {}),
 	});
 }
 
@@ -9507,6 +11110,7 @@ function serialize(state) {
 		queue: state.queue,
 		log: state.log,
 		attendance: attendance,
+		...(state.across?.length ? { across: loadAcross(state.across, people) } : {}),
 	});
 }
 
@@ -10167,7 +11771,7 @@ module.exports = {
       scheduleLib = __registry.schedule, capacityLib = __registry.capacity,
       reportsLib = __registry.reports, semesterLib = __registry.semester,
       attendance = __registry.attendance, i18n = __registry.i18n,
-      nextStepLib = __registry['next-step'],
+      nextStepLib = __registry['next-step'], seatingLib = __registry.seating,
       pairChallenge = __registry['pair-challenge'];
   var $ = function (id) { return document.getElementById(id); };
   // Offline PWA registration (stage 12): same-origin http(s) only. On file:// or without the API this
@@ -10609,7 +12213,8 @@ module.exports = {
   // Only what the engine accepts is ever held: role, region, availability, subjects. No name, ever.
   // The roster lives in this browser only (MVP item 7): one localStorage key, no server, and a stored
   // record is re-validated by src/lib/store.js on every load, so devtools cannot smuggle a name in.
-  var state = { people: [], queue: null, log: null, attendance: [], pairs: [] };
+  // across: the pairs from two regions the coordinator accepted on the class map, as list positions (store.js)
+  var state = { people: [], queue: null, log: null, attendance: [], pairs: [], across: [] };
   if (typeof window !== 'undefined') window.state = state;
   var draft = { subjects: [], availability: [] };
   // When the browser does not hand out its storage at all (site data blocked in the settings, a sandboxed
@@ -10772,6 +12377,8 @@ module.exports = {
     decideStatus: 'תור היחידות השתנה',
     sessionStatus: 'יומן השיעורים השתנה'
   };
+  // What the browser's storage did last, when it was not what the screen shows: '' or the line that says so.
+  var storageLine = '';
   function save(statusId) {
     if (wipeArmed) {
       setWipeArmed(false);
@@ -10780,8 +12387,10 @@ module.exports = {
     // a save into the memory fallback "works", but nothing reached the browser's storage: same line
     if (!store.save(state) || storageBlocked) {
       say(statusId, $(statusId).textContent + ' ' + (storageBlocked ? MEMORY_ONLY_HE : writeRefusedHe()), true);
+      storageLine = $(statusId).textContent;
       return;
     }
+    storageLine = '';
     // the key now holds this state: the document load() refused is no longer under it (its copy, if one
     // was written, still sits beside it)
     refusedOnKey = false;
@@ -10829,7 +12438,8 @@ module.exports = {
                 return withTopics;
               }),
               queue: restored.queue,
-              log: restored.log
+              log: restored.log,
+              across: restored.across
             },
             problem: null,
             kept: false
@@ -10837,7 +12447,7 @@ module.exports = {
         }
       } catch (e) {}
     }
-    state = { people: loaded.state.people.slice(), queue: loaded.state.queue, log: loaded.state.log, attendance: Array.isArray(loaded.state.attendance) ? loaded.state.attendance.slice() : (loaded.state.attendance && Array.isArray(loaded.state.attendance.entries) ? loaded.state.attendance.entries.slice() : []), pairs: loaded.state.pairs || [] };
+    state = { people: loaded.state.people.slice(), queue: loaded.state.queue, log: loaded.state.log, attendance: Array.isArray(loaded.state.attendance) ? loaded.state.attendance.slice() : (loaded.state.attendance && Array.isArray(loaded.state.attendance.entries) ? loaded.state.attendance.entries.slice() : []), pairs: loaded.state.pairs || [], across: (loaded.state.across || []).slice() };
     if (typeof window !== 'undefined') window.state = state;
     refusedOnKey = !!loaded.problem;
     refusedKept = !!(loaded.problem && loaded.kept);
@@ -10866,6 +12476,7 @@ module.exports = {
         ? ' גם העותק שנשמר בצד בטעינה שנדחתה קודם נשאר כמו שהיה, ולא נכתב עליו.'
         : ' גם ' + (copies - 1) + ' העותקים שנשמרו בצד בטעינות שנדחו קודם נשארו כמו שהיו, ולא נכתב עליהם.'), true);
     }
+    if (loaded.problem || storageBlocked) storageLine = $('addStatus').textContent;
     resetMatchView();
   }
 
@@ -11169,56 +12780,71 @@ module.exports = {
     made = Object.assign({}, made);
     if (targetAITopics.length) made.target_ai_topics = targetAITopics;
     if (aiLevel === 'beginner' || aiLevel === 'advanced') made.aiLevel = aiLevel;
+    admit(made);
+  });
+  // One more person on the list, from the form here or from the short form of the class map.
+  function admit(made) {
     state.people.push(made);
     resetMatchView();
     clearDraft();
     renderPeople();
     say('addStatus', 'נוסף. סך הכול ' + countHe(state.people.length, 'משתתף', 'משתתפים') + '.');
     save('addStatus');
-  });
+  }
+  // A stored person with one thing changed. target_ai_topics and area sit beside the profile, not in it
+  // (makeProfile refuses them), so they are set aside for the change and put back on the new record.
+  function changedPerson(who, change) {
+    var input = Object.assign({}, who);
+    delete input.target_ai_topics;
+    delete input.area;
+    var next = Object.assign({}, change(input));
+    if (who.target_ai_topics && who.target_ai_topics.length) next.target_ai_topics = who.target_ai_topics;
+    if (who.area) next.area = who.area;
+    return next;
+  }
+
+  function flipConsent(index) {
+    var who = state.people[index];
+    var flipped;
+    try {
+      flipped = changedPerson(who, function (p) {
+        return match.hasParentConsent(p) ? profile.revokeParentConsent(p) : profile.grantParentConsent(p);
+      });
+    } catch (err) { say('addStatus', 'לא בוצע: ' + errorHe(err) + '.', true); return; }
+    state.people[index] = flipped;
+    // A pairs file already down still pairs this pupil if they were in it: "לא ישודך" alone left the
+    // coordinator crossing names against a file that pairs a pupil whose parent consent is withdrawn.
+    var inFile = null;
+    (filePairs || []).forEach(function (fp) {
+      if (fp.person === who) { fp.person = flipped; inFile = fp; }
+    });
+    var fileNo = filePeople ? filePeople.indexOf(who) + 1 : 0;
+    if (fileNo) filePeople[fileNo - 1] = flipped;
+    // Granting the reverse way: the file lists this pupil under "לא שובצו" with the no-consent reason.
+    var fileSaysNoConsent = fileNo && fileNoConsent && fileNoConsent.indexOf(fileNo) !== -1;
+    // A pupil the file does not pair may still be in its cross-region section, offered to a student there.
+    var inFileAcross = null;
+    if (!inFile && fileNo) (fileAcross || []).forEach(function (fa) { if (!inFileAcross && fa.pupil === fileNo) inFileAcross = fa; });
+    resetMatchView();
+    renderPeople();
+    say('addStatus', match.hasParentConsent(flipped) ? 'סומן אישור הורה. התלמיד נכנס לשידוך הבא.' + (fileSaysNoConsent
+        ? ' בקובץ הזוגות שירד קודם הוא עדיין ברשימת "לא שובצו" (תלמיד #' + fileNo + ') עם הסיבה שאין אישור הורה: ' +
+          'הקובץ לא מתעדכן לבד - לחץ "חשב שידוך" והורד אותו מחדש.'
+        : '')
+      : 'האישור בוטל. התלמיד נשאר ברשימה אבל לא ישודך.' + (inFile
+        ? ' בקובץ הזוגות שירד קודם הוא עדיין בזוג ' + inFile.pair + ' (תלמיד #' + inFile.pupil + ' עם סטודנט מלמד #' +
+          inFile.student + '): הקובץ לא מתעדכן לבד - לחץ "חשב שידוך" והורד אותו מחדש.'
+        : inFileAcross
+        ? ' בקובץ הזוגות שירד קודם הוא עדיין בהצעות בין אזורים (תלמיד #' + inFileAcross.pupil + ' עם סטודנט מלמד #' +
+          inFileAcross.student + '): הקובץ לא מתעדכן לבד - לחץ "חשב שידוך" והורד אותו מחדש.'
+        : ''));
+    save('addStatus');
+  }
 
   $('peopleList').addEventListener('click', function (ev) {
     var c = ev.target.getAttribute('data-consent');
-    let profileInput;
-    let flipped;
     if (c !== null) {
-      var who = state.people[Number(c)];
-      profileInput = Object.assign({}, who);
-      delete profileInput.target_ai_topics;
-      try {
-        flipped = match.hasParentConsent(who) ? profile.revokeParentConsent(profileInput) : profile.grantParentConsent(profileInput);
-      } catch (err) { say('addStatus', 'לא בוצע: ' + errorHe(err) + '.', true); return; }
-      flipped = Object.assign({}, flipped);
-      if (who.target_ai_topics && who.target_ai_topics.length) flipped.target_ai_topics = who.target_ai_topics;
-      if (who.aiLevel) flipped.aiLevel = who.aiLevel;
-      state.people[Number(c)] = flipped;
-      // A pairs file already down still pairs this pupil if they were in it: "לא ישודך" alone left the
-      // coordinator crossing names against a file that pairs a pupil whose parent consent is withdrawn.
-      var inFile = null;
-      (filePairs || []).forEach(function (fp) {
-        if (fp.person === who) { fp.person = flipped; inFile = fp; }
-      });
-      var fileNo = filePeople ? filePeople.indexOf(who) + 1 : 0;
-      if (fileNo) filePeople[fileNo - 1] = flipped;
-      // Granting the reverse way: the file lists this pupil under "לא שובצו" with the no-consent reason.
-      var fileSaysNoConsent = fileNo && fileNoConsent && fileNoConsent.indexOf(fileNo) !== -1;
-      // A pupil the file does not pair may still be in its cross-region section, offered to a student there.
-      var inFileAcross = null;
-      if (!inFile && fileNo) (fileAcross || []).forEach(function (fa) { if (!inFileAcross && fa.pupil === fileNo) inFileAcross = fa; });
-      resetMatchView();
-      renderPeople();
-      say('addStatus', match.hasParentConsent(flipped) ? 'סומן אישור הורה. התלמיד נכנס לשידוך הבא.' + (fileSaysNoConsent
-          ? ' בקובץ הזוגות שירד קודם הוא עדיין ברשימת "לא שובצו" (תלמיד #' + fileNo + ') עם הסיבה שאין אישור הורה: ' +
-            'הקובץ לא מתעדכן לבד - לחץ "חשב שידוך" והורד אותו מחדש.'
-          : '')
-        : 'האישור בוטל. התלמיד נשאר ברשימה אבל לא ישודך.' + (inFile
-          ? ' בקובץ הזוגות שירד קודם הוא עדיין בזוג ' + inFile.pair + ' (תלמיד #' + inFile.pupil + ' עם סטודנט מלמד #' +
-            inFile.student + '): הקובץ לא מתעדכן לבד - לחץ "חשב שידוך" והורד אותו מחדש.'
-          : inFileAcross
-          ? ' בקובץ הזוגות שירד קודם הוא עדיין בהצעות בין אזורים (תלמיד #' + inFileAcross.pupil + ' עם סטודנט מלמד #' +
-            inFileAcross.student + '): הקובץ לא מתעדכן לבד - לחץ "חשב שידוך" והורד אותו מחדש.'
-          : ''));
-      save('addStatus');
+      flipConsent(Number(c));
       var consentBtn = $('consentBtn-' + c);
       if (consentBtn && consentBtn.focus) consentBtn.focus();
       return;
@@ -11233,12 +12859,13 @@ module.exports = {
     // and, when a file went down, that its numbers are the ones from before this deletion.
     var moved = state.people.length - 1 - delIndex;
     state.people.splice(delIndex, 1);
+    state.across = seatingLib.dropPerson(state.across, delIndex);
     resetMatchView();
     renderPeople();
     // The file names everyone who was on the list when it went down, so deleting one of them - the last
     // one too, who moves nobody - leaves a number in the file for someone no longer here: the next one
     // added takes that number on the screen, and a pair in the file may still hold the deleted one.
-    fileNo = filePeople ? filePeople.indexOf(gone) + 1 : 0;
+    var fileNo = filePeople ? filePeople.indexOf(gone) + 1 : 0;
     var filePair = null;
     (filePairs || []).forEach(function (fp) { if (fileNo && (fp.pupil === fileNo || fp.student === fileNo)) filePair = fp; });
     // Someone the file does not pair may be in its cross-region section, offered to someone in another region.
@@ -11483,7 +13110,7 @@ module.exports = {
     var validRows = lastCsvResult ? lastCsvResult.validRows : [];
     var next = commitFn(state, validRows);
     if (next && next !== state) {
-      state = { people: (next.people || []).slice(), queue: next.queue || state.queue, log: next.log || state.log, attendance: state.attendance, pairs: state.pairs };
+      state = { people: (next.people || []).slice(), queue: next.queue || state.queue, log: next.log || state.log, attendance: state.attendance, pairs: state.pairs, across: state.across };
       if (typeof window !== 'undefined') window.state = state;
     }
     resetMatchView();
@@ -11602,6 +13229,12 @@ module.exports = {
 
   function resetMatchView() {
     last = null;
+    // the advanced match, its schedule and a report describe the list they were built from too
+    if (lastMatch2 || lastSchedule) {
+      lastMatch2 = null; lastSchedule = null; lastReport = null; lockedKeys = {};
+      ['match2Out', 'scheduleOut', 'reportOut'].forEach(function (id) { $(id).innerHTML = ''; });
+      ['match2Status', 'scheduleStatus', 'report2Status'].forEach(function (id) { say(id, ''); });
+    }
     $('summary').innerHTML = '<p class="empty">' + S('emptyAfterMatch') + '</p>';
     $('pairs').innerHTML = '<p class="empty">' + S('emptyAfterMatch') + '</p>';
     $('unmatched').innerHTML = '<p class="empty">' + S('emptyAfterMatch') + '</p>';
@@ -11636,10 +13269,17 @@ module.exports = {
         return match.hasOverlap(me.availability, p.person.availability) && match.hasOverlap(me.subjects, p.person.subjects);
       }).map(function (p) { return p.number; });
     });
-    var across =match.matchAcrossRegions(S, P, pairs).map(function (p) {
+    // seated: pairs from two regions the coordinator accepted on the class map; across: what is still a suggestion
+    var acrossPlan = seatingLib.seatAcross(state.people, pairs, state.across);
+    var inNumbers = function (p) {
       return { studentRegion: p.studentRegion, pupilRegion: p.pupilRegion,
                student: r.students[p.studentIndex].number, pupil: r.pupils[p.pupilIndex].number,
                sharedSubjects: p.sharedSubjects, sharedSlots: p.sharedSlots };
+    };
+    var across = acrossPlan.offers.map(inNumbers);
+    var seated = acrossPlan.seated.map(inNumbers);
+    left = left.filter(function (x) {
+      return !seated.some(function (p) { return p[x.role] === x.e.number; });
     });
     // for reasonHe: the partner the cross-region pass suggests for a left person, if any
     left.forEach(function (x) {
@@ -11666,7 +13306,7 @@ module.exports = {
       });
     }).length;
     return {
-      students: S.length, pupils: P.length, left: left, across: across, barredByConsent: barredByConsent,
+      students: S.length, pupils: P.length, left: left, across: across, seated: seated, barredByConsent: barredByConsent,
       pairs: pairs.map(function (p) {
         var sEntry = r.students[p.studentIndex];
         var pEntry = r.pupils[p.pupilIndex];
@@ -11716,6 +13356,7 @@ module.exports = {
     $('summary').innerHTML = '<p class="hint">' + countHe(m.pairs.length, 'זוג', 'זוגות') + '. ' +
       countHe(shortPupils.length - noConsent, 'תלמיד', 'תלמידים') + ' בלי סטודנט, ' +
       countHe(shortStudents, 'סטודנט', 'סטודנטים') + ' בלי תלמיד.' +
+      (m.seated.length ? ' ' + countHe(m.seated.length, 'זוג', 'זוגות') + ' בין אזורים ' + (m.seated.length === 1 ? 'שובץ' : 'שובצו') + ' במפת הכיתה.' : '') +
       (m.across.length ? ' אפשר עוד ' + countHe(m.across.length, 'זוג', 'זוגות') + ' בין אזורים.' : '') + '</p>' +
       (noConsentFits ? '<p class="hint">' + (noConsentFits === 1
         ? 'תלמיד אחד מחכה לאישור הורה; באזור שלו יש סטודנט שחולק איתו שעה ומקצוע.'
@@ -11731,7 +13372,8 @@ module.exports = {
           '</span></div>'; }).join('') : '');
   }
 
-  $('runMatch').addEventListener('click', function () {
+  $('runMatch').addEventListener('click', runMatchNow);
+  function runMatchNow() {
     var m = computeMatch();
     if (!m) {
       resetMatchView();
@@ -11765,14 +13407,16 @@ module.exports = {
         x.e.person.subjects.map(function (s) { return esc(SUBJECT_HE[s] || s); }).join(', ') +
         '<br>' + reasonHe(x.reason, x.role, x) + '</span></div>';
     }).join('') : '<p class="empty">' + S('allMatched') + '</p>';
-    $('across').innerHTML = m.across.length ? m.across.map(function (p) {
+    var acrossList = m.seated.concat(m.across);
+    $('across').innerHTML = acrossList.length ? acrossList.map(function (p) {
       var student = state.people[p.student - 1] || {};
       var pupil = state.people[p.pupil - 1] || {};
       var overlapSlots = getWeeklyOverlapSlots(student, pupil);
       var overlapText = weeklyOverlapBadgeText(overlapSlots, currentLang);
       var levelFitText = aiLevelBadgeText(student.aiLevel, pupil.aiLevel, currentLang);
       return '<div class="item pair"><b>' + ROLE_HE.pupil + ' #' + p.pupil + ' (' + esc(REGION_HE[p.pupilRegion] || p.pupilRegion) +
-        ') עם ' + ROLE_HE.student + ' #' + p.student + ' (' + esc(REGION_HE[p.studentRegion] || p.studentRegion) + ')</b>' +
+        ') עם ' + ROLE_HE.student + ' #' + p.student + ' (' + esc(REGION_HE[p.studentRegion] || p.studentRegion) + ')' +
+        (m.seated.indexOf(p) !== -1 ? ' <span class="pill status-tag">שובץ במפת הכיתה</span>' : '') + '</b>' +
         '<span class="meta">מקצועות משותפים: ' + p.sharedSubjects.map(function (s) { return esc(SUBJECT_HE[s] || s); }).join(', ') +
         '<br>שעות משותפות: ' + p.sharedSlots.map(function (s) { return esc(slotHe(s)); }).join(', ') +
         '<br><span class="match-overlap-slots pill" data-slots="' + esc(overlapSlots.join(',')) + '">' + esc(overlapText) + '</span>' +
@@ -11787,7 +13431,7 @@ module.exports = {
     say('matchStatus', countHe(m.pairs.length, 'זוג', 'זוגות') + ' מתוך ' +
       countHe(m.students, 'סטודנט', 'סטודנטים') + (m.pupils === 1 ? ' ו' : ' ו-') + countHe(m.pupils, 'תלמיד', 'תלמידים') +
       '. המספרים הם המקום ברשימת המשתתפים.');
-  });
+  }
 
   function csvCell(v) {
     var t = String(v);
@@ -11802,6 +13446,10 @@ module.exports = {
       say('matchStatus', 'קודם לחץ "חשב שידוך" — הקובץ נבנה מהשידוך האחרון.', true);
       return;
     }
+    var acrossRow = function (p) {
+      rows.push(csvRow([p.pupil, REGION_HE[p.pupilRegion] || p.pupilRegion, p.student, REGION_HE[p.studentRegion] || p.studentRegion,
+        subjectsHe(p.sharedSubjects), slotsHe(p.sharedSlots)]));
+    };
     var rows = [csvRow(['זוג', 'אזור', 'סטודנט (מספר ברשימה)', 'תלמיד (מספר ברשימה)', 'מקצועות משותפים', 'שעות משותפות'])];
     last.pairs.forEach(function (p, i) {
       rows.push(csvRow([i + 1, REGION_HE[p.region] || p.region, p.student, p.pupil,
@@ -11814,6 +13462,12 @@ module.exports = {
       rows.push(csvRow([ROLE_HE[x.role], x.e.number, REGION_HE[x.e.person.region] || x.e.person.region,
         subjectsHe(x.e.person.subjects), reasonHe(x.reason, x.role, x)]));
     });
+    if (last.seated.length) {
+      rows.push('');
+      rows.push(csvRow(['זוגות בין אזורים ששובצו במפת הכיתה (יומן השיעורים רושם רק זוג מאותו אזור)']));
+      rows.push(csvRow(['תלמיד (מספר ברשימה)', 'אזור התלמיד', 'סטודנט (מספר ברשימה)', 'אזור הסטודנט', 'מקצועות משותפים', 'שעות משותפות']));
+      last.seated.forEach(acrossRow);
+    }
     if (last.across.length) {
       rows.push('');
       // The file is read in a spreadsheet, away from the card's hint, so its section header says what the
@@ -11822,10 +13476,7 @@ module.exports = {
       rows.push(csvRow(['הצעות בין אזורים (טקסט בלבד, הרכז מחליט; יומן השיעורים רושם רק זוג מאותו אזור, ' +
         'אז שיעור של זוג כזה לא נרשם ביומן ולא נספר בסיכום לרשות)']));
       rows.push(csvRow(['תלמיד (מספר ברשימה)', 'אזור התלמיד', 'סטודנט (מספר ברשימה)', 'אזור הסטודנט', 'מקצועות משותפים', 'שעות משותפות']));
-      last.across.forEach(function (p) {
-        rows.push(csvRow([p.pupil, REGION_HE[p.pupilRegion] || p.pupilRegion, p.student, REGION_HE[p.studentRegion] || p.studentRegion,
-          subjectsHe(p.sharedSubjects), slotsHe(p.sharedSlots)]));
-      });
+      last.across.forEach(acrossRow);
     }
     var blob = new Blob(['\ufeff' + rows.join('\r\n') + '\r\n'], { type: 'text/csv;charset=utf-8' });
     var a = document.createElement('a');
@@ -11844,7 +13495,7 @@ module.exports = {
     });
     fileNoConsent = last.left.filter(function (x) { return x.role === 'pupil' && x.reason === 'NO_PARENT_CONSENT'; })
       .map(function (x) { return x.e.number; });
-    fileAcross = last.across.map(function (p) { return { pupil: p.pupil, student: p.student }; });
+    fileAcross = last.seated.concat(last.across).map(function (p) { return { pupil: p.pupil, student: p.student }; });
     say('matchStatus', 'הקובץ peered-pairs.csv ירד: ' + countHe(last.pairs.length, 'זוג', 'זוגות') + ' ו' +
       (last.left.length === 0 ? 'כולם שובצו.' : last.left.length === 1 ? 'אחד שלא שובץ.' : '-' + last.left.length + ' שלא שובצו.'));
   });
@@ -11856,7 +13507,7 @@ module.exports = {
       say('matchStatus', 'קודם לחץ "חשב שידוך" — הקובץ נבנה מהשידוך האחרון.', true);
       return;
     }
-    var csvText = match.matchSummaryCsv(last, state.people);
+    var csvText = match.matchSummaryCsv(Object.assign({}, last, { across: last.seated.concat(last.across) }), state.people);
     var blob = new Blob(['\ufeff' + csvText], { type: 'text/csv;charset=utf-8' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -13261,7 +14912,7 @@ module.exports = {
     fileNoConsent = null;
     fileAcross = null;
     var empty = storeLib.emptyState();
-    state = { people: [], queue: empty.queue, log: empty.log, attendance: [], pairs: [] };
+    state = { people: [], queue: empty.queue, log: empty.log, attendance: [], pairs: [], across: [] };
     if (typeof window !== 'undefined') window.state = state;
     clearDraft();
     resetMatchView();
@@ -15056,12 +16707,19 @@ module.exports = {
   }
   refreshBackupMatchesBtnLabel();
 
+  // The pairs a schedule is built from: the advanced match when it was run, otherwise the pairs of the class
+  // map, and with either the pairs from two regions the coordinator accepted there, if both are still free.
+  function schedulePairs() {
+    var base = lastMatch2 ? lastMatch2.pairs : currentPairs();
+    return base.concat(seatingLib.seatAcross(state.people, base, state.across).seated);
+  }
   function runScheduleNow() {
-    if (!lastMatch2) { say('scheduleStatus', 'קודם לחצו "חשב שידוך מתקדם".', true); return; }
+    var pairs = schedulePairs();
+    if (!lastMatch2 && !pairs.length) { say('scheduleStatus', 'קודם לחצו "חשב שידוך מתקדם".', true); return; }
     var r = rosterSplit();
-    lastSchedule = scheduleLib.buildSchedule(lastMatch2.pairs, { students: r.students, pupils: r.pupils });
+    lastSchedule = scheduleLib.buildSchedule(pairs, { students: r.students, pupils: r.pupils });
     var conflicts = scheduleLib.findConflicts(lastSchedule.sessions);
-    var alts = lastMatch2.pairs.length ? scheduleLib.suggestAlternatives(lastMatch2.pairs[0], lastSchedule.sessions) : [];
+    var alts = pairs.length ? scheduleLib.suggestAlternatives(pairs[0], lastSchedule.sessions) : [];
     var cap = capacityLib.analyzeCapacity(r.students, r.pupils);
     var html = '<div class="item"><b>מפגשים בלוח: ' + lastSchedule.sessions.length + '</b>' +
       '<span class="meta">התנגשויות: ' + conflicts.length + ' · ממתינים: ' + lastSchedule.waitlist.length + '</span></div>';
@@ -15076,8 +16734,8 @@ module.exports = {
   function ensureSchedule() {
     var r = rosterSplit();
     if (lastSchedule || !r.students.length || !r.pupils.length) return;
-    if (!lastMatch2) runMatch2Now();
-    if (lastMatch2) runScheduleNow();
+    if (!lastMatch2 && !schedulePairs().length) runMatch2Now();
+    runScheduleNow();
   }
 
   function reportData(fromISO) {
@@ -15130,6 +16788,7 @@ module.exports = {
   // One tab stop for the whole bar (the WAI-ARIA tabs pattern): the selected tab is in the Tab order,
   // the others are not, and the arrow keys walk the bar. Which tab an arrow lands on is tabnav.stepTab,
   // so the right-to-left rule (ArrowLeft goes forward on a Hebrew screen) is tested, not guessed here.
+  var classHome = null;
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
   function activate(tab, focus) {
     tabs.forEach(function (t) {
@@ -15149,6 +16808,7 @@ module.exports = {
     if (tab.id === 'nav-guide') { renderGuide(); renderAITopicsSummary(); renderScholarshipHoursSummary(); renderDropoutRiskList(); renderChallengeForm(); renderChallengeLeaderboard(); renderRegionalBalance(); renderCycleTrends(); }
     if (focus) tab.focus();
     window.scrollTo(0, 0);
+    if (classHome) classHome.toolShown(tab.id.replace('nav-', ''));
   }
   for (const id of ["nav-guide", "nav-reports"]) {
     const el = $(id);
@@ -15435,6 +17095,7 @@ module.exports = {
     if (lastPilotReadinessResult && typeof renderPilotReadinessOutput === 'function') {
       renderPilotReadinessOutput(lastPilotReadinessResult);
     }
+    if (classHome) classHome.refresh();
   }
   var langSelEl = $('langSelect');
   if (langSelEl) { langSelEl.value = currentLang; langSelEl.addEventListener('change', function () { applyLanguage(langSelEl.value); }); }
@@ -15463,6 +17124,91 @@ module.exports = {
     window.handleCheckPilotReadiness = handleCheckPilotReadiness;
     window.evaluatePilotReadiness = (storeLib && storeLib.evaluatePilotReadiness);
     window.getRecommendedToolsForTopics = (curriculumLib && curriculumLib.getRecommendedToolsForTopics);
+  }
+
+  // ---------- the class map ----------
+
+  // What the opening screen may do here, and nothing more: read the list, and change it through the same
+  // functions, checks and save line the screens below use.
+  function setHere(id, value) { $(id).value = value; }
+  var lessonToLog = null; // fills the lesson form once its screen has opened and built its lists
+  function openTool(id) {
+    // the match the map shows is on the match screen when it opens
+    if (!last && splitByRole().students.length && splitByRole().pupils.length) runMatchNow();
+    var el = $(id);
+    var panel = el.closest('[role=tabpanel]');
+    var tab = el.getAttribute('role') === 'tab' ? el : panel && $(panel.getAttribute('aria-labelledby'));
+    if (tab) activate(tab, false);
+    if (lessonToLog) { lessonToLog(); lessonToLog = null; }
+    if (tab === el) return;
+    (el.closest('.card') || el).scrollIntoView();
+    if (/^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(el.tagName)) el.focus({ preventScroll: true });
+  }
+  // the two typefaces of src/fonts (SIL OFL 1.1), put here by the build so the app stays one file
+  __registry['class-home'].loadFonts(window, [{"family":"Assistant","weight":"200 800","range":"U+0590-05FF, U+200E-2011","data":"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"},{"family":"Assistant","weight":"200 800","range":"U+0020-00FF, U+2013-201E, U+2022, U+2026, U+20AA, U+2212","data":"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"},{"family":"Suez One","weight":"400","range":"U+0590-05FF, U+200E-2011","data":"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"},{"family":"Suez One","weight":"400","range":"U+0020-00FF, U+2013-201E, U+2022, U+2026, U+20AA, U+2212","data":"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"}]);
+  classHome = __registry['class-home'].mount(window, {
+    people: function () { return state.people; },
+    across: function () { return state.across; },
+    lang: function () { return currentLang; },
+    region: function (code) { return REGION_HE[code] || code; },
+    subject: function (code) { return SUBJECT_HE[code] || code; },
+    // a refused list, a blocked storage, a save that failed: the line the people screen shows
+    problem: function () { return storageLine; },
+    add: function (input) {
+      var made;
+      try { made = profile.makeProfile(input); } catch (err) { return errorHe(err) + '.'; }
+      admit(made);
+      return '';
+    },
+    consent: function (index) { if (!match.hasParentConsent(state.people[index])) flipConsent(index); },
+    addHour: function (index, slot) {
+      state.people[index] = changedPerson(state.people[index], function (p) { return profile.addHour(p, slot); });
+      resetMatchView(); renderPeople();
+      say('addStatus', 'נוספה ל' + ROLE_HE[state.people[index].role] + ' #' + (index + 1) + ' שעה פנויה: ' + slotHe(slot) + '.');
+      save('addStatus');
+    },
+    seat: function (student, pupil) { setAcross(seatingLib.accept(state.across, student, pupil)); },
+    unseat: function (student, pupil) { setAcross(seatingLib.dropPair(state.across, student, pupil)); },
+    heldCount: function (pairIndex) { return nextStepLib.heldCountFor(state.attendance, pairIndex); },
+    // the lesson form, filled with what the map knows; the unit is chosen there, and there it is logged
+    logLesson: function (desk, subject, outcome) {
+      lessonToLog = function () {
+        setHere('sessionPair', String(desk.n));
+        renderSessionChoices(currentPairs());
+        setHere('sessionSlot', desk.slots[0]);
+        setHere('sessionSubject', subject);
+        renderSessionUnits();
+        setHere('sessionOutcome', outcome);
+        updatePairTotalHoursBadge();
+      };
+      window.location.hash = 'go-logSession';
+    },
+    fullForm: function (d) {
+      clearDraft();
+      draft = { subjects: d.subjects.slice(), availability: d.slots.slice() };
+      setHere('role', d.role); setHere('region', d.region);
+      $('consentRow').hidden = d.role !== 'pupil';
+      $('consent').checked = d.role === 'pupil' && d.ok;
+      Array.prototype.forEach.call($('subjects').children, function (b) {
+        b.setAttribute('aria-pressed', d.subjects.indexOf(b.getAttribute('data-subject')) !== -1 ? 'true' : 'false');
+      });
+      syncHourGrid(); renderPeriodChips();
+      window.location.hash = 'go-role';
+    },
+    has: function (id) { return id !== 'contactBox' || !$('contactBox').hidden; },
+    open: openTool,
+    setLang: applyLanguage
+  });
+  function setAcross(next) {
+    state.across = next;
+    resetMatchView();
+    say('addStatus', 'השיבוץ בין אזורים עודכן במפת הכיתה.');
+    save('addStatus');
+  }
+  if (!classHome) { // no map without a browser that can draw it: the screens open directly, as they did before it
+    $('klass').hidden = true;
+    $('tools').hidden = false;
+    $('toolTabs').hidden = false;
   }
 })();
 </script>

@@ -7,11 +7,11 @@
 <title>PeerEd</title>
 <link rel="icon" href="data:,">
 <style>
-  :root { --bg:#F7F5FF; --card:#FFFFFF; --line:#6D6A8F; --ink:#1E1B4B; --muted:#475569;
-          --key:#0F766E; --warm:#9A3412; --bad:#B91C1C; --ok:#15803D; --hero:#0F766E; --hero2:#4338CA; --emg:#9A3412; }
+  :root { --bg:#fff7dc; --card:#fffdf6; --line:#7d6c45; --ink:#12372a; --muted:#475569;
+          --key:#0F766E; --warm:#9A3412; --bad:#B91C1C; --ok:#0f6b4b; --hero:#164a37; --act:#c9184f; --emg:#9A3412; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   body { margin:0; background:var(--bg); color:var(--ink);
-         font-family:Rubik,Assistant,Arial,"Segoe UI",sans-serif; min-height:100vh;
+         font-family:Assistant,Arial,"Segoe UI",sans-serif; min-height:100vh;
          padding-bottom:calc(78px + env(safe-area-inset-bottom, 0px)); }
   /* viewport-fit=cover lets the page draw under the notch and the home indicator, so the fixed tab bar
      and the content above it add the safe-area insets; without them the tabs sit under the iPhone home
@@ -22,7 +22,7 @@
           padding-right:max(14px, env(safe-area-inset-right, 0px)); }
   header h1 { font-size:1.5rem; margin:4px 0 2px; letter-spacing:-.01em; }
   header p { color:var(--muted); font-size:.85rem; line-height:1.6; margin:0; }
-  nav { position:fixed; bottom:calc(10px + env(safe-area-inset-bottom, 0px)); left:16px; right:16px; display:flex; background:#FFFFFF; border:1px solid var(--line); border-radius:999px; box-shadow:0 10px 30px rgba(49,46,129,.15);
+  nav { position:fixed; bottom:calc(10px + env(safe-area-inset-bottom, 0px)); left:16px; right:16px; display:flex; background:#FFFFFF; border:1px solid var(--line); border-radius:999px; box-shadow:0 10px 30px rgba(122,74,31,.25);
         border-top:1px solid var(--line); z-index:20;
         padding-bottom:env(safe-area-inset-bottom, 0px);
         padding-left:env(safe-area-inset-left, 0px); padding-right:env(safe-area-inset-right, 0px); }
@@ -41,13 +41,13 @@
                             background:#FFFFFF; color:var(--ink); font:inherit; font-size:1rem; }
   textarea { min-height:110px; resize:vertical; font-size:.92rem; }
   .row { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:9px; }
-  button.act { background:var(--key); background-image:linear-gradient(90deg,#0F766E,#4338CA); color:#FFFFFF; min-height:48px; border:0; border-radius:9px; padding:11px 15px; font:inherit; font-weight:700; cursor:pointer; }
-  button.ghost { background:#EEF2FF; color:var(--ink); border:1px solid var(--line); border-radius:9px;
+  button.act { background:var(--act); color:#FFFFFF; min-height:48px; border:0; border-radius:9px; padding:11px 15px; font:inherit; font-weight:700; cursor:pointer; }
+  button.ghost { background:#fff3cf; color:var(--ink); border:1px solid var(--line); border-radius:9px;
                  padding:9px 13px; min-height:44px; font:inherit; cursor:pointer; }
   button.small { padding:5px 9px; font-size:.76rem; }
   .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:11px; }
   .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:5px; }
-  .chip { background:#F1F5F9; border:1px solid var(--line); color:var(--muted); min-height:44px; border-radius:999px;
+  .chip { background:#fffaf0; border:1px solid var(--line); color:var(--muted); min-height:44px; border-radius:999px;
           padding:6px 11px; font:inherit; font-size:.8rem; cursor:pointer; }
   .chip[aria-pressed="true"] { background:rgba(15,118,110,.16); border-color:var(--key); color:var(--ink); }
   .grid-hours { display:grid; grid-template-columns:auto repeat(7,1fr); gap:3px; margin-top:6px;
@@ -56,11 +56,11 @@
   .grid-hours button { background:#FFFFFF; border:1px solid var(--line); border-radius:5px; padding:6px 0; min-height:44px;
                        cursor:pointer; color:transparent; font-size:.6rem; }
   .grid-hours button[aria-pressed="true"] { background:var(--key); border-color:var(--key); color:#FFFFFF; }
-  .item { border:1px solid var(--line); border-radius:18px; padding:11px; margin-top:9px; background:#F8FAFC; }
+  .item { border:1px solid var(--line); border-radius:8px; padding:11px; margin-top:9px; background:#fffaf0; }
   .item b { display:block; font-size:.96rem; margin-bottom:3px; }
   .item .meta { color:var(--muted); font-size:.78rem; line-height:1.55; }
   .pair { border-inline-start:3px solid var(--ok); }
-  .pill { background:#EEF2FF; border-radius:999px; padding:2px 9px; font-size:.72rem; color:var(--muted); }
+  .pill { background:#f6ecd0; border-radius:999px; padding:2px 9px; font-size:.72rem; color:var(--muted); }
   .status-tag { display:inline-block; font-weight:normal; margin-inline-start:6px; vertical-align:middle; }
   .status { min-height:1.2em; color:var(--ok); font-size:.84rem; margin-top:8px; line-height:1.5; }
   .status.bad { color:var(--bad); }
@@ -94,16 +94,16 @@
   a { color:var(--key); }
   .flag { background:rgba(185,28,28,.08); border:1px solid rgba(185,28,28,.3); color:var(--bad);
           border-radius:8px; padding:8px 10px; font-size:.82rem; margin-top:7px; line-height:1.5; }
-  .hero { background:var(--hero); background-image:linear-gradient(180deg,#0F766E 0,#4338CA 100%); border-radius:24px; padding:20px; color:#FFFFFF; margin:12px 0; }
+  .hero { background:var(--hero); border-bottom:9px solid #c17f45; border-radius:8px; padding:20px; color:#FFFFFF; margin:12px 0; }
   .hero.emergency { background:var(--emg); background-image:linear-gradient(180deg,#C2410C 0,#9A3412 78%,#F7F5FF 100%); }
   .hero h2 { font-size:1.55rem; margin:0 0 6px; line-height:1.2; }
   .hero p { color:#FFFFFF; font-size:.92rem; line-height:1.6; margin:0; }
   .mode-toggle { display:flex; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.33); border-radius:999px; padding:4px; gap:4px; margin-top:14px; }
   .mode-toggle button { flex:1; min-height:44px; border:0; border-radius:999px; background:transparent; color:#FFFFFF; font:inherit; font-weight:700; cursor:pointer; transition:transform .25s; }
-  .mode-toggle button[aria-pressed="true"] { background:#FFFFFF; color:var(--ink); box-shadow:0 4px 12px rgba(30,27,75,.2); }
+  .mode-toggle button[aria-pressed="true"] { background:#FFFFFF; color:var(--ink); box-shadow:0 4px 12px rgba(60,35,0,.2); }
   .emg-banner { background:#FFEDD5; color:var(--emg); border-radius:14px; padding:10px 12px; font-size:.88rem; line-height:1.6; margin:12px 0; font-weight:700; }
   .action-grid { display:grid; gap:12px; margin:12px 0; }
-  .action-card { background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:24px; padding:16px; font:inherit; font-size:1.05rem; font-weight:700; cursor:pointer; min-height:56px; text-align:start; box-shadow:0 8px 24px rgba(49,46,129,.10); }
+  .action-card { background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:16px; font:inherit; font-size:1.05rem; font-weight:700; cursor:pointer; min-height:56px; text-align:start; }
   .ring-row { display:flex; align-items:center; gap:14px; }
   .ring-num { color:var(--ink); font-weight:700; }
   /* Glass cards (Figma v2): the solid white above is the fallback; where backdrop-filter
@@ -130,10 +130,46 @@
   details.advanced summary { color:var(--ink); font-weight:700; cursor:pointer; min-height:44px; padding:10px 0; }
   @media (prefers-reduced-motion: reduce) { * { transition:none; } }
 </style>
+<style>
+/*CLASS_CSS*/
+</style>
 </head>
-<body>
-<main class="wrap">
+<body class="kl-on">
+<!-- ============ the class map: the opening screen (src/lib/class-home.js, src/class-home.css) ============
+     Everything under #tools is one tap away through "עוד"; when the map cannot start, #tools opens instead. -->
+<div class="kl" id="klass">
+  <header class="board">
+    <div class="bar"><a class="logo" href="#class" dir="ltr">Peer<i>Ed</i></a>
+      <nav id="klNav" aria-label="ראשי"><a href="#class" id="klNavClass">הכיתה</a><a href="#add" id="klNavAdd">להוסיף</a><a href="#more" id="klNavMore">עוד</a></nav></div>
+    <div class="chalk" id="klChalk"><h1 id="klTitle" tabindex="-1">מי לומד עם מי</h1><p><span id="klSub" aria-live="polite"></span> <em id="klExample" hidden>דוגמה</em></p></div>
+  </header>
+  <main id="klMain">
+    <div class="note" id="klNote" role="alert" hidden><p id="klNoteText"></p><a href="#people" id="klNoteLink">לרשימת המשתתפים</a></div>
+    <section id="klView-class" aria-labelledby="klTitle">
+      <div class="week" id="klWeek" role="group" aria-label="באיזה יום"></div>
+      <div class="floor" id="klFloor"><div class="counter off" id="klCounter"></div></div>
+    </section>
+    <section id="klView-seat" aria-labelledby="klTitle" hidden>
+      <div class="stage" id="klStage"></div>
+      <div class="work"><div class="paper" id="klPaper"></div></div>
+    </section>
+    <section id="klView-add" aria-labelledby="klTitle" hidden>
+      <div class="stage" id="klAddStage"></div>
+      <form class="work form" id="klForm"></form>
+    </section>
+    <section id="klView-more" aria-labelledby="klTitle" hidden><div class="shelves" id="klMore"></div></section>
+  </main>
+  <div class="sheet" id="klSheet" role="dialog" aria-labelledby="klWho" tabindex="-1" hidden></div>
+  <footer id="klEnd">
+    <p><b id="klPromise">בלי שם, בלי טלפון, בלי מייל.</b> <span id="klKept"></span></p>
+    <p id="klFoot"></p>
+    <div class="langs" id="klLangs" role="group" aria-label="שפה"><button type="button" data-lang="he" lang="he"><bdi>עברית</bdi></button><button type="button" data-lang="ar" lang="ar"><bdi>العربية</bdi></button><button type="button" data-lang="ru" lang="ru"><bdi>Русский</bdi></button></div>
+  </footer>
+</div>
+
+<main class="wrap" id="tools" hidden>
   <header>
+    <a class="toclass" href="#class" id="klBackHome">חזרה לכיתה</a>
     <h1>PeerEd</h1>
     <p>מחבר סטודנטים לתלמידי תיכון לפי אזור, זמינות ומקצוע. בלי שם, בלי טלפון, בלי מייל.</p>
     <label for="langSelect">שפה</label>
@@ -156,7 +192,7 @@
       <h2>התקדמות השיעורים</h2>
       <div class="ring-row">
         <svg width="88" height="88" viewBox="0 0 88 88" role="img" id="ringImg" aria-label="טבעת התקדמות שיעורים: 0 מתוך 12 הועברו">
-          <circle cx="44" cy="44" r="38" fill="none" stroke="#E0E7FF" stroke-width="9"></circle>
+          <circle cx="44" cy="44" r="38" fill="none" stroke="#efe6c9" stroke-width="9"></circle>
           <circle id="ringProg" cx="44" cy="44" r="38" fill="none" stroke="#0F766E" stroke-width="9" stroke-linecap="round" stroke-dasharray="238.7" stroke-dashoffset="238.7" transform="rotate(-90 44 44)"></circle>
         </svg>
         <span class="ring-num" id="ringText">0/12 הועברו</span>
@@ -372,7 +408,7 @@
     </div>
     <div class="card">
       <h2>לוח וקיבולת</h2>
-      <p class="hint">בונה לוח מהזוגות של השידוך המתקדם, בודק התנגשויות, מציע עד 3 חלופות, ומתריע כשיש יותר ביקוש מהיצע.</p>
+      <p class="hint">בונה לוח מהזוגות של השידוך המתקדם, ואם לא חישבתם אותו, מהזוגות שבמפת הכיתה. בודק התנגשויות, מציע עד 3 חלופות, ומתריע כשיש יותר ביקוש מהיצע.</p>
       <div class="actions"><button type="button" class="act" id="runSchedule" aria-describedby="scheduleStatus">בנה לוח</button></div>
       <p class="status" id="scheduleStatus" role="status"></p>
       <section id="scheduleOut" aria-live="polite" aria-label="לוח, התנגשויות וקיבולת"></section>
@@ -838,7 +874,7 @@
   </section>
 </main>
 
-<div role="tablist" aria-label="ניווט">
+<div role="tablist" id="toolTabs" aria-label="ניווט" hidden>
   <button role="tab" type="button" id="nav-people" aria-controls="tab-people" aria-selected="true" tabindex="0">אנשים</button>
   <button role="tab" type="button" id="nav-match" aria-controls="tab-match" aria-selected="false" tabindex="-1">שידוך</button>
   <button role="tab" type="button" id="nav-text" aria-controls="tab-text" aria-selected="false" tabindex="-1">פרטיות</button>
@@ -874,7 +910,7 @@
       scheduleLib = __registry.schedule, capacityLib = __registry.capacity,
       reportsLib = __registry.reports, semesterLib = __registry.semester,
       attendance = __registry.attendance, i18n = __registry.i18n,
-      nextStepLib = __registry['next-step'],
+      nextStepLib = __registry['next-step'], seatingLib = __registry.seating,
       pairChallenge = __registry['pair-challenge'];
   var $ = function (id) { return document.getElementById(id); };
   // Offline PWA registration (stage 12): same-origin http(s) only. On file:// or without the API this
@@ -1316,7 +1352,8 @@
   // Only what the engine accepts is ever held: role, region, availability, subjects. No name, ever.
   // The roster lives in this browser only (MVP item 7): one localStorage key, no server, and a stored
   // record is re-validated by src/lib/store.js on every load, so devtools cannot smuggle a name in.
-  var state = { people: [], queue: null, log: null, attendance: [], pairs: [] };
+  // across: the pairs from two regions the coordinator accepted on the class map, as list positions (store.js)
+  var state = { people: [], queue: null, log: null, attendance: [], pairs: [], across: [] };
   if (typeof window !== 'undefined') window.state = state;
   var draft = { subjects: [], availability: [] };
   // When the browser does not hand out its storage at all (site data blocked in the settings, a sandboxed
@@ -1479,6 +1516,8 @@
     decideStatus: 'תור היחידות השתנה',
     sessionStatus: 'יומן השיעורים השתנה'
   };
+  // What the browser's storage did last, when it was not what the screen shows: '' or the line that says so.
+  var storageLine = '';
   function save(statusId) {
     if (wipeArmed) {
       setWipeArmed(false);
@@ -1487,8 +1526,10 @@
     // a save into the memory fallback "works", but nothing reached the browser's storage: same line
     if (!store.save(state) || storageBlocked) {
       say(statusId, $(statusId).textContent + ' ' + (storageBlocked ? MEMORY_ONLY_HE : writeRefusedHe()), true);
+      storageLine = $(statusId).textContent;
       return;
     }
+    storageLine = '';
     // the key now holds this state: the document load() refused is no longer under it (its copy, if one
     // was written, still sits beside it)
     refusedOnKey = false;
@@ -1536,7 +1577,8 @@
                 return withTopics;
               }),
               queue: restored.queue,
-              log: restored.log
+              log: restored.log,
+              across: restored.across
             },
             problem: null,
             kept: false
@@ -1544,7 +1586,7 @@
         }
       } catch (e) {}
     }
-    state = { people: loaded.state.people.slice(), queue: loaded.state.queue, log: loaded.state.log, attendance: Array.isArray(loaded.state.attendance) ? loaded.state.attendance.slice() : (loaded.state.attendance && Array.isArray(loaded.state.attendance.entries) ? loaded.state.attendance.entries.slice() : []), pairs: loaded.state.pairs || [] };
+    state = { people: loaded.state.people.slice(), queue: loaded.state.queue, log: loaded.state.log, attendance: Array.isArray(loaded.state.attendance) ? loaded.state.attendance.slice() : (loaded.state.attendance && Array.isArray(loaded.state.attendance.entries) ? loaded.state.attendance.entries.slice() : []), pairs: loaded.state.pairs || [], across: (loaded.state.across || []).slice() };
     if (typeof window !== 'undefined') window.state = state;
     refusedOnKey = !!loaded.problem;
     refusedKept = !!(loaded.problem && loaded.kept);
@@ -1573,6 +1615,7 @@
         ? ' גם העותק שנשמר בצד בטעינה שנדחתה קודם נשאר כמו שהיה, ולא נכתב עליו.'
         : ' גם ' + (copies - 1) + ' העותקים שנשמרו בצד בטעינות שנדחו קודם נשארו כמו שהיו, ולא נכתב עליהם.'), true);
     }
+    if (loaded.problem || storageBlocked) storageLine = $('addStatus').textContent;
     resetMatchView();
   }
 
@@ -1876,56 +1919,71 @@
     made = Object.assign({}, made);
     if (targetAITopics.length) made.target_ai_topics = targetAITopics;
     if (aiLevel === 'beginner' || aiLevel === 'advanced') made.aiLevel = aiLevel;
+    admit(made);
+  });
+  // One more person on the list, from the form here or from the short form of the class map.
+  function admit(made) {
     state.people.push(made);
     resetMatchView();
     clearDraft();
     renderPeople();
     say('addStatus', 'נוסף. סך הכול ' + countHe(state.people.length, 'משתתף', 'משתתפים') + '.');
     save('addStatus');
-  });
+  }
+  // A stored person with one thing changed. target_ai_topics and area sit beside the profile, not in it
+  // (makeProfile refuses them), so they are set aside for the change and put back on the new record.
+  function changedPerson(who, change) {
+    var input = Object.assign({}, who);
+    delete input.target_ai_topics;
+    delete input.area;
+    var next = Object.assign({}, change(input));
+    if (who.target_ai_topics && who.target_ai_topics.length) next.target_ai_topics = who.target_ai_topics;
+    if (who.area) next.area = who.area;
+    return next;
+  }
+
+  function flipConsent(index) {
+    var who = state.people[index];
+    var flipped;
+    try {
+      flipped = changedPerson(who, function (p) {
+        return match.hasParentConsent(p) ? profile.revokeParentConsent(p) : profile.grantParentConsent(p);
+      });
+    } catch (err) { say('addStatus', 'לא בוצע: ' + errorHe(err) + '.', true); return; }
+    state.people[index] = flipped;
+    // A pairs file already down still pairs this pupil if they were in it: "לא ישודך" alone left the
+    // coordinator crossing names against a file that pairs a pupil whose parent consent is withdrawn.
+    var inFile = null;
+    (filePairs || []).forEach(function (fp) {
+      if (fp.person === who) { fp.person = flipped; inFile = fp; }
+    });
+    var fileNo = filePeople ? filePeople.indexOf(who) + 1 : 0;
+    if (fileNo) filePeople[fileNo - 1] = flipped;
+    // Granting the reverse way: the file lists this pupil under "לא שובצו" with the no-consent reason.
+    var fileSaysNoConsent = fileNo && fileNoConsent && fileNoConsent.indexOf(fileNo) !== -1;
+    // A pupil the file does not pair may still be in its cross-region section, offered to a student there.
+    var inFileAcross = null;
+    if (!inFile && fileNo) (fileAcross || []).forEach(function (fa) { if (!inFileAcross && fa.pupil === fileNo) inFileAcross = fa; });
+    resetMatchView();
+    renderPeople();
+    say('addStatus', match.hasParentConsent(flipped) ? 'סומן אישור הורה. התלמיד נכנס לשידוך הבא.' + (fileSaysNoConsent
+        ? ' בקובץ הזוגות שירד קודם הוא עדיין ברשימת "לא שובצו" (תלמיד #' + fileNo + ') עם הסיבה שאין אישור הורה: ' +
+          'הקובץ לא מתעדכן לבד - לחץ "חשב שידוך" והורד אותו מחדש.'
+        : '')
+      : 'האישור בוטל. התלמיד נשאר ברשימה אבל לא ישודך.' + (inFile
+        ? ' בקובץ הזוגות שירד קודם הוא עדיין בזוג ' + inFile.pair + ' (תלמיד #' + inFile.pupil + ' עם סטודנט מלמד #' +
+          inFile.student + '): הקובץ לא מתעדכן לבד - לחץ "חשב שידוך" והורד אותו מחדש.'
+        : inFileAcross
+        ? ' בקובץ הזוגות שירד קודם הוא עדיין בהצעות בין אזורים (תלמיד #' + inFileAcross.pupil + ' עם סטודנט מלמד #' +
+          inFileAcross.student + '): הקובץ לא מתעדכן לבד - לחץ "חשב שידוך" והורד אותו מחדש.'
+        : ''));
+    save('addStatus');
+  }
 
   $('peopleList').addEventListener('click', function (ev) {
     var c = ev.target.getAttribute('data-consent');
-    let profileInput;
-    let flipped;
     if (c !== null) {
-      var who = state.people[Number(c)];
-      profileInput = Object.assign({}, who);
-      delete profileInput.target_ai_topics;
-      try {
-        flipped = match.hasParentConsent(who) ? profile.revokeParentConsent(profileInput) : profile.grantParentConsent(profileInput);
-      } catch (err) { say('addStatus', 'לא בוצע: ' + errorHe(err) + '.', true); return; }
-      flipped = Object.assign({}, flipped);
-      if (who.target_ai_topics && who.target_ai_topics.length) flipped.target_ai_topics = who.target_ai_topics;
-      if (who.aiLevel) flipped.aiLevel = who.aiLevel;
-      state.people[Number(c)] = flipped;
-      // A pairs file already down still pairs this pupil if they were in it: "לא ישודך" alone left the
-      // coordinator crossing names against a file that pairs a pupil whose parent consent is withdrawn.
-      var inFile = null;
-      (filePairs || []).forEach(function (fp) {
-        if (fp.person === who) { fp.person = flipped; inFile = fp; }
-      });
-      var fileNo = filePeople ? filePeople.indexOf(who) + 1 : 0;
-      if (fileNo) filePeople[fileNo - 1] = flipped;
-      // Granting the reverse way: the file lists this pupil under "לא שובצו" with the no-consent reason.
-      var fileSaysNoConsent = fileNo && fileNoConsent && fileNoConsent.indexOf(fileNo) !== -1;
-      // A pupil the file does not pair may still be in its cross-region section, offered to a student there.
-      var inFileAcross = null;
-      if (!inFile && fileNo) (fileAcross || []).forEach(function (fa) { if (!inFileAcross && fa.pupil === fileNo) inFileAcross = fa; });
-      resetMatchView();
-      renderPeople();
-      say('addStatus', match.hasParentConsent(flipped) ? 'סומן אישור הורה. התלמיד נכנס לשידוך הבא.' + (fileSaysNoConsent
-          ? ' בקובץ הזוגות שירד קודם הוא עדיין ברשימת "לא שובצו" (תלמיד #' + fileNo + ') עם הסיבה שאין אישור הורה: ' +
-            'הקובץ לא מתעדכן לבד - לחץ "חשב שידוך" והורד אותו מחדש.'
-          : '')
-        : 'האישור בוטל. התלמיד נשאר ברשימה אבל לא ישודך.' + (inFile
-          ? ' בקובץ הזוגות שירד קודם הוא עדיין בזוג ' + inFile.pair + ' (תלמיד #' + inFile.pupil + ' עם סטודנט מלמד #' +
-            inFile.student + '): הקובץ לא מתעדכן לבד - לחץ "חשב שידוך" והורד אותו מחדש.'
-          : inFileAcross
-          ? ' בקובץ הזוגות שירד קודם הוא עדיין בהצעות בין אזורים (תלמיד #' + inFileAcross.pupil + ' עם סטודנט מלמד #' +
-            inFileAcross.student + '): הקובץ לא מתעדכן לבד - לחץ "חשב שידוך" והורד אותו מחדש.'
-          : ''));
-      save('addStatus');
+      flipConsent(Number(c));
       var consentBtn = $('consentBtn-' + c);
       if (consentBtn && consentBtn.focus) consentBtn.focus();
       return;
@@ -1940,12 +1998,13 @@
     // and, when a file went down, that its numbers are the ones from before this deletion.
     var moved = state.people.length - 1 - delIndex;
     state.people.splice(delIndex, 1);
+    state.across = seatingLib.dropPerson(state.across, delIndex);
     resetMatchView();
     renderPeople();
     // The file names everyone who was on the list when it went down, so deleting one of them - the last
     // one too, who moves nobody - leaves a number in the file for someone no longer here: the next one
     // added takes that number on the screen, and a pair in the file may still hold the deleted one.
-    fileNo = filePeople ? filePeople.indexOf(gone) + 1 : 0;
+    var fileNo = filePeople ? filePeople.indexOf(gone) + 1 : 0;
     var filePair = null;
     (filePairs || []).forEach(function (fp) { if (fileNo && (fp.pupil === fileNo || fp.student === fileNo)) filePair = fp; });
     // Someone the file does not pair may be in its cross-region section, offered to someone in another region.
@@ -2190,7 +2249,7 @@
     var validRows = lastCsvResult ? lastCsvResult.validRows : [];
     var next = commitFn(state, validRows);
     if (next && next !== state) {
-      state = { people: (next.people || []).slice(), queue: next.queue || state.queue, log: next.log || state.log, attendance: state.attendance, pairs: state.pairs };
+      state = { people: (next.people || []).slice(), queue: next.queue || state.queue, log: next.log || state.log, attendance: state.attendance, pairs: state.pairs, across: state.across };
       if (typeof window !== 'undefined') window.state = state;
     }
     resetMatchView();
@@ -2309,6 +2368,12 @@
 
   function resetMatchView() {
     last = null;
+    // the advanced match, its schedule and a report describe the list they were built from too
+    if (lastMatch2 || lastSchedule) {
+      lastMatch2 = null; lastSchedule = null; lastReport = null; lockedKeys = {};
+      ['match2Out', 'scheduleOut', 'reportOut'].forEach(function (id) { $(id).innerHTML = ''; });
+      ['match2Status', 'scheduleStatus', 'report2Status'].forEach(function (id) { say(id, ''); });
+    }
     $('summary').innerHTML = '<p class="empty">' + S('emptyAfterMatch') + '</p>';
     $('pairs').innerHTML = '<p class="empty">' + S('emptyAfterMatch') + '</p>';
     $('unmatched').innerHTML = '<p class="empty">' + S('emptyAfterMatch') + '</p>';
@@ -2343,10 +2408,17 @@
         return match.hasOverlap(me.availability, p.person.availability) && match.hasOverlap(me.subjects, p.person.subjects);
       }).map(function (p) { return p.number; });
     });
-    var across =match.matchAcrossRegions(S, P, pairs).map(function (p) {
+    // seated: pairs from two regions the coordinator accepted on the class map; across: what is still a suggestion
+    var acrossPlan = seatingLib.seatAcross(state.people, pairs, state.across);
+    var inNumbers = function (p) {
       return { studentRegion: p.studentRegion, pupilRegion: p.pupilRegion,
                student: r.students[p.studentIndex].number, pupil: r.pupils[p.pupilIndex].number,
                sharedSubjects: p.sharedSubjects, sharedSlots: p.sharedSlots };
+    };
+    var across = acrossPlan.offers.map(inNumbers);
+    var seated = acrossPlan.seated.map(inNumbers);
+    left = left.filter(function (x) {
+      return !seated.some(function (p) { return p[x.role] === x.e.number; });
     });
     // for reasonHe: the partner the cross-region pass suggests for a left person, if any
     left.forEach(function (x) {
@@ -2373,7 +2445,7 @@
       });
     }).length;
     return {
-      students: S.length, pupils: P.length, left: left, across: across, barredByConsent: barredByConsent,
+      students: S.length, pupils: P.length, left: left, across: across, seated: seated, barredByConsent: barredByConsent,
       pairs: pairs.map(function (p) {
         var sEntry = r.students[p.studentIndex];
         var pEntry = r.pupils[p.pupilIndex];
@@ -2423,6 +2495,7 @@
     $('summary').innerHTML = '<p class="hint">' + countHe(m.pairs.length, 'זוג', 'זוגות') + '. ' +
       countHe(shortPupils.length - noConsent, 'תלמיד', 'תלמידים') + ' בלי סטודנט, ' +
       countHe(shortStudents, 'סטודנט', 'סטודנטים') + ' בלי תלמיד.' +
+      (m.seated.length ? ' ' + countHe(m.seated.length, 'זוג', 'זוגות') + ' בין אזורים ' + (m.seated.length === 1 ? 'שובץ' : 'שובצו') + ' במפת הכיתה.' : '') +
       (m.across.length ? ' אפשר עוד ' + countHe(m.across.length, 'זוג', 'זוגות') + ' בין אזורים.' : '') + '</p>' +
       (noConsentFits ? '<p class="hint">' + (noConsentFits === 1
         ? 'תלמיד אחד מחכה לאישור הורה; באזור שלו יש סטודנט שחולק איתו שעה ומקצוע.'
@@ -2438,7 +2511,8 @@
           '</span></div>'; }).join('') : '');
   }
 
-  $('runMatch').addEventListener('click', function () {
+  $('runMatch').addEventListener('click', runMatchNow);
+  function runMatchNow() {
     var m = computeMatch();
     if (!m) {
       resetMatchView();
@@ -2472,14 +2546,16 @@
         x.e.person.subjects.map(function (s) { return esc(SUBJECT_HE[s] || s); }).join(', ') +
         '<br>' + reasonHe(x.reason, x.role, x) + '</span></div>';
     }).join('') : '<p class="empty">' + S('allMatched') + '</p>';
-    $('across').innerHTML = m.across.length ? m.across.map(function (p) {
+    var acrossList = m.seated.concat(m.across);
+    $('across').innerHTML = acrossList.length ? acrossList.map(function (p) {
       var student = state.people[p.student - 1] || {};
       var pupil = state.people[p.pupil - 1] || {};
       var overlapSlots = getWeeklyOverlapSlots(student, pupil);
       var overlapText = weeklyOverlapBadgeText(overlapSlots, currentLang);
       var levelFitText = aiLevelBadgeText(student.aiLevel, pupil.aiLevel, currentLang);
       return '<div class="item pair"><b>' + ROLE_HE.pupil + ' #' + p.pupil + ' (' + esc(REGION_HE[p.pupilRegion] || p.pupilRegion) +
-        ') עם ' + ROLE_HE.student + ' #' + p.student + ' (' + esc(REGION_HE[p.studentRegion] || p.studentRegion) + ')</b>' +
+        ') עם ' + ROLE_HE.student + ' #' + p.student + ' (' + esc(REGION_HE[p.studentRegion] || p.studentRegion) + ')' +
+        (m.seated.indexOf(p) !== -1 ? ' <span class="pill status-tag">שובץ במפת הכיתה</span>' : '') + '</b>' +
         '<span class="meta">מקצועות משותפים: ' + p.sharedSubjects.map(function (s) { return esc(SUBJECT_HE[s] || s); }).join(', ') +
         '<br>שעות משותפות: ' + p.sharedSlots.map(function (s) { return esc(slotHe(s)); }).join(', ') +
         '<br><span class="match-overlap-slots pill" data-slots="' + esc(overlapSlots.join(',')) + '">' + esc(overlapText) + '</span>' +
@@ -2494,7 +2570,7 @@
     say('matchStatus', countHe(m.pairs.length, 'זוג', 'זוגות') + ' מתוך ' +
       countHe(m.students, 'סטודנט', 'סטודנטים') + (m.pupils === 1 ? ' ו' : ' ו-') + countHe(m.pupils, 'תלמיד', 'תלמידים') +
       '. המספרים הם המקום ברשימת המשתתפים.');
-  });
+  }
 
   function csvCell(v) {
     var t = String(v);
@@ -2509,6 +2585,10 @@
       say('matchStatus', 'קודם לחץ "חשב שידוך" — הקובץ נבנה מהשידוך האחרון.', true);
       return;
     }
+    var acrossRow = function (p) {
+      rows.push(csvRow([p.pupil, REGION_HE[p.pupilRegion] || p.pupilRegion, p.student, REGION_HE[p.studentRegion] || p.studentRegion,
+        subjectsHe(p.sharedSubjects), slotsHe(p.sharedSlots)]));
+    };
     var rows = [csvRow(['זוג', 'אזור', 'סטודנט (מספר ברשימה)', 'תלמיד (מספר ברשימה)', 'מקצועות משותפים', 'שעות משותפות'])];
     last.pairs.forEach(function (p, i) {
       rows.push(csvRow([i + 1, REGION_HE[p.region] || p.region, p.student, p.pupil,
@@ -2521,6 +2601,12 @@
       rows.push(csvRow([ROLE_HE[x.role], x.e.number, REGION_HE[x.e.person.region] || x.e.person.region,
         subjectsHe(x.e.person.subjects), reasonHe(x.reason, x.role, x)]));
     });
+    if (last.seated.length) {
+      rows.push('');
+      rows.push(csvRow(['זוגות בין אזורים ששובצו במפת הכיתה (יומן השיעורים רושם רק זוג מאותו אזור)']));
+      rows.push(csvRow(['תלמיד (מספר ברשימה)', 'אזור התלמיד', 'סטודנט (מספר ברשימה)', 'אזור הסטודנט', 'מקצועות משותפים', 'שעות משותפות']));
+      last.seated.forEach(acrossRow);
+    }
     if (last.across.length) {
       rows.push('');
       // The file is read in a spreadsheet, away from the card's hint, so its section header says what the
@@ -2529,10 +2615,7 @@
       rows.push(csvRow(['הצעות בין אזורים (טקסט בלבד, הרכז מחליט; יומן השיעורים רושם רק זוג מאותו אזור, ' +
         'אז שיעור של זוג כזה לא נרשם ביומן ולא נספר בסיכום לרשות)']));
       rows.push(csvRow(['תלמיד (מספר ברשימה)', 'אזור התלמיד', 'סטודנט (מספר ברשימה)', 'אזור הסטודנט', 'מקצועות משותפים', 'שעות משותפות']));
-      last.across.forEach(function (p) {
-        rows.push(csvRow([p.pupil, REGION_HE[p.pupilRegion] || p.pupilRegion, p.student, REGION_HE[p.studentRegion] || p.studentRegion,
-          subjectsHe(p.sharedSubjects), slotsHe(p.sharedSlots)]));
-      });
+      last.across.forEach(acrossRow);
     }
     var blob = new Blob(['\ufeff' + rows.join('\r\n') + '\r\n'], { type: 'text/csv;charset=utf-8' });
     var a = document.createElement('a');
@@ -2551,7 +2634,7 @@
     });
     fileNoConsent = last.left.filter(function (x) { return x.role === 'pupil' && x.reason === 'NO_PARENT_CONSENT'; })
       .map(function (x) { return x.e.number; });
-    fileAcross = last.across.map(function (p) { return { pupil: p.pupil, student: p.student }; });
+    fileAcross = last.seated.concat(last.across).map(function (p) { return { pupil: p.pupil, student: p.student }; });
     say('matchStatus', 'הקובץ peered-pairs.csv ירד: ' + countHe(last.pairs.length, 'זוג', 'זוגות') + ' ו' +
       (last.left.length === 0 ? 'כולם שובצו.' : last.left.length === 1 ? 'אחד שלא שובץ.' : '-' + last.left.length + ' שלא שובצו.'));
   });
@@ -2563,7 +2646,7 @@
       say('matchStatus', 'קודם לחץ "חשב שידוך" — הקובץ נבנה מהשידוך האחרון.', true);
       return;
     }
-    var csvText = match.matchSummaryCsv(last, state.people);
+    var csvText = match.matchSummaryCsv(Object.assign({}, last, { across: last.seated.concat(last.across) }), state.people);
     var blob = new Blob(['\ufeff' + csvText], { type: 'text/csv;charset=utf-8' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -3968,7 +4051,7 @@
     fileNoConsent = null;
     fileAcross = null;
     var empty = storeLib.emptyState();
-    state = { people: [], queue: empty.queue, log: empty.log, attendance: [], pairs: [] };
+    state = { people: [], queue: empty.queue, log: empty.log, attendance: [], pairs: [], across: [] };
     if (typeof window !== 'undefined') window.state = state;
     clearDraft();
     resetMatchView();
@@ -5763,12 +5846,19 @@
   }
   refreshBackupMatchesBtnLabel();
 
+  // The pairs a schedule is built from: the advanced match when it was run, otherwise the pairs of the class
+  // map, and with either the pairs from two regions the coordinator accepted there, if both are still free.
+  function schedulePairs() {
+    var base = lastMatch2 ? lastMatch2.pairs : currentPairs();
+    return base.concat(seatingLib.seatAcross(state.people, base, state.across).seated);
+  }
   function runScheduleNow() {
-    if (!lastMatch2) { say('scheduleStatus', 'קודם לחצו "חשב שידוך מתקדם".', true); return; }
+    var pairs = schedulePairs();
+    if (!lastMatch2 && !pairs.length) { say('scheduleStatus', 'קודם לחצו "חשב שידוך מתקדם".', true); return; }
     var r = rosterSplit();
-    lastSchedule = scheduleLib.buildSchedule(lastMatch2.pairs, { students: r.students, pupils: r.pupils });
+    lastSchedule = scheduleLib.buildSchedule(pairs, { students: r.students, pupils: r.pupils });
     var conflicts = scheduleLib.findConflicts(lastSchedule.sessions);
-    var alts = lastMatch2.pairs.length ? scheduleLib.suggestAlternatives(lastMatch2.pairs[0], lastSchedule.sessions) : [];
+    var alts = pairs.length ? scheduleLib.suggestAlternatives(pairs[0], lastSchedule.sessions) : [];
     var cap = capacityLib.analyzeCapacity(r.students, r.pupils);
     var html = '<div class="item"><b>מפגשים בלוח: ' + lastSchedule.sessions.length + '</b>' +
       '<span class="meta">התנגשויות: ' + conflicts.length + ' · ממתינים: ' + lastSchedule.waitlist.length + '</span></div>';
@@ -5783,8 +5873,8 @@
   function ensureSchedule() {
     var r = rosterSplit();
     if (lastSchedule || !r.students.length || !r.pupils.length) return;
-    if (!lastMatch2) runMatch2Now();
-    if (lastMatch2) runScheduleNow();
+    if (!lastMatch2 && !schedulePairs().length) runMatch2Now();
+    runScheduleNow();
   }
 
   function reportData(fromISO) {
@@ -5837,6 +5927,7 @@
   // One tab stop for the whole bar (the WAI-ARIA tabs pattern): the selected tab is in the Tab order,
   // the others are not, and the arrow keys walk the bar. Which tab an arrow lands on is tabnav.stepTab,
   // so the right-to-left rule (ArrowLeft goes forward on a Hebrew screen) is tested, not guessed here.
+  var classHome = null;
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
   function activate(tab, focus) {
     tabs.forEach(function (t) {
@@ -5856,6 +5947,7 @@
     if (tab.id === 'nav-guide') { renderGuide(); renderAITopicsSummary(); renderScholarshipHoursSummary(); renderDropoutRiskList(); renderChallengeForm(); renderChallengeLeaderboard(); renderRegionalBalance(); renderCycleTrends(); }
     if (focus) tab.focus();
     window.scrollTo(0, 0);
+    if (classHome) classHome.toolShown(tab.id.replace('nav-', ''));
   }
   for (const id of ["nav-guide", "nav-reports"]) {
     const el = $(id);
@@ -6142,6 +6234,7 @@
     if (lastPilotReadinessResult && typeof renderPilotReadinessOutput === 'function') {
       renderPilotReadinessOutput(lastPilotReadinessResult);
     }
+    if (classHome) classHome.refresh();
   }
   var langSelEl = $('langSelect');
   if (langSelEl) { langSelEl.value = currentLang; langSelEl.addEventListener('change', function () { applyLanguage(langSelEl.value); }); }
@@ -6170,6 +6263,91 @@
     window.handleCheckPilotReadiness = handleCheckPilotReadiness;
     window.evaluatePilotReadiness = (storeLib && storeLib.evaluatePilotReadiness);
     window.getRecommendedToolsForTopics = (curriculumLib && curriculumLib.getRecommendedToolsForTopics);
+  }
+
+  // ---------- the class map ----------
+
+  // What the opening screen may do here, and nothing more: read the list, and change it through the same
+  // functions, checks and save line the screens below use.
+  function setHere(id, value) { $(id).value = value; }
+  var lessonToLog = null; // fills the lesson form once its screen has opened and built its lists
+  function openTool(id) {
+    // the match the map shows is on the match screen when it opens
+    if (!last && splitByRole().students.length && splitByRole().pupils.length) runMatchNow();
+    var el = $(id);
+    var panel = el.closest('[role=tabpanel]');
+    var tab = el.getAttribute('role') === 'tab' ? el : panel && $(panel.getAttribute('aria-labelledby'));
+    if (tab) activate(tab, false);
+    if (lessonToLog) { lessonToLog(); lessonToLog = null; }
+    if (tab === el) return;
+    (el.closest('.card') || el).scrollIntoView();
+    if (/^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(el.tagName)) el.focus({ preventScroll: true });
+  }
+  // the two typefaces of src/fonts (SIL OFL 1.1), put here by the build so the app stays one file
+  __registry['class-home'].loadFonts(window, /*CLASS_FONTS*/[]);
+  classHome = __registry['class-home'].mount(window, {
+    people: function () { return state.people; },
+    across: function () { return state.across; },
+    lang: function () { return currentLang; },
+    region: function (code) { return REGION_HE[code] || code; },
+    subject: function (code) { return SUBJECT_HE[code] || code; },
+    // a refused list, a blocked storage, a save that failed: the line the people screen shows
+    problem: function () { return storageLine; },
+    add: function (input) {
+      var made;
+      try { made = profile.makeProfile(input); } catch (err) { return errorHe(err) + '.'; }
+      admit(made);
+      return '';
+    },
+    consent: function (index) { if (!match.hasParentConsent(state.people[index])) flipConsent(index); },
+    addHour: function (index, slot) {
+      state.people[index] = changedPerson(state.people[index], function (p) { return profile.addHour(p, slot); });
+      resetMatchView(); renderPeople();
+      say('addStatus', 'נוספה ל' + ROLE_HE[state.people[index].role] + ' #' + (index + 1) + ' שעה פנויה: ' + slotHe(slot) + '.');
+      save('addStatus');
+    },
+    seat: function (student, pupil) { setAcross(seatingLib.accept(state.across, student, pupil)); },
+    unseat: function (student, pupil) { setAcross(seatingLib.dropPair(state.across, student, pupil)); },
+    heldCount: function (pairIndex) { return nextStepLib.heldCountFor(state.attendance, pairIndex); },
+    // the lesson form, filled with what the map knows; the unit is chosen there, and there it is logged
+    logLesson: function (desk, subject, outcome) {
+      lessonToLog = function () {
+        setHere('sessionPair', String(desk.n));
+        renderSessionChoices(currentPairs());
+        setHere('sessionSlot', desk.slots[0]);
+        setHere('sessionSubject', subject);
+        renderSessionUnits();
+        setHere('sessionOutcome', outcome);
+        updatePairTotalHoursBadge();
+      };
+      window.location.hash = 'go-logSession';
+    },
+    fullForm: function (d) {
+      clearDraft();
+      draft = { subjects: d.subjects.slice(), availability: d.slots.slice() };
+      setHere('role', d.role); setHere('region', d.region);
+      $('consentRow').hidden = d.role !== 'pupil';
+      $('consent').checked = d.role === 'pupil' && d.ok;
+      Array.prototype.forEach.call($('subjects').children, function (b) {
+        b.setAttribute('aria-pressed', d.subjects.indexOf(b.getAttribute('data-subject')) !== -1 ? 'true' : 'false');
+      });
+      syncHourGrid(); renderPeriodChips();
+      window.location.hash = 'go-role';
+    },
+    has: function (id) { return id !== 'contactBox' || !$('contactBox').hidden; },
+    open: openTool,
+    setLang: applyLanguage
+  });
+  function setAcross(next) {
+    state.across = next;
+    resetMatchView();
+    say('addStatus', 'השיבוץ בין אזורים עודכן במפת הכיתה.');
+    save('addStatus');
+  }
+  if (!classHome) { // no map without a browser that can draw it: the screens open directly, as they did before it
+    $('klass').hidden = true;
+    $('tools').hidden = false;
+    $('toolTabs').hidden = false;
   }
 })();
 </script>

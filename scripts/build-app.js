@@ -11,8 +11,24 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 // dependency order: a module may only require one listed before it
-const ORDER = ['sentry', 'i18n', 'regions', 'retention', 'audit-report', 'cycle-manager', 'profile', 'match', 'match2', 'capacity', 'schedule', 'semester', 'attendance', 'reports', 'validator', 'curriculum', 'unit', 'approval', 'session', 'import-availability', 'wizard-link', 'pwa', 'backup', 'modes', 'pair-challenge', 'next-step', 'lang-he', 'lang-ar', 'lang-ru', 'lang-extra', 'flow', 'guide-he', 'store', 'tabnav', 'contact'];
+const ORDER = ['sentry', 'i18n', 'regions', 'retention', 'audit-report', 'cycle-manager', 'profile', 'match', 'match2', 'capacity', 'schedule', 'semester', 'attendance', 'reports', 'validator', 'curriculum', 'unit', 'approval', 'session', 'import-availability', 'wizard-link', 'pwa', 'backup', 'modes', 'pair-challenge', 'next-step', 'lang-he', 'lang-ar', 'lang-ru', 'lang-extra', 'seating', 'class-art', 'class-example', 'class-home', 'flow', 'guide-he', 'store', 'tabnav', 'contact'];
 const MARKER = '/*MODULES*/';
+// The class map's stylesheet and typefaces are files of their own under src/ and go into the shell here.
+const CSS_MARKER = '/*CLASS_CSS*/';
+const FONTS_MARKER = '/*CLASS_FONTS*/[]';
+const HEBREW = 'U+0590-05FF, U+200E-2011';
+const LATIN = 'U+0020-00FF, U+2013-201E, U+2022, U+2026, U+20AA, U+2212';
+const FONTS = [
+  { file: 'assistant-hebrew', family: 'Assistant', weight: '200 800', range: HEBREW },
+  { file: 'assistant-latin', family: 'Assistant', weight: '200 800', range: LATIN },
+  { file: 'suez-hebrew', family: 'Suez One', weight: '400', range: HEBREW },
+  { file: 'suez-latin', family: 'Suez One', weight: '400', range: LATIN }
+];
+
+function fontsJson() {
+  return JSON.stringify(FONTS.map((f) => ({ family: f.family, weight: f.weight, range: f.range,
+    data: fs.readFileSync(path.join(ROOT, 'src', 'fonts', `${f.file}.woff2`)).toString('base64') })));
+}
 
 // Every input is normalized to LF before it is joined. On a Windows checkout (git autocrlf) the shell and
 // the modules arrive with CRLF while the blocks are joined with LF, so the build was a mixed-ending file
@@ -82,7 +98,9 @@ function assertOrder(modules, order = ORDER) {
 
 function build(opts = {}) {
   const shell = lf(fs.readFileSync(path.join(ROOT, 'src', 'app-shell.html'), 'utf8'));
-  if (shell.indexOf(MARKER) === -1) throw new Error(`src/app-shell.html has no ${MARKER} marker`);
+  for (const marker of [MARKER, CSS_MARKER, FONTS_MARKER]) {
+    if (shell.indexOf(marker) === -1) throw new Error(`src/app-shell.html has no ${marker} marker`);
+  }
   const banner = '/* Built by scripts/build-app.js from src/lib/*.js - do not edit this block by hand. */';
 
   const overrides = opts.modules || {};
@@ -100,7 +118,8 @@ function build(opts = {}) {
   // A function replacer, not a replacement string: module code is arbitrary JavaScript, and a "$&" or
   // "$'" inside a regex or a string literal would otherwise be expanded here and inline the wrong text.
   const payload = `${banner}\n${blocks.join('\n\n')}`;
-  return shell.replace(MARKER, () => payload);
+  const css = lf(fs.readFileSync(path.join(ROOT, 'src', 'class-home.css'), 'utf8')).trimEnd();
+  return shell.replace(CSS_MARKER, () => css).replace(FONTS_MARKER, fontsJson).replace(MARKER, () => payload);
 }
 
 function main() {

@@ -57,7 +57,7 @@ test('AI challenge: topic filter narrows the leaderboard, copy puts the winners 
     page.on('pageerror', (e) => errors.push(String(e)));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (route) => route.fulfill({ status: 204, body: '' }));
-    await page.goto(origin + '/app.html');
+    await page.goto(origin + '/app.html#people');
 
     // sample participants give the pair list the challenge form chooses from
     await page.click('#demoBtn');
