@@ -103,4 +103,16 @@ test('stage12 ui: report with no schedule built is an honest zero, not a crash',
   assert.match($('report2Status').textContent, /הדוח הופק/);
   assert.match(text($('reportOut').innerHTML), /מפגשים מתוכננים: 0/);
   assert.match(text($('reportOut').innerHTML), /אין מפגשים בתקופה/);
+  assert.match(text($('reportOut').innerHTML), /קודם מוסיפים/, 'says what is missing');
+});
+
+test('stage12 ui: report straight after adding people builds the match and the schedule by itself', () => {
+  const $ = openApp();
+  addPerson($, 'student', 'CENTER', ['MATH'], ['SUN_16']);
+  addPerson($, 'pupil', 'CENTER', ['MATH'], ['SUN_16']);
+  $('reportPeriod').value = 'weekly';
+  $('reportFrom').value = '2026-01-04';
+  $('runReport').fire('click');
+  assert.match(text($('reportOut').innerHTML), /מפגשים מתוכננים: [1-9]/);
+  assert.match(text($('scheduleOut').innerHTML), /מפגשים בלוח: [1-9]/);
 });

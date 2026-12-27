@@ -5432,11 +5432,12 @@
     var k = ev.target && ev.target.getAttribute ? ev.target.getAttribute('data-lock') : null;
     if (k) lockedKeys[k] = !lockedKeys[k];
   });
-  $('runMatch2').addEventListener('click', function () {
+  function runMatch2Now() {
     var r = rosterSplit(); lockedKeys = {};
     try { renderMatch2(match2Lib.match2(r.students, r.pupils)); }
     catch (err) { say('match2Status', errorHe(err), true); }
-  });
+  }
+  $('runMatch2').addEventListener('click', runMatch2Now);
   $('rematch2').addEventListener('click', function () {
     if (!lastMatch2) { say('match2Status', 'קודם לחצו "חשב שידוך מתקדם".', true); return; }
     var r = rosterSplit();
@@ -5762,7 +5763,7 @@
   }
   refreshBackupMatchesBtnLabel();
 
-  $('runSchedule').addEventListener('click', function () {
+  function runScheduleNow() {
     if (!lastMatch2) { say('scheduleStatus', 'קודם לחצו "חשב שידוך מתקדם".', true); return; }
     var r = rosterSplit();
     lastSchedule = scheduleLib.buildSchedule(lastMatch2.pairs, { students: r.students, pupils: r.pupils });
@@ -5775,7 +5776,16 @@
     cap.alerts.forEach(function (a) { html += '<div class="flag">' + esc(a.neededStudentsNoteHe) + '</div>'; });
     $('scheduleOut').innerHTML = html;
     say('scheduleStatus', cap.alerts.length ? 'יש התראות קיבולת: ביקוש גדול מהיצע.' : 'הלוח נבנה בלי התראות קיבולת.', !!cap.alerts.length);
-  });
+  }
+  $('runSchedule').addEventListener('click', runScheduleNow);
+  // The report reads the last schedule. A coordinator who opens the reports tab
+  // first got an empty report with no hint why, so the missing steps run here.
+  function ensureSchedule() {
+    var r = rosterSplit();
+    if (lastSchedule || !r.students.length || !r.pupils.length) return;
+    if (!lastMatch2) runMatch2Now();
+    if (lastMatch2) runScheduleNow();
+  }
 
   function reportData(fromISO) {
     var sessions = (lastSchedule ? lastSchedule.sessions : []).map(function (s) {
@@ -5795,6 +5805,7 @@
     var from = $('reportFrom').value;
     if (!from) { say('report2Status', 'בחרו תאריך תחילת תקופה.', true); return; }
     try {
+      ensureSchedule();
       var built = reportData(from); lastReportSessions = built.sessions;
       var kind = $('reportPeriod').value;
       lastReport = kind === 'monthly' ? reportsLib.monthlyReport(built.data, from.slice(0, 7))
@@ -5802,7 +5813,7 @@
         : reportsLib.weeklyReport(built.data, from);
       var rows = Object.keys(lastReport.bySubject).sort().map(function (k) { return { code: k, count: lastReport.bySubject[k] }; });
       $('reportOut').innerHTML = '<div class="item"><b>מפגשים מתוכננים: ' + lastReport.scheduled + '</b></div>' +
-        (rows.length ? reportsLib.svgBarChart(rows, { title: 'לפי מקצוע' }) : '<p class="empty">אין מפגשים בתקופה. בנו לוח קודם.</p>');
+        (rows.length ? reportsLib.svgBarChart(rows, { title: 'לפי מקצוע' }) : '<p class="empty">אין מפגשים בתקופה. ' + (lastSchedule ? 'בשידוך הנוכחי אין זוגות עם זמן משותף.' : 'קודם מוסיפים לפחות סטודנט אחד ותלמיד אחד במסך "אנשים".') + '</p>');
       say('report2Status', 'הדוח הופק: ' + lastReport.from + ' עד ' + lastReport.to + '.');
     } catch (err) { say('report2Status', errorHe(err), true); }
   });
