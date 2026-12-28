@@ -32,7 +32,7 @@ const MORE = [
   ['people', [['list', 'peopleList'], ['full', 'role'], ['import', 'pilotBatchCard'], ['units', 'unitTitle']]],
   ['match', [['pairs', 'runMatch'], ['match2', 'runMatch2'], ['gaps', 'availabilityHeatmapPanel'], ['backup', 'backupMatchesPanel'],
     ['schedule', 'runSchedule'], ['city', 'summary']]],
-  ['lessons', [['today', 'todayCard'], ['log', 'logSession'], ['history', 'sessionHistoryList'], ['hours', 'scholarshipReportCard']]],
+  ['lessons', [['today', 'todayCard'], ['ai', 'aiLessonsCard'], ['log', 'logSession'], ['history', 'sessionHistoryList'], ['hours', 'scholarshipReportCard']]],
   ['emergency', [['mode', 'homeHero'], ['groups', 'formGroups']]],
   ['reports', [['report', 'runReport'], ['dropout', 'dropoutRiskCard'], ['balance', 'regionalImpactCard'], ['trends', 'cycleTrendsCard'],
     ['contest', 'aiChallengeCard'], ['pilot', 'pilotToolsCard']]],

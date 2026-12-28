@@ -272,6 +272,76 @@ body.kl-on{padding-bottom:0;background:#12372a}
 #toolTabs button:focus-visible{outline:3px solid #ffd23f;outline-offset:-5px}
 @media print{.kl .board,#toolTabs{display:none}}
 </style>
+<style>
+/* The AI lesson pages (src/lib/ai-lessons.js). Colours and shapes come from the variables of the app, with the
+   look of the class map as the fallback, so the pages follow the design the app has. */
+#aiPage{display:none;background:var(--bg);color:var(--ink);min-height:100vh;padding-bottom:calc(32px + env(safe-area-inset-bottom,0px));font-size:1.06rem;line-height:1.65}
+body.ai-on{padding-bottom:0;background:var(--bg)}
+body.ai-on #aiPage{display:block}
+body.ai-on :is(#klass,#tools,#toolTabs){display:none}
+.ai-bar{background:var(--panel,#164a37);color:var(--on-panel,#fff);border-bottom:9px solid var(--panel,#c17f45);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(6px + env(safe-area-inset-top,0px)) 18px 6px;min-height:56px}
+.ai-logo{font:700 1.35rem/1 var(--font-hero,"Suez One","Assistant",Arial,serif);font-synthesis:none}
+.ai-bar a{color:inherit;font-weight:700;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:5px}
+.ai-bar a[hidden]{display:none}
+#aiBody{max-width:760px;margin:auto;padding:20px 18px 0}
+#aiBody h1{font:700 clamp(1.9rem,6.4vw,2.6rem)/1.2 var(--font-hero,"Suez One","Assistant",Arial,serif);font-synthesis:none;margin:6px 0 10px;outline:0;text-wrap:balance}
+#aiBody h2{font:700 1.4rem/1.3 var(--font-hero,"Suez One","Assistant",Arial,serif);font-synthesis:none;margin:0 0 8px}
+#aiBody h3{font-size:1.08rem;line-height:1.45;margin:0 0 6px}
+#aiBody p{margin:0 0 10px}
+#aiBody a{color:var(--key);text-underline-offset:4px}
+#aiBody ul,#aiBody ol{margin:0;padding-inline-start:22px}
+#aiBody li{margin-bottom:6px}
+#aiBody summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+#aiBody summary::before{content:"+";width:1.2em;font-weight:800}
+#aiBody details[open]>summary::before{content:"\2212"}
+.ai-lead,.ai-idea{font-size:1.14rem}
+.ai-crumb{color:var(--muted)}
+.ai-idea{border-inline-start:6px solid var(--act);padding-inline-start:14px;font-weight:700}
+.ai :is(.ai-btn,.ai-link),.ai-link{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 18px;border-radius:var(--r-m,9px);border:2px solid var(--act);background:var(--act);color:var(--color-on-primary,#fff);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+#aiBody .ai-btn{color:var(--color-on-primary,#fff)}
+#aiBody .ai-btn.ai-second,.ai-link{background:var(--card);color:var(--ink);border-color:var(--ink)}
+#aiPage :is(a,button,summary):focus-visible,.ai-link:focus-visible{outline:3px solid var(--key);outline-offset:3px}
+.ai-bar a:focus-visible{outline-color:currentColor!important}
+.ai-tools{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px}
+.ai-status:not(:empty),.ai-score:not(:empty){font-weight:700;overflow-wrap:anywhere}
+.ai-tracks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+#aiBody .ai-tracks a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:4px;border:2px solid var(--ink);border-radius:var(--r-m,9px);background:var(--card);color:var(--ink);font-weight:700;text-decoration:none}
+#aiBody .ai-tracks a[aria-current]{background:var(--ink);color:var(--card)}
+#aiBody .ai-list{list-style:none;padding:0;counter-reset:n}
+#aiBody .ai-list>li{counter-increment:n;display:grid;grid-template-columns:42px 1fr;column-gap:10px;padding:18px 0;margin:0;border-top:1px solid var(--line)}
+.ai-list>li::before{content:counter(n);font:700 1.9rem/1.1 var(--font-hero,"Suez One","Assistant",Arial,serif);color:var(--act)}
+#aiBody .ai-list h2{font-size:1.25rem;margin-bottom:4px}
+.ai-tr{color:var(--muted)}
+.ai-go{grid-column:2;display:flex;flex-wrap:wrap;gap:8px}
+.ai-block{background:var(--card);border:1px solid var(--border,#e2d3a4);border-radius:var(--r-l,8px);padding:18px 18px 14px;margin:18px 0}
+#aiBody .ai-cards{columns:2 260px;column-gap:28px}.ai-cards li{break-inside:avoid}
+#aiBody .ai-flow{list-style:none;padding:0}
+#aiBody .ai-flow>li{padding:0 0 14px;margin-bottom:14px;border-bottom:1px solid var(--border,#e2d3a4)}#aiBody .ai-flow>li:last-child{border:0;margin:0;padding:0}
+.ai-flow h3 span{font-weight:400;color:var(--muted);margin-inline-start:6px}
+.ai-say{background:var(--color-primary-subtle,#fff0bd);color:var(--ink);border-radius:var(--r-s,6px);padding:12px 14px}
+.ai-qa{margin:0}.ai-qa div{padding:10px 0;border-top:1px solid var(--border,#e2d3a4)}.ai-qa div:first-child{border:0;padding-top:0}
+.ai-qa dt{font-weight:700}.ai-qa dd{margin:3px 0 0}
+.ai-src{margin:18px 0}
+.ai-pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0 8px}.ai-pager a:last-child{text-align:end}.ai-pager b{display:block}
+.ai-pager a{min-height:48px}
+.ai-kid #aiBody{font-size:1.24rem;line-height:1.75;max-width:680px}
+.ai-kid .ai-read{font-size:1.32rem}
+.ai-kid #aiBody h2{font-size:1.6rem}
+.ai-kid #aiBody h3{font-size:1.24rem}
+#aiBody .ai-steps{list-style:none;padding:0;counter-reset:s}
+#aiBody .ai-steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;margin-bottom:12px}
+.ai-steps li::before{content:counter(s);width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font-weight:800;line-height:1}
+.ai-q{margin-bottom:22px}
+.ai-opts{display:grid;gap:9px}
+.ai-opts button{font:inherit;text-align:start;min-height:54px;padding:9px 16px;border:2px solid var(--line);border-radius:var(--r-m,12px);background:var(--card);color:var(--ink);cursor:pointer}
+.ai-opts button[aria-disabled]{opacity:.66;cursor:default}
+.ai-opts .ai-yes{border-color:var(--ok);background:var(--color-accent-subtle,#dff1e2);color:var(--ink);font-weight:700}
+.ai-opts .ai-no{border-style:dashed;text-decoration:line-through}
+.ai-back{min-height:1.6em;margin-top:8px!important}.ai-good{color:var(--ok);font-weight:700}
+.ai-think{background:var(--color-primary-subtle,#ffe9a6)}
+.ai-safe{color:var(--muted);font-size:1.02rem;margin-top:22px!important}
+@media print{#aiPage{background:#fff;color:#000}.ai-bar,.ai-tools,.ai-pager,.ai-status{display:none!important}.ai-block{border:1px solid #999;break-inside:avoid}.ai-say{border:1px solid #999}}
+</style>
 </head>
 <body class="kl-on">
 <!-- ============ the class map: the opening screen (src/lib/class-home.js, src/class-home.css) ============
@@ -346,12 +416,18 @@ body.kl-on{padding-bottom:0;background:#12372a}
       <h2>השיעור של היום</h2>
       <div class="row">
         <div><label for="todayTrack">מסלול</label><select id="todayTrack" aria-describedby="todayStatus">
-          <option value="elementary">יסודי (ג׳–ו׳)</option><option value="middle">חטיבה (ז׳–ט׳)</option></select></div>
+          <option value="elementary">יסודי (ג׳–ו׳)</option><option value="middle">חטיבה (ז׳–ט׳)</option><option value="high">תיכון (י׳–י״ב)</option></select></div>
         <div><label for="todayIndex">שיעור מספר</label><input id="todayIndex" type="number" min="1" max="12" value="1" aria-describedby="todayStatus"></div>
       </div>
       <section id="todayLesson" aria-live="polite" aria-label="השיעור של היום"></section>
       <label class="check"><input type="checkbox" id="todayDelivered" aria-describedby="todayStatus"> הועבר</label>
       <p class="status" id="todayStatus" role="status"></p>
+      <p class="hint"><a id="todayKit" href="#ai">השיעור המלא: מה אומרים, תשובות ודף לילד</a></p>
+    </div>
+    <div class="card" id="aiLessonsCard">
+      <h2>שיעורי AI לילדים</h2>
+      <p class="hint">36 שיעורים מוכנים לסטודנטים שמלמדים: מה אומרים, מה שואלים, התשובות, טעויות נפוצות ודף לילד. אפשר בלי מחשב.</p>
+      <div class="actions"><a class="ai-link" href="#ai-elementary">כיתות ג׳-ו׳</a><a class="ai-link" href="#ai-middle">כיתות ז׳-ט׳</a><a class="ai-link" href="#ai-high">כיתות י׳-י״ב</a></div>
     </div>
     <!-- What profile.makeProfile takes is what this says: the four matching fields and the consent flag,
          the three lists no screen here writes or shows (blockedUsers, reportEvent, responseToReport - a
@@ -1012,6 +1088,12 @@ body.kl-on{padding-bottom:0;background:#12372a}
     <p class="hint" id="contactNote"></p>
   </section>
 </main>
+
+<!-- ============ the AI lessons (src/lib/ai-lessons.js): the list, a page for the student who teaches, a page for the child ============ -->
+<div id="aiPage" role="main" lang="he" dir="rtl" hidden>
+  <div class="ai-bar"><span class="ai-logo" dir="ltr">PeerEd</span><a id="aiHome" href="#class">לכיתה</a></div>
+  <div id="aiBody"></div>
+</div>
 
 <div role="tablist" id="toolTabs" aria-label="ניווט" hidden>
   <button role="tab" type="button" id="nav-people" aria-controls="tab-people" aria-selected="true" tabindex="0">אנשים</button>
@@ -6643,7 +6725,7 @@ function commitPilotCsvBatch(state, validRows) {
   var module = { exports: {} };
 'use strict';
 // PeerEd - lesson content: engineering students (mentors) teach children AI (stage 10).
-// Two tracks, about 12 lessons each, 45 minutes a lesson. Hebrew first; every lesson title
+// Three tracks of 12 lessons each, 45 minutes a lesson. Hebrew first; every lesson title
 // also has an i18n key (cur.*) translated in lang-he/lang-ar/lang-ru for ar/ru. Content only:
 // no child personal data, no network, no clock, no randomness. A group's track is passed in
 // by the caller (trackByPair); the module never invents a track for a group it does not know.
@@ -6651,8 +6733,8 @@ function commitPilotCsvBatch(state, validRows) {
 const { assertCleanText } = require('./validator.js');
 const { AI_TOPIC_KEYS } = require('./attendance.js');
 
-const TRACKS = Object.freeze(['elementary', 'middle']);
-const TRACK_GRADES = Object.freeze({ elementary: Object.freeze([3, 4, 5, 6]), middle: Object.freeze([7, 8, 9]) });
+const TRACKS = Object.freeze(['elementary', 'middle', 'high']);
+const TRACK_GRADES = Object.freeze({ elementary: Object.freeze([3, 4, 5, 6]), middle: Object.freeze([7, 8, 9]), high: Object.freeze([10, 11, 12]) });
 const LESSON_MINUTES = 45;
 
 function lesson(track, index, slug, ...details) {
@@ -6842,18 +6924,106 @@ const MIDDLE = Object.freeze([
     ['איזו בעיה הפרויקט פותר ולמי?', 'מהו הסיכון הכי גדול בתוכנית שלכם?'])
 ]);
 
-const BY_TRACK = Object.freeze({ elementary: ELEMENTARY, middle: MIDDLE });
-const ALL_LESSONS = Object.freeze(ELEMENTARY.concat(MIDDLE));
+const HIGH = Object.freeze([
+  lesson('high', 0, 'how-models-learn', 'איך מודל לומד: טעות, תיקון, ושוב',
+    ['להסביר מהו הפסד ומה משתנה באימון', 'לאמן ביד מודל עם פרמטר אחד ולראות מה קורה כשהצעד גדול מדי'],
+    [[5, 'פתיחה: משחק ניחוש מספר עם רמז של כמה וגבוה או נמוך'], [12, 'הסבר: פרמטרים, הפסד, וצעד קטן בכיוון שמקטין את הטעות'], [18, 'פעילות: מאמנים ביד מודל של מחירי גלידה, קודם בצעד 1 ואז בצעד 4'], [10, 'סיכום: מה המודל יודע אחרי האימון, ומה הוא לא יודע']],
+    'אימון ידני של מודל עם פרמטר אחד, בטבלה ובגרף.',
+    'בלי מחשב: טבלה על נייר, חישוב טעות ממוצעת וגרף ביד.',
+    ['דף נתונים', 'נייר משבצות', 'מחשבון'],
+    ['מהו הפסד ומה עושים איתו?', 'מה קורה כשהצעד גדול מדי?']),
+  lesson('high', 1, 'train-test', 'אימון, מבחן והתאמת יתר',
+    ['להבחין בין אימון, אימות ומבחן', 'לאבחן התאמת יתר, התאמת חסר ודליפת מידע'],
+    [[5, 'פתיחה: שלושה תלמידים, שני ציונים לכל אחד, מי שינן ומי הבין'], [12, 'הסבר: חלוקת נתונים, הפער בין אימון לאימות, ודליפה'], [18, 'פעילות: מאבחנים שלושה מודלים ומסבירים שלוש דליפות'], [10, 'סיכום: איזה מודל היינו מפעילים ולמה']],
+    'אבחון מודלים ודליפות לפי כרטיסים, בזוגות.',
+    'בלי מחשב: כל הכרטיסים על נייר, והחישוב הוא חיסור אחד.',
+    ['כרטיסי מודלים', 'כרטיסי דליפה'],
+    ['מה הייתם מנסים לכל אחד מהמודלים החלשים?', 'למה פותחים את ערכת המבחן רק פעם אחת?']),
+  lesson('high', 2, 'metrics', 'כש-95 אחוז הצלחה לא אומרים כלום',
+    ['לחשב דיוק סימון וכיסוי מטבלה', 'לבחור מדד לפי הטעות החמורה יותר'],
+    [[5, 'פתיחה: מסנן זבל שצודק ב-95 אחוז ולא עושה כלום'], [12, 'הסבר: ארבע תוצאות אפשריות, דיוק סימון וכיסוי'], [18, 'פעילות: ממלאים טבלה, מחשבים, ומתאימים מדד לארבעה מצבים'], [10, 'סיכום: מי צריך להחליט איזו טעות עדיפה']],
+    'חישוב מדדים למסנן זבל והתאמת מדד למצב מהחיים.',
+    'בלי מחשב: מציירים עיגולים, צובעים וסופרים.',
+    ['טבלה ריקה', 'טושים בשני צבעים'],
+    ['למה 95 אחוז הצלחה יכולים להיות חסרי ערך?', 'מה קורה לשני המדדים כשמסמנים יותר?']),
+  lesson('high', 3, 'neural-net', 'נוירון על דף נייר',
+    ['לחשב פלט של נוירון אחד', 'להסביר למה צריך שכבות'],
+    [[5, 'פתיחה: איך מחליטים אם לצאת, ומה דוחף בעד ונגד'], [12, 'הסבר: קלט, משקל, הטיה, סף, ושכבות'], [18, 'פעילות: מחשבים ארבעה מקרים, משנים משקל, ומנסים לבנות XOR'], [10, 'סיכום: מה נוירון אחד לא יכול']],
+    'חישוב נוירון ביד ושינוי משקלים עד שההחלטה משתנה.',
+    'בלי מחשב: תלמידים הם הקלטים, מחזיקים שלט משקל, והכיתה מחברת.',
+    ['דף משקלים', 'שלטים'],
+    ['מה אומר משקל של קלט?', 'למה צריך יותר משכבה אחת?']),
+  lesson('high', 4, 'language-models', 'בונים מודל שפה מחמישה משפטים',
+    ['לבנות טבלת המשכים ולחשב סיכויים', 'להסביר למה משפט סביר הוא לא בהכרח נכון'],
+    [[5, 'פתיחה: מה צריך לספור כדי לבנות מודל שפה בלי מחשב'], [12, 'הסבר: טוקנים, סיכויים, תשומת לב והגרלה'], [18, 'פעילות: סופרים, מטילים קובייה וכותבים משפטים חדשים'], [10, 'סיכום: אילו משפטים לא היו באוסף, ומי מהם נכון']],
+    'בניית מודל המילה הבאה מאוסף קטן ויצירת משפטים בהגרלה.',
+    'בלי מחשב: דף, עיפרון וקובייה הם כל המודל.',
+    ['דף חמישה משפטים', 'קובייה'],
+    ['איך מחשבים את הסיכוי למילה הבאה?', 'במה מודל גדול שונה ובמה הוא דומה?']),
+  lesson('high', 5, 'hallucinations', 'למה מודלים ממציאים ואיך תופסים',
+    ['להסביר שתי סיבות להמצאות', 'להפעיל נוהל בדיקה של חמישה צעדים'],
+    [[5, 'פתיחה: מקרה אמיתי של פסקי דין שלא היו'], [12, 'הסבר: פרטים נדירים, ותמריץ לנחש'], [18, 'פעילות: מדרגים ארבע טענות לפי סיכוי ונזק ובודקים שתיים'], [10, 'סיכום: מה כותבים בעבודה על מה שנבדק']],
+    'דירוג טענות ובדיקה במקור ראשון.',
+    'בלי מחשב: בודקים בספרי לימוד ובאנציקלופדיה, או מתכננים את הבדיקה בלבד.',
+    ['כרטיסי טענות', 'דף נוהל'],
+    ['באילו פרטים כדאי לחשוד במיוחד?', 'מה בודקים כשפותחים מקור?']),
+  lesson('high', 6, 'prompt-tutor', 'הופכים מודל למורה ולא למעתיק',
+    ['לכתוב הנחיה כמפרט ולבדוק אותה', 'להבחין בין עזרה ללמידה לבין העתקה'],
+    [[5, 'פתיחה: מה ההבדל בין חבר שמסביר לחבר שנותן להעתיק'], [12, 'הסבר: תפקיד, מטרה, גבולות, דוגמה, ובדיקה אחרי כל שינוי'], [18, 'פעילות: כותבים מפרט למורה ומנסים לשבור אותו בשלוש בדיקות'], [10, 'סיכום: הכלל האישי שלי לשימוש בלימודים']],
+    'סדנת מפרט בזוגות, עם טבלת גרסאות.',
+    'בלי מחשב: בן הזוג משחק מודל צייתן ומילולי.',
+    ['דף מפרט', 'טבלת גרסאות'],
+    ['איך יודעים שהנחיה אחת טובה מאחרת?', 'מה הכלל שלכם לשימוש בלימודים?']),
+  lesson('high', 7, 'bias-audit', 'ביקורת הוגנות עם מחשבון',
+    ['לחשב פער בין קבוצות בשני מדדים', 'לנמק איזו הגדרה של הוגנות מתאימה למצב'],
+    [[5, 'פתיחה: לא הכנסנו את הקבוצה לנתונים, אז אנחנו הוגנים?'], [12, 'הסבר: מאפיינים מחליפים, ושתי הגדרות של הוגנות'], [18, 'פעילות: מבקרים מערכת מלגות מומצאת וכותבים המלצה'], [10, 'סיכום: מי צריך להחליט מה הוגן']],
+    'ביקורת על טבלת מלגות מומצאת וכתיבת המלצה של שלוש שורות.',
+    'בלי מחשב: טבלה מודפסת ומחשבון.',
+    ['טבלת מלגות', 'מחשבון'],
+    ['למה מחיקת עמודת הקבוצה לא מספיקה?', 'איזה מדד מתאים למלגה ולמה?']),
+  lesson('high', 8, 'provenance', 'מאיפה זה הגיע: זיופים ומקורות',
+    ['לבדוק פריט בקריאה לרוחב', 'להסביר מה רישום מקור דיגיטלי אומר ומה לא'],
+    [[5, 'פתיחה: שלושים שניות לפריט אחד, על מה הסתכלתם'], [12, 'הסבר: קריאה לרוחב, הקשר מטעה, ורישום מקור וגבולותיו'], [18, 'פעילות: נותנים לארבעה פריטים מקום בסולם ומנמקים'], [10, 'סיכום: מתי נכון לומר לא ידוע']],
+    'דירוג פריטים בסולם של ודאות עם ראיה לכל דירוג.',
+    'בלי מחשב: פריטים מתוארים על כרטיסים, ומתכננים איזו בדיקה הייתה עוזרת.',
+    ['כרטיסי פריטים', 'סולם ודאות'],
+    ['מה רישום מקור מספר לנו?', 'למה יוצאים מהדף במקום לבחון את התמונה?']),
+  lesson('high', 9, 'data-rights', 'נתונים בלי שם, ועדיין אני',
+    ['למצוא בטבלה אנונימית שורות שמזהות אדם', 'לנסח ארבע שאלות לפני שמוסרים מידע'],
+    [[5, 'פתיחה: טבלה בלי שמות, ומישהו שיודע פרט אחד'], [12, 'הסבר: שילוב פרטים, איסוף מועט, מטרה, זמן והסכמה'], [18, 'פעילות: סופרים שורות יחידות ומשנים את הטבלה כך שתגן'], [10, 'סיכום: מה הפסדנו בדיוק ומה הרווחנו בפרטיות']],
+    'חיפוש שורות יחידות בטבלה מומצאת ותיקון שלה.',
+    'בלי מחשב: הטבלה על נייר וצובעים שורות יחידות.',
+    ['טבלה מומצאת', 'טוש מדגיש'],
+    ['אילו שני פרטים יחד מזהים מישהו בטבלה?', 'מה שואלים שירות לפני שמוסרים לו מידע?']),
+  lesson('high', 10, 'accountability', 'מי אחראי כשמערכת מחליטה',
+    ['לדרג מערכות לפי סיכון לאדם', 'לתכנן בקרה אנושית שהיא יותר מחותמת'],
+    [[5, 'פתיחה: החברה אומרת שהבוט אחראי לעצמו'], [12, 'הסבר: מדרגות סיכון, בקרה אנושית אמיתית וזכות ערעור'], [18, 'פעילות: מסדרים חמש מערכות וכותבים כרטיס בקרה לשתיים'], [10, 'סיכום: איפה כדאי להאט בכוונה']],
+    'סידור מערכות לפי סיכון וכתיבת כרטיס בקרה.',
+    'בלי מחשב: כרטיסי מערכות על שולחן, ודיון.',
+    ['כרטיסי מערכות', 'דף כרטיס בקרה'],
+    ['האם מערכת יכולה להיות אחראית לעצמה?', 'מה הופך אדם בלולאה לבקרה אמיתית?']),
+  lesson('high', 11, 'teach-it', 'שיעור סיום: עכשיו אתם מלמדים',
+    ['לבנות שיעור AI של עשר דקות לילדים צעירים', 'להעביר אותו, לקבל משוב ולתקן'],
+    [[5, 'פתיחה: רעיון אחד שילד צעיר צריך לדעת'], [15, 'תכנון: משפט אחד בסוף, פעילות, שתי שאלות וכלל בטיחות'], [15, 'ניסוי: מעבירים לזוג אחר, מקבלים ציון ומתקנים דבר אחד'], [10, 'סיכום: מה למדנו על הנושא כשלימדנו אותו']],
+    'בנייה והעברה של שיעור קצר, עם מחוון של ארבעה מדדים.',
+    'בלי מחשב: השיעור כולו בנוי על משחק וכרטיסים.',
+    ['דף תכנון', 'מחוון'],
+    ['מה המשפט שהילד יאמר בסוף?', 'מה תיקנתם אחרי הניסיון?'])
+]);
+
+const BY_TRACK = Object.freeze({ elementary: ELEMENTARY, middle: MIDDLE, high: HIGH });
+const ALL_LESSONS = Object.freeze(ELEMENTARY.concat(MIDDLE, HIGH));
 
 function assertTrack(track) {
-  if (TRACKS.indexOf(track) === -1) throw new Error('invalid track: expected elementary or middle');
+  if (TRACKS.indexOf(track) === -1) throw new Error('invalid track: expected elementary, middle or high');
   return track;
 }
 function trackForGrade(grade) {
-  if (!Number.isInteger(grade)) throw new Error('invalid grade: expected an integer 3..9');
+  if (!Number.isInteger(grade)) throw new Error('invalid grade: expected an integer 3..12');
   if (grade >= 3 && grade <= 6) return 'elementary';
   if (grade >= 7 && grade <= 9) return 'middle';
-  throw new Error('invalid grade: expected an integer 3..9');
+  if (grade >= 10 && grade <= 12) return 'high';
+  throw new Error('invalid grade: expected an integer 3..12');
 }
 function lessonsForTrack(track) { return BY_TRACK[assertTrack(track)]; }
 function isValidLessonIndex(index, max) {
@@ -9082,6 +9252,7 @@ module.exports = Object.freeze({
   'cur.delivered': 'הועבר',
   'cur.trackElementary': 'יסודי (ג-ו)',
   'cur.trackMiddle': 'חטיבה (ז-ט)',
+  'cur.trackHigh': 'תיכון (י-יב)',
   'cur.progress': 'התקדמות שיעורים',
   'cur.goals': 'מטרות',
   'cur.flow': 'מהלך השיעור',
@@ -9116,6 +9287,18 @@ module.exports = Object.freeze({
   'cur.middle.ai-society-work': 'בינה מלאכותית, עבודה וחברה',
   'cur.middle.ethics-responsibility': 'אתיקה: מי אחראי כשהמכונה טועה',
   'cur.middle.mini-project': 'מיני-פרויקט סיום: פותרים בעיה עם בינה מלאכותית',
+  'cur.high.how-models-learn': 'איך מודל לומד: טעות, תיקון, ושוב',
+  'cur.high.train-test': 'אימון, מבחן והתאמת יתר',
+  'cur.high.metrics': 'כש-95 אחוז הצלחה לא אומרים כלום',
+  'cur.high.neural-net': 'נוירון על דף נייר',
+  'cur.high.language-models': 'בונים מודל שפה מחמישה משפטים',
+  'cur.high.hallucinations': 'למה מודלים ממציאים ואיך תופסים',
+  'cur.high.prompt-tutor': 'הופכים מודל למורה ולא למעתיק',
+  'cur.high.bias-audit': 'ביקורת הוגנות עם מחשבון',
+  'cur.high.provenance': 'מאיפה זה הגיע: זיופים ומקורות',
+  'cur.high.data-rights': 'נתונים בלי שם, ועדיין אני',
+  'cur.high.accountability': 'מי אחראי כשמערכת מחליטה',
+  'cur.high.teach-it': 'שיעור סיום: עכשיו אתם מלמדים',
   'mode.routine': 'שגרה', 'mode.emergency': 'חירום', 'mode.toggle': 'מצב עבודה',
   'mode.routineHint': 'קבוצות לפי בית ספר וכיתה', 'mode.emergencyHint': 'קבוצות לפי מקום מפגש, ספירות בלבד בלי שמות',
   'mode.morning': 'בוקר', 'mode.noon': 'צהריים', 'mode.afternoon': 'אחה״צ',
@@ -9268,6 +9451,8 @@ module.exports = Object.freeze({
   'cls.m.lessons': 'שיעורים',
   'cls.m.today': 'השיעור של היום',
   'cls.m.today2': 'וכמה שיעורים כבר עברו',
+  'cls.m.ai': 'שיעורי AI לילדים',
+  'cls.m.ai2': '36 שיעורים מוכנים, עם דף לילד',
   'cls.m.log': 'רישום שיעור',
   'cls.m.log2': 'וסיכום של כל היומן',
   'cls.m.history': 'היסטוריית מפגשים',
@@ -9321,6 +9506,7 @@ module.exports = Object.freeze({
   'cur.delivered': 'تم تقديمه',
   'cur.trackElementary': 'ابتدائي (3-6)',
   'cur.trackMiddle': 'إعدادي (7-9)',
+  'cur.trackHigh': 'ثانوي (10-12)',
   'cur.progress': 'تقدم الدروس',
   'cur.goals': 'الأهداف',
   'cur.flow': 'سير الدرس',
@@ -9355,6 +9541,18 @@ module.exports = Object.freeze({
   'cur.middle.ai-society-work': 'الذكاء الاصطناعي والعمل والمجتمع',
   'cur.middle.ethics-responsibility': 'الأخلاق: من المسؤول عندما تخطئ الآلة',
   'cur.middle.mini-project': 'مشروع ختامي: نحل مشكلة بالذكاء الاصطناعي',
+  'cur.high.how-models-learn': 'كيف يتعلّم النموذج: خطأ ثم تصحيح ثم إعادة',
+  'cur.high.train-test': 'التدريب والاختبار والإفراط في المواءمة',
+  'cur.high.metrics': 'عندما لا تعني نسبة نجاح 95% شيئًا',
+  'cur.high.neural-net': 'خلية عصبية اصطناعية على الورق',
+  'cur.high.language-models': 'نبني نموذج لغة من خمس جمل',
+  'cur.high.hallucinations': 'لماذا تختلق النماذج وكيف نكشف ذلك',
+  'cur.high.prompt-tutor': 'نجعل النموذج معلّمًا لا وسيلة نسخ',
+  'cur.high.bias-audit': 'فحص الإنصاف بالآلة الحاسبة',
+  'cur.high.provenance': 'من أين جاء هذا: تزييف ومصادر',
+  'cur.high.data-rights': 'بيانات بلا اسم ومع ذلك هي أنا',
+  'cur.high.accountability': 'من المسؤول عندما يقرّر نظام',
+  'cur.high.teach-it': 'الدرس الختامي: الآن أنتم تعلّمون',
   'mode.routine': 'روتين', 'mode.emergency': 'طوارئ', 'mode.toggle': 'وضع العمل',
   'mode.routineHint': 'مجموعات حسب المدرسة والصف', 'mode.emergencyHint': 'مجموعات حسب مكان اللقاء، أعداد فقط دون أسماء',
   'mode.morning': 'صباح', 'mode.noon': 'ظهر', 'mode.afternoon': 'بعد الظهر',
@@ -9507,6 +9705,8 @@ module.exports = Object.freeze({
   'cls.m.lessons': 'الدروس',
   'cls.m.today': 'درس اليوم',
   'cls.m.today2': 'وكم درسًا مر حتى الآن',
+  'cls.m.ai': 'دروس ذكاء اصطناعي للأطفال',
+  'cls.m.ai2': '36 درسًا جاهزًا مع صفحة للطفل (بالعبرية)',
   'cls.m.log': 'تسجيل درس',
   'cls.m.log2': 'وملخص السجل كله',
   'cls.m.history': 'سجل اللقاءات',
@@ -9560,6 +9760,7 @@ module.exports = Object.freeze({
   'cur.delivered': 'Проведено',
   'cur.trackElementary': 'Начальная (3-6)',
   'cur.trackMiddle': 'Средняя (7-9)',
+  'cur.trackHigh': 'Старшая (10-12)',
   'cur.progress': 'Прогресс уроков',
   'cur.goals': 'Цели',
   'cur.flow': 'Ход урока',
@@ -9594,6 +9795,18 @@ module.exports = Object.freeze({
   'cur.middle.ai-society-work': 'ИИ, работа и общество',
   'cur.middle.ethics-responsibility': 'Этика: кто отвечает за ошибку машины',
   'cur.middle.mini-project': 'Итоговый мини-проект: решаем задачу с ИИ',
+  'cur.high.how-models-learn': 'Как учится модель: ошибка, поправка, повтор',
+  'cur.high.train-test': 'Обучение, тест и переобучение',
+  'cur.high.metrics': 'Когда 95% успеха ничего не значат',
+  'cur.high.neural-net': 'Нейрон на листе бумаги',
+  'cur.high.language-models': 'Строим языковую модель из пяти предложений',
+  'cur.high.hallucinations': 'Почему модели выдумывают и как это поймать',
+  'cur.high.prompt-tutor': 'Делаем из модели учителя, а не шпаргалку',
+  'cur.high.bias-audit': 'Проверка справедливости с калькулятором',
+  'cur.high.provenance': 'Откуда это взялось: подделки и источники',
+  'cur.high.data-rights': 'Данные без имени, но всё ещё я',
+  'cur.high.accountability': 'Кто отвечает, когда решает система',
+  'cur.high.teach-it': 'Итоговый урок: теперь учите вы',
   'mode.routine': 'Обычный', 'mode.emergency': 'ЧС', 'mode.toggle': 'Режим работы',
   'mode.routineHint': 'Группы по школе и классу', 'mode.emergencyHint': 'Группы по месту сбора, только числа без имён',
   'mode.morning': 'Утро', 'mode.noon': 'Полдень', 'mode.afternoon': 'После обеда',
@@ -9746,6 +9959,8 @@ module.exports = Object.freeze({
   'cls.m.lessons': 'Уроки',
   'cls.m.today': 'Урок на сегодня',
   'cls.m.today2': 'И сколько уроков уже прошло',
+  'cls.m.ai': 'Уроки по ИИ для детей',
+  'cls.m.ai2': '36 готовых уроков со страницей для ребёнка (на иврите)',
   'cls.m.log': 'Записать урок',
   'cls.m.log2': 'И сводка по журналу',
   'cls.m.history': 'История встреч',
@@ -9806,6 +10021,990 @@ function verifyExtraParity() {
 
 module.exports = { getExtraKeys, tExtra, verifyExtraParity };
   __registry["lang-extra"] = module.exports;
+})();
+
+/* ===== src/lib/ai-kits-elementary.js ===== */
+(function () {
+  var module = { exports: {} };
+'use strict';
+// PeerEd - the full teaching kit of every AI lesson for grades 3-6, on top of the outline in curriculum.js.
+// Content only, original text. Each kit has a part for the student who teaches and a page for the child:
+//   idea      the lesson in one sentence
+//   cards     the ready content of the activity, so nothing has to be invented in class
+//   say       what to say: [opening, explanation, activity]
+//   ask       [question, expected answer]
+//   wrap      the answers to the two closing questions of the outline, in the same order
+//   slips     [a common mistake of children, what to do about it]
+//   easier / harder   the same activity for a child who is stuck, or who is ahead
+//   kid       read (short text), steps (activity), quiz ([question, options, index of the answer, why]), think
+// No lesson needs a device or an AI tool, and none asks a child for a personal detail.
+
+module.exports = Object.freeze({
+  'elementary-what-is-ai': {
+    idea: 'מכונה רגילה עושה רק מה שכתבו לה. מכונה לומדת מוצאת בעצמה כלל מתוך הרבה דוגמאות.',
+    cards: ['מנורה עם מתג: מכונה רגילה', 'מחשבון: מכונה רגילה', 'טלפון שמזהה פנים: מכונה לומדת', 'סינון דואר זבל: מכונה לומדת', 'מיקרוגל עם טיימר: מכונה רגילה', 'הצעה לסרטון הבא: מכונה לומדת', 'מעלית: מכונה רגילה', 'תרגום של משפט: מכונה לומדת'],
+    say: ['"יש לי מנורה ויש לי טלפון שמזהה פנים. מי מהם צריך ללמוד משהו כדי לעבוד?" מחכים לתשובות ולא מתקנים עדיין.',
+      '"למנורה אמרו: לחצו, תידלקי. לטלפון אי אפשר לכתוב כלל לכל פרצוף בעולם, אז הראו לו המון תמונות והוא מצא דמיון. לזה קוראים בינה מלאכותית שלומדת."',
+      '"כל זוג מקבל שמונה כרטיסים ושתי ערימות: עובדת לפי הוראות, למדה מדוגמאות. על כל כרטיס אומרים בקול למה."'],
+    ask: [['האם מחשבון חכם?', 'הוא מהיר ומדויק, אבל הוא לא למד. אנשים כתבו לו בדיוק איך לחשב.'], ['האם מכונה לומדת מבינה כמו ילד?', 'לא. היא מוצאת דמיון בין דוגמאות. היא לא מרגישה ולא יודעת מה זה חבר.']],
+    wrap: ['הוראה אומרת בדיוק מה לעשות. דוגמה רק מראה, והלומד צריך למצוא את הכלל.', 'כל משימה מתקבלת אם יש לה הרבה דוגמאות, למשל לזהות סוגי עלים. כדאי לשאול: מאיפה נביא דוגמאות?'],
+    slips: [['"כל דבר עם חשמל הוא בינה מלאכותית."', 'חוזרים למנורה ושואלים: ממה היא למדה? אם אין תשובה, זו מכונה רגילה.'], ['"הרובוט חושב ורוצה."', 'אומרים: נדמה לנו כך כי הוא מדבר יפה. בפנים יש חישובים, לא רצונות.']],
+    easier: 'ארבעה כרטיסים בלבד: מנורה, מחשבון, זיהוי פנים, הצעת סרטון.',
+    harder: 'ממציאים כרטיס תשיעי שקשה להחליט לגביו, ומסבירים למה הוא קשה.',
+    kid: {
+      read: 'מנורה נדלקת כי לחצו על מתג. היא לא למדה כלום. טלפון שמזהה פנים ראה הרבה מאוד תמונות, ומצא מה דומה ביניהן. למכונה שלומדת מדוגמאות קוראים בינה מלאכותית. היא יודעת למצוא דמיון, אבל היא לא מרגישה ולא באמת מבינה.',
+      steps: ['קחו דף וחלקו אותו לשני צדדים.', 'בצד אחד ציירו שלושה דברים שעובדים לפי הוראות.', 'בצד השני ציירו שלושה דברים שלמדו מדוגמאות.', 'הראו למישהו והסבירו ציור אחד.'],
+      quiz: [['מה מהבאים למד מדוגמאות?', ['מנורה', 'טלפון שמזהה פנים', 'מחשבון'], 1, 'הטלפון ראה הרבה תמונות ומצא דמיון. למנורה ולמחשבון כתבו הוראות.'],
+        ['איך מכונה לומדת מה זה כלב?', ['רואה הרבה תמונות של כלבים', 'מלטפת כלב', 'שואלת חבר'], 0, 'היא מקבלת הרבה דוגמאות ומחפשת מה חוזר בהן.'],
+        ['האם מכונה לומדת מרגישה שמחה?', ['כן, תמיד', 'רק כשהיא צודקת', 'לא'], 2, 'היא מחשבת. גם אם היא כותבת "אני שמחה", אלה רק מילים.']],
+      think: 'איזה דבר אחד בבית שלכם למד מדוגמאות?'
+    }
+  },
+  'elementary-learn-examples': {
+    idea: 'כדי שמכונה תמצא את הכלל הנכון היא צריכה הרבה דוגמאות, ודוגמאות שונות זו מזו.',
+    cards: ['כלל סודי 1: יש בצורה פינה', 'כלל סודי 2: הצורה צבועה בכחול', 'כלל סודי 3: יש בדיוק שתי צורות על הכרטיס', 'כלל סודי 4: הצורה גדולה', 'כרטיסי צורות: עיגול, ריבוע, משולש וכוכב, כל אחד גדול וקטן, בכחול ובאדום'],
+    say: ['"הנה תמונה של חתול כתום. אם זו התמונה היחידה שראיתם בחיים, איך תדעו שחתול שחור הוא חתול?"',
+      '"מכונה שראתה רק חתולים כתומים עלולה לחשוב שכתום זה הכלל. לכן מראים לה הרבה חתולים: גדולים, קטנים, ישנים וקופצים."',
+      '"אחד מחזיק כלל סודי ומראה כרטיסים: כן או לא. השני הוא המכונה ומנחש את הכלל. אסור לומר את הכלל, רק להראות עוד דוגמה."'],
+    ask: [['אחרי כמה דוגמאות ניחשתם?', 'תלוי במשחק. חשוב לשים לב: דוגמאות של "לא" עוזרות לפעמים יותר מדוגמאות של "כן".'], ['מה קרה כשכל הדוגמאות היו כחולות?', 'ניחשו "כחול" גם כשהכלל היה אחר. הדוגמאות היו דומות מדי.']],
+    wrap: ['כי מדוגמה אחת אפשר ללמוד הרבה כללים שונים, ורק אחד מהם נכון.', 'דוגמה שגויה, למשל כלב שכתוב עליו "חתול", או דוגמה שאפשר להבין בשתי דרכים.'],
+    slips: [['הילד מגלה את הכלל במקום להראות.', 'מזכירים: למכונה לא מסבירים, רק מראים. בודקים אם אפשר להצליח בלי מילים.'], ['הילד מנחש אחרי כרטיס אחד ונצמד לניחוש.', 'שואלים: איזה כרטיס יוכיח שטעית? ומראים אותו.']],
+    easier: 'משתמשים רק בכלל הצבע, עם שני צבעים וצורה אחת.',
+    harder: 'כלל כפול: הצורה גם כחולה וגם גדולה. סופרים כמה דוגמאות צריך.',
+    kid: {
+      read: 'דמיינו שראיתם רק חתול אחד בחיים, והוא היה כתום. אולי תחשבו שכל דבר כתום הוא חתול! גם מכונה יכולה להתבלבל ככה. לכן מראים לה הרבה דוגמאות: חתולים שחורים, לבנים, שמנים ורזים. כשהדוגמאות שונות זו מזו, קל יותר למצוא מה באמת הופך חתול לחתול.',
+      steps: ['חשבו על כלל סודי, למשל "חיות שעפות".', 'אמרו למישהו שלוש דוגמאות של "כן" ושלוש של "לא".', 'בקשו ממנו לנחש את הכלל.', 'אם הוא טעה, תנו עוד דוגמה ולא הסבר.'],
+      quiz: [['מכונה ראתה רק תפוחים אדומים. מה היא עלולה לחשוב על תפוח ירוק?', ['שהוא לא תפוח', 'שהוא טעים', 'שהוא כדור'], 0, 'אף אחד לא הראה לה תפוח ירוק, אז היא חשבה שאדום הוא חלק מהכלל.'],
+        ['מה הכי יעזור למכונה ללמוד?', ['אותה תמונה מאה פעמים', 'תמונה אחת יפה', 'הרבה תמונות שונות'], 2, 'אותה תמונה שוב ושוב לא מלמדת משהו חדש.'],
+        ['כתבו בטעות "חתול" על תמונה של כלב. מה יקרה?', ['כלום', 'המכונה עלולה להתבלבל', 'המכונה תתקן לבד'], 1, 'המכונה מאמינה לדוגמאות שנתנו לה, גם לשגויות.']],
+      think: 'איזה דבר למדתם אתם מהרבה דוגמאות ולא מהסבר?'
+    }
+  },
+  'elementary-image-recognition': {
+    idea: 'מכונה לא רואה חתול. היא מחפשת קווים, צורות וצבעים שחוזרים בתמונות של חתולים, ואז מנחשת.',
+    cards: ['חלק 1: אוזן מחודדת', 'חלק 2: שפם', 'חלק 3: זנב ארוך', 'חלק 4: כפה', 'חלק 5: כל החתול', 'חיות לציור: חתול, ארנב, צב, דג, פיל, ינשוף'],
+    say: ['"אראה לכם רק חלק קטן מתמונה. מי שמנחש אומר גם: בכמה אני בטוח, מ-1 עד 10."',
+      '"המחשב מקבל ריבועים קטנים של צבע, פיקסלים. הוא מחפש איפה יש קו, אילו קווים יוצרים צורה, ואילו צורות מופיעות יחד. בסוף הוא אומר: כנראה חתול."',
+      '"כל אחד מצייר חיה בסגנון שלו: עגול, מרובע או רק בקווים. הכיתה מנחשת ואומרת איזה חלק גילה לה."'],
+    ask: [['איזה חלק היה הרמז הכי חזק?', 'בדרך כלל חלק מיוחד לחיה, כמו חדק או שריון. גם מכונה נעזרת בחלקים מיוחדים.'], ['מה היה קורה אם הייתם רואים את התמונה בחושך?', 'פחות קווים וצבעים, ולכן פחות רמזים ויותר טעויות.']],
+    wrap: ['היא לא יודעת באמת. היא מצאה חלקים שהופיעו בהרבה תמונות חתולים, ולכן ניחשה "חתול".', 'כשחשוך, כשמשהו מוסתר או כשמשהו דומה למשהו אחר, למשל מקל שנראה כמו נחש.'],
+    slips: [['"אם המחשב אמר 90 אחוז, זה נכון."', 'מזכירים ניחוש שהיינו בטוחים בו וטעינו. ביטחון הוא לא הוכחה.'], ['הילד מצייר ציור מפורט מאוד ומתעכב.', 'קוצבים שתי דקות לציור. המטרה היא הרמזים, לא היופי.']],
+    easier: 'מנחשים מתוך שלוש אפשרויות שכתובות על הלוח.',
+    harder: 'מציירים חיה שתבלבל בכוונה, למשל ארנב עם חדק, ומסבירים למה טעו.',
+    kid: {
+      read: 'אתם מסתכלים על תמונה ורואים חתול. המחשב רואה המון ריבועים קטנים של צבע. הוא מחפש קווים, אחר כך צורות, ואחר כך חלקים כמו אוזן או שפם. אם הרבה חלקים מתאימים, הוא מנחש: חתול. לפעמים הוא טועה, כמו שאתם טועים כשחשוך.',
+      steps: ['ציירו חיה, ואז כסו אותה בדף.', 'גלו רק חלק קטן אחד ושאלו מישהו: מה זה?', 'גלו עוד חלק ועוד חלק, עד שהוא מנחש.', 'שאלו אותו: איזה חלק עזר לך?'],
+      quiz: [['מה המחשב מחפש קודם בתמונה?', ['את שם החיה', 'קווים וצבעים', 'סיפור'], 1, 'מהקווים בונים צורות, ומהצורות חלקים.'],
+        ['מתי המחשב יטעה יותר?', ['כשהתמונה חשוכה', 'כשהתמונה ברורה', 'כשיש חתול אחד'], 0, 'בחושך יש פחות רמזים.'],
+        ['המחשב אומר "אני בטוח מאוד". האם הוא בטוח צודק?', ['כן', 'רק בבוקר', 'לא תמיד'], 2, 'גם מי שבטוח מאוד יכול לטעות.']],
+      think: 'במה התבלבלתם פעם כי ראיתם רק חלק ממנו?'
+    }
+  },
+  'elementary-chatbots': {
+    idea: 'צ׳אטבוט בונה תשובה מילה אחרי מילה לפי מה שמתאים להמשיך, ולכן היא יכולה להישמע נכונה ולהיות שגויה.',
+    cards: ['משפט פתיחה 1: בבוקר קמתי ושתיתי...', 'משפט פתיחה 2: הכלב רץ אל...', 'משפט פתיחה 3: בים מצאנו...', 'משפט פתיחה 4: המורה פתחה את הדלת וראתה...', 'שיחה מצחיקה: "כמה רגליים יש לדג?" "לדג יש ארבע רגליים יפות וחזקות!"'],
+    say: ['"הנה מה שמכונה ענתה: לדג יש ארבע רגליים. היא נשמעת בטוחה. מה לא בסדר?"',
+      '"אם אומר לכם: שתיתי כוס... מה תגידו? מים, חלב, תה. אתם מנחשים מילה שמתאימה. גם הצ׳אטבוט עושה את זה, מהר מאוד, אחרי שראה המון משפטים."',
+      '"נבנה סיפור: כל אחד מוסיף מילה אחת שמתאימה להמשך. לא מתכננים מראש. בסוף נבדוק אם הסיפור נכון או רק נשמע טוב."'],
+    ask: [['מי החליט איך הסיפור ייגמר?', 'אף אחד. כל מילה התאימה לקודמת. כך גם מכונה יכולה להגיע לתשובה שאף אחד לא בדק.'], ['למה המכונה לא אמרה "אני לא יודעת"?', 'היא נוטה להמשיך את המשפט גם כשאין לה מידע. לכן אנחנו צריכים לבדוק.']],
+    wrap: ['לא כמו שאתם מבינים. היא יודעת אילו מילים מתאימות יחד, ולא היה לה כלב או ים.', 'אומרים בדיוק מה רוצים, על מה, ולמי זה מיועד. ואז בודקים את התשובה.'],
+    slips: [['"הבוט הוא חבר שלי."', 'עונים ברכות: הוא תוכנה שמדברת כמו חבר. חבר אמיתי דואג לכם וזוכר מה חשוב לכם.'], ['ילד מוסיף משפט שלם ולא מילה.', 'מזכירים את הכלל: מילה אחת בלבד. זה מה שהופך אותנו למכונה.']],
+    easier: 'כותבים על הלוח שלוש מילים אפשריות ובוחרים אחת מהן.',
+    harder: 'בונים שתי גרסאות לאותו משפט: ההמשך הכי צפוי וההמשך הכי מפתיע שעדיין הגיוני.',
+    kid: {
+      read: 'השלימו: "שתיתי כוס..." בטח אמרתם מים או חלב. צ׳אטבוט עושה משהו דומה: הוא בוחר מילה שמתאימה להמשיך, ואז עוד אחת ועוד אחת. הוא ראה המון משפטים, ולכן הוא נשמע חכם. אבל הוא לא תמיד בודק אם זה נכון. לכן את התשובות שלו בודקים!',
+      steps: ['בחרו משפט פתיחה: "בים מצאנו..."', 'כל אחד בתורו מוסיף מילה אחת.', 'אחרי עשרים מילים קראו את הסיפור בקול.', 'סמנו משפט אחד שנשמע טוב אבל לא יכול לקרות.'],
+      quiz: [['איך צ׳אטבוט בונה תשובה?', ['מילה אחרי מילה שמתאימה', 'שואל את המורה', 'מעתיק מספר אחד'], 0, 'הוא מנחש בכל פעם מה מתאים להמשיך.'],
+        ['הבוט כתב שלדג יש רגליים. מה עושים?', ['מאמינים לו', 'כועסים עליו', 'בודקים בספר או עם מבוגר'], 2, 'תשובה יפה היא לא תמיד תשובה נכונה.'],
+        ['האם הבוט יודע מה זה גלידה כמו שאתם יודעים?', ['כן, הוא טעם', 'לא, הוא מכיר רק מילים', 'כן, אם הוא רעב'], 1, 'הוא אף פעם לא טעם, הוא מכיר משפטים על גלידה.']],
+      think: 'על איזו שאלה הייתם מעדיפים לקבל תשובה מאדם ולא מבוט?'
+    }
+  },
+  'elementary-data-bias': {
+    idea: 'מכונה לומדת רק ממה שמראים לה. אם שכחו מישהו, היא תטעה דווקא עליו.',
+    cards: ['קופסה א׳: עשרה כרטיסי נעליים, כולן נעלי ספורט', 'קופסה ב׳: סנדל, מגף, נעל בית, נעל ספורט, כפכף, נעל עם גלגלים', 'כרטיסי בדיקה: סנדל, מגף, נעל ספורט, גרב', 'דמויות לציור: ילדה עם משקפיים, סבא, ילד בכיסא גלגלים, תינוק, אישה עם כובע'],
+    say: ['"לימדתי מכונה מה זו נעל, והראיתי לה רק נעלי ספורט. עכשיו אני מראה לה סנדל. מה היא תגיד?"',
+      '"המכונה לא רעה. פשוט אף אחד לא הראה לה סנדל. אותו דבר יכול לקרות עם אנשים: אם מצלמה ראתה רק מבוגרים, היא תתקשה לזהות ילדים. זה לא הוגן."',
+      '"קבוצה אחת לומדת מקופסה א׳, השנייה מקופסה ב׳. עכשיו אני מראה כרטיסי בדיקה, וכל קבוצה עונה רק לפי מה שראתה בקופסה."'],
+    ask: [['איזו קבוצה טעתה יותר ולמה?', 'קבוצה א׳, כי בקופסה שלה היה רק סוג אחד. הקבוצה לא פחות חכמה, הדוגמאות היו חסרות.'], ['את מי עלולים לשכוח כשמלמדים מכונה לזהות פנים?', 'ילדים, זקנים, אנשים עם משקפיים או עם גוון עור אחר. כל תשובה מנומקת מתקבלת.']],
+    wrap: ['למי שלא היה בדוגמאות.', 'שואלים "מי חסר?", מוסיפים דוגמאות שלו, ובודקים שוב.'],
+    slips: [['"המכונה שונאת סנדלים."', 'מכונה לא שונאת. שואלים: מי בחר את הדוגמאות? האחריות אצל האנשים.'], ['ילד צוחק על דמות שונה.', 'עוצרים ואומרים: בדיוק את מי ששונה קל לשכוח, ולכן התפקיד שלנו הוא לזכור אותו.']],
+    easier: 'רק נעליים, עם שלושה כרטיסי בדיקה.',
+    harder: 'מתכננים קופסה הוגנת למכונה שמזהה "ילד בבית ספר", וכותבים חמש דוגמאות שחייבות להיות בה.',
+    kid: {
+      read: 'לימדו מכונה מה זו נעל, והראו לה רק נעלי ספורט. אחר כך הראו לה סנדל, והיא אמרה: זו לא נעל! היא לא רעה. פשוט שכחו להראות לה. אותו דבר יכול לקרות עם אנשים. לכן כשמלמדים מכונה, שואלים תמיד: את מי שכחנו?',
+      steps: ['ציירו חמש דמויות שונות מאוד זו מזו.', 'שאלו: אם מכונה תראה רק את הדמויות האלה, מי עדיין חסר?', 'ציירו דמות שישית שמתקנת את זה.', 'ספרו למישהו למה הוספתם אותה.'],
+      quiz: [['מכונה ראתה רק כלבים גדולים. על מי היא תטעה?', ['על כלב קטן', 'על כלב גדול', 'על אף אחד'], 0, 'כלב קטן לא היה בדוגמאות.'],
+        ['מי אחראי שהדוגמאות יהיו הוגנות?', ['המכונה', 'אף אחד', 'האנשים שבוחרים אותן'], 2, 'אנשים אוספים את הדוגמאות ולכן האחריות שלהם.'],
+        ['איך מתקנים?', ['מכבים את המכונה', 'מוסיפים דוגמאות של מי שחסר', 'מראים שוב אותן דוגמאות'], 1, 'ואחר כך בודקים שוב אם זה עזר.']],
+      think: 'מתי שכחו אתכם במשחק או בקבוצה? איך אפשר היה לתקן?'
+    }
+  },
+  'elementary-safety-privacy': {
+    idea: 'מה שכותבים למכונה יכול להישמר. לכן לא כותבים פרטים אישיים, ואם משהו מרגיש לא נעים מספרים למבוגר.',
+    cards: ['שם מלא: לא משתפים', 'כתובת הבית: לא משתפים', 'סיסמה: לא משתפים', 'תמונה שלי או של חבר: לא משתפים', 'שם בית הספר: לא משתפים', 'החיה שאני הכי אוהב: מותר', 'שאלה על דינוזאורים: מותר', 'סיפור על דמות שהמצאתי: מותר', 'סוד של חבר: לא משתפים'],
+    say: ['"אני מחזיק כרטיסים. על כל אחד תגידו: מותר לכתוב למכונה, או שומרים אצלנו."',
+      '"דמיינו גלויה. כל מי שמעביר אותה יכול לקרוא. מה שכותבים למכונה דומה יותר לגלויה מאשר לסוד. לכן כותבים בה רק מה שלא אכפת לנו שכולם יראו."',
+      '"נכין שלט לכיתה: שלושה כללים קצרים וציור לכל כלל. בסוף נצביע על הכלל הכי חשוב."'],
+    ask: [['המכונה שואלת: איפה אתה גר? מה עונים?', 'לא עונים. אפשר לכתוב "אני לא משתף את זה", ולספר למבוגר.'], ['למה גם סוד של חבר לא כותבים?', 'כי הוא לא שלנו. רק החבר יכול להחליט עליו.']],
+    wrap: ['שם מלא, כתובת, טלפון, סיסמה, תמונות, ופרטים של אחרים.', 'להורה, למורה או למבוגר אחר שסומכים עליו. אפשר גם להתקשר למוקד 105, שפועל בכל שעה.'],
+    slips: [['הילד מספר בשיעור פרט אישי אמיתי.', 'לא חוזרים עליו ולא רושמים אותו. אומרים: תודה, את זה נשמור אצלנו, ונשתמש בדמות מומצאת.'], ['"אם מחקתי, זה נעלם."', 'מסבירים: אצלנו זה נמחק, אבל לא תמיד יודעים מה נשמר במקום אחר.']],
+    easier: 'ממיינים חמישה כרטיסים בלבד ומכינים כלל אחד.',
+    harder: 'ממציאים שאלה ערמומית שמנסה להוציא פרט אישי בלי לבקש אותו ישר, ומלמדים איך לזהות אותה.',
+    kid: {
+      read: 'כשאתם כותבים למכונה, חשבו על גלויה: אולי עוד מישהו יקרא. לכן לא כותבים שם מלא, כתובת, טלפון, סיסמה או סוד של חבר, ולא שולחים תמונות. מותר לשאול על דינוזאורים, לבקש רעיון לסיפור או חידה. ואם משהו מפחיד או מביך, עוצרים ומספרים למבוגר. זו אף פעם לא אשמתכם.',
+      steps: ['קפלו דף לשניים: "מותר" ו"שומרים אצלנו".', 'כתבו או ציירו שלושה דברים בכל צד.', 'בחרו כלל אחד וציירו לו שלט.', 'תלו את השלט ליד המקום שבו משתמשים במחשב.'],
+      quiz: [['מה מותר לכתוב למכונה?', ['הכתובת שלי', 'שאלה על כוכבים', 'הסיסמה שלי'], 1, 'שאלה על כוכבים לא מגלה עליכם שום פרט.'],
+        ['משהו במסך הפחיד אתכם. מה עושים?', ['שומרים בסוד', 'ממשיכים לבד', 'עוצרים ומספרים למבוגר'], 2, 'מבוגר יעזור, וזו לא אשמתכם.'],
+        ['חבר סיפר לכם סוד. מותר לכתוב אותו למכונה?', ['לא', 'כן, היא לא אדם', 'רק בלילה'], 0, 'הסוד שייך לחבר, ורק הוא מחליט.']],
+      think: 'מי שלושת המבוגרים שהייתם מספרים להם אם משהו לא נעים קרה ברשת?'
+    }
+  },
+  'elementary-creative-ai': {
+    idea: 'מכונה יכולה להציע הרבה המשכים. מי שבוחר, משנה ומחליט הוא היוצר.',
+    cards: ['פאה 1: פתאום נשמע רעש מוזר', 'פאה 2: הדמות מאבדת משהו חשוב', 'פאה 3: מגיע אורח לא צפוי', 'פאה 4: הכול מתחיל ללכת אחורה', 'פאה 5: מתגלה דלת סודית', 'פאה 6: מישהו אומר את האמת', 'התחלה לסיפור: "בקצה הרחוב עמד בית קטן שאף אחד לא נכנס אליו."'],
+    say: ['"הנה חצי ציור שהתחיל מישהו אחר. אם אשלים אותו, של מי הציור?"',
+      '"מכונה ראתה המון סיפורים וציורים, ולכן היא מציעה המשכים מהר. היא לא יודעת איזה המשך חשוב לכם. את זה רק אתם יודעים."',
+      '"אחד הוא המציע: הוא נותן שלושה המשכים. השני הוא היוצר: בוחר אחד, משנה בו משהו, וממשיך. אחרי שלושה סיבובים מתחלפים."'],
+    ask: [['מה שיניתם בהצעה ולמה?', 'כל שינוי עם סיבה מתקבל. הסיבה היא החלק של היוצר.'], ['מה אם לוקחים את ההצעה כמו שהיא ואומרים "אני כתבתי"?', 'זה לא מדויק. כדאי לומר מה עשינו לבד ובמה נעזרנו.']],
+    wrap: ['שניהם תרמו, אבל מי שבחר, שינה והחליט על הסיפור הוא היוצר.', 'כשלא בחרתי, לא שיניתי ולא יכול להסביר למה זה ככה.'],
+    slips: [['הבוחר לוקח תמיד את ההצעה הראשונה.', 'מבקשים שישנה לפחות מילה אחת וידע לומר למה.'], ['"אין לי רעיונות, שהמכונה תעשה."', 'מטילים קובייה ומתחילים מציור קטן. רעיון גדל מהתחלה, הוא לא חייב להיות מוכן.']],
+    easier: 'שני המשכים לבחירה במקום שלושה, וציור במקום כתיבה.',
+    harder: 'היוצר כותב בצד יומן: מה הוצע, מה בחרתי, מה שיניתי.',
+    kid: {
+      read: 'מכונה יכולה להציע לכם עשרה המשכים לסיפור בשנייה. אבל היא לא יודעת איזה מהם יצחיק את אח שלכם או יזכיר לכם את הים. אתם בוחרים, משנים ומחליטים, ולכן אתם היוצרים. אם נעזרתם, פשוט אומרים את זה: "נעזרתי ברעיון, ואת הסוף המצאתי".',
+      steps: ['הטילו קובייה וקראו את ההמשך שיצא.', 'שנו בו לפחות דבר אחד.', 'ציירו את החלק הזה של הסיפור.', 'הטילו עוד פעמיים וסיימו את הסיפור.'],
+      quiz: [['מה הופך אתכם ליוצרים?', ['שאתם בוחרים ומחליטים', 'שיש לכם מחשב', 'שסיימתם מהר'], 0, 'הבחירה והשינוי הם שלכם.'],
+        ['נעזרתם במכונה לרעיון. מה הכי הוגן לומר?', ['כלום', 'הכול שלי', 'נעזרתי ברעיון, ואת השאר עשיתי'], 2, 'כך כולם יודעים איך היצירה נוצרה.'],
+        ['מה המכונה לא יודעת?', ['להציע מילים', 'מה חשוב לכם', 'לכתוב מהר'], 1, 'רק אתם יודעים מה חשוב לכם בסיפור.']],
+      think: 'איזה סיפור רק אתם יכולים לספר?'
+    }
+  },
+  'elementary-good-questions': {
+    idea: 'בקשה טובה אומרת מה רוצים, למי זה, כמה ארוך ובאיזה סגנון.',
+    cards: ['מעורפל: "תכתוב משהו על חיות". מתוקן: "תכתוב שלושה משפטים קלים על איך דולפין ישן, לילד בכיתה ג׳".', 'מעורפל: "תצייר בית"', 'מעורפל: "ספר לי סיפור"', 'מעורפל: "תעזור לי בחשבון"', 'מעורפל: "תן רעיון ליום הולדת"', 'דף מקור לציור: ריבוע, מעליו משולש, מימין עיגול קטן'],
+    say: ['"תנו לי הוראות לצייר בית. אני אעשה בדיוק מה שתגידו." ומציירים בכוונה לא נכון כשההוראה לא ברורה.',
+      '"המכונה לא רואה מה יש לכם בראש. היא צריכה ארבעה דברים: מה, למי, כמה, באיזה סגנון. אם חסר פרט, היא תנחש."',
+      '"כל זוג מקבל בקשה מעורפלת ומתקן אותה. אחר כך קוראים אותה לזוג אחר, והוא אומר מה הבין."'],
+    ask: [['מה המכונה תעשה אם לא נגיד לה למי זה מיועד?', 'היא תנחש, ואולי תכתוב מילים קשות מדי.'], ['קיבלנו תשובה לא טובה. מה עושים?', 'מוסיפים פרט אחד ומבקשים שוב. שיפור בשני צעדים הוא חלק מהעבודה.']],
+    wrap: ['שמישהו שלא מכיר אותנו קורא אותה ומבין בדיוק מה רצינו.', 'בדרך כלל "למי זה מיועד", כי הוא משנה את המילים, האורך והסגנון.'],
+    slips: [['הילד מוסיף הרבה מילים אבל לא פרטים: "ממש ממש יפה".', 'שואלים: איך אדע שזה יפה? מחליפים בפרט שאפשר לראות.'], ['הילד מבקש שהמכונה תפתור שיעורי בית.', 'משנים יחד את הבקשה: "תן לי רמז" במקום "תן לי תשובה".']],
+    easier: 'מתקנים בקשה אחת יחד, עם ארבע שורות מוכנות: מה, למי, כמה, סגנון.',
+    harder: 'כותבים בקשה לרמז בחשבון שאסור לה לגלות את התשובה.',
+    kid: {
+      read: 'אם תבקשו ממישהו "תצייר משהו", תקבלו הפתעה. גם מכונה לא רואה מה יש לכם בראש! בקשה טובה אומרת ארבעה דברים: מה אתם רוצים, למי זה, כמה ארוך ובאיזה סגנון. ואם התשובה לא טובה, מוסיפים פרט ומנסים שוב.',
+      steps: ['ציירו ציור פשוט ואל תראו אותו.', 'תנו למישהו הוראות לצייר אותו, בלי להראות.', 'השוו את שני הציורים.', 'מצאו הוראה אחת שהייתה צריכה עוד פרט, ותקנו אותה.'],
+      quiz: [['איזו בקשה הכי ברורה?', ['תכתוב משהו', 'כתוב שני משפטים על צבים לילד בכיתה ב׳', 'צבים!!!'], 1, 'יש בה מה, כמה ולמי.'],
+        ['התשובה ארוכה מדי. מה מוסיפים לבקשה?', ['"בשלושה משפטים"', '"בבקשה"', '"מהר"'], 0, 'זה הפרט שחסר: כמה ארוך.'],
+        ['אתם תקועים בשיעורי בית. מה כדאי לבקש?', ['את כל התשובות', 'כלום', 'רמז או דוגמה דומה'], 2, 'רמז עוזר לכם ללמוד. תשובה מוכנה לא.']],
+      think: 'מתי מישהו לא הבין אתכם כי חסר פרט? איזה פרט?'
+    }
+  },
+  'elementary-ai-at-home': {
+    idea: 'בינה מלאכותית נמצאת בהרבה דברים יומיומיים, ובכל פעם אנחנו מחליטים אם היא עוזרת או שעדיף לבד.',
+    cards: ['מצב 1: למצוא את הדרך לבית של סבתא', 'מצב 2: לתרגם מילה באנגלית', 'מצב 3: לכתוב ברכה לחבר הכי טוב', 'מצב 4: לפתור את שיעורי הבית במקומי', 'מצב 5: לבחור מה לראות', 'מצב 6: להחליט עם מי להתיידד', 'מצב 7: לקבל רמז כשאני תקוע'],
+    say: ['"מי פגש היום מכונה שמנחשת? רמז: סרטון מומלץ, תיקון מילים בהודעה, ניווט."',
+      '"כולן עושות אותו דבר: מסתכלות על הרבה דוגמאות מהעבר ומנחשות מה יתאים עכשיו. לפעמים הניחוש מצוין. לפעמים הוא גורם לנו להישאר עוד ועוד מול המסך."',
+      '"אני קורא מצב. מרימים כן אם מכונה עוזרת כאן, לא אם עדיף לבד. ואז מישהו מכל צד מסביר."'],
+    ask: [['למה כשמכונה פותרת שיעורי בית אנחנו מפסידים?', 'כי המטרה היא לא הדף אלא שנדע לעשות את זה בעצמנו.'], ['למה מוצע לנו עוד סרטון ועוד סרטון?', 'המכונה מנחשת מה ישאיר אותנו לצפות. מותר לנו להחליט להפסיק.']],
+    wrap: ['כל תשובה מתקבלת. מבקשים לומר מה המכונה מנחשת שם.', 'למשל: להחליט מה נכון, לכתוב לחבר מהלב, ללמוד דבר חדש.'],
+    slips: [['"אסור להשתמש במכונות בכלל."', 'מחזירים לשאלה: מתי זה עוזר לי ללמוד, ומתי זה לומד במקומי?'], ['ילדים מצביעים לפי החברים.', 'מצביעים בעיניים עצומות, ורק אז מסתכלים.']],
+    easier: 'ארבעה מצבים בלבד, והילד מצביע עם אגודל.',
+    harder: 'ממציאים מצב שבו התשובה היא "תלוי", ואומרים במה היא תלויה.',
+    kid: {
+      read: 'הניווט שמוצא דרך, הסרטון הבא שמוצע לכם, התיקון של מילה בהודעה: בכולם יש מכונה שמנחשת מה מתאים. זה יכול לעזור מאוד. אבל יש דברים שכדאי לעשות לבד: לכתוב ברכה לחבר, ללמוד לפתור תרגיל, או להחליט שמספיק מסך להיום.',
+      steps: ['הסתובבו בבית וחפשו שלושה דברים שמנחשים.', 'ציירו אותם וכתבו מה כל אחד מנחש.', 'סמנו לב ליד דבר שאתם תמיד רוצים לעשות בעצמכם.'],
+      quiz: [['מה מכונה עושה כשהיא מציעה סרטון?', ['מנחשת מה תרצו לראות', 'קוראת מחשבות', 'שואלת את ההורים'], 0, 'היא מנחשת לפי מה שראו קודם.'],
+        ['איזה דבר כדאי לעשות לבד?', ['למצוא דרך בניווט', 'לתרגם מילה', 'לכתוב ברכה מהלב לחבר'], 2, 'החבר רוצה לשמוע אתכם.'],
+        ['מי מחליט מתי מפסיקים לצפות?', ['הסרטון', 'אתם', 'המכונה'], 1, 'המכונה מציעה, אתם מחליטים.']],
+      think: 'איזה דבר הייתם רוצים ללמוד לעשות בלי עזרה של מכונה?'
+    }
+  },
+  'elementary-robots-sensors': {
+    idea: 'רובוט חוזר שוב ושוב על שלושה צעדים: חש, מחליט, פועל.',
+    cards: ['הוראה: צעד קדימה', 'הוראה: פנה ימינה', 'הוראה: פנה שמאלה', 'הוראה: עצור', 'כלל חיישן: אם הרצפה משנה צבע, עצור', 'כלל חיישן: אם נוגעים לך בכתף, פנה', 'חיישנים להתאמה: מצלמה לעין, מיקרופון לאוזן, מד מרחק לידיים מושטות'],
+    say: ['"עצמו עיניים וצעדו שני צעדים לפי ההוראות שלי. מה הייתם צריכים כדי ללכת בביטחון?"',
+      '"חיישן הוא דבר שמודד: אור, קול, מרחק. הרובוט חש, מחליט לפי כלל או לפי מה שלמד, ופועל. ואז שוב חש. כל הזמן בסיבוב."',
+      '"אחד רובוט, אחד מתכנת. המתכנת אומר רק הוראות מהרשימה. בסיבוב השני מוסיפים לרובוט כלל חיישן אחד, ורואים מה השתפר."'],
+    ask: [['מה קרה כשהוספנו חיישן?', 'הרובוט יכול היה להגיב לבד, והמתכנת נתן פחות הוראות.'], ['מה יקרה אם החיישן מתלכלך?', 'הרובוט יקבל מידע שגוי ויחליט לא נכון, גם אם הכלל טוב.']],
+    wrap: ['חלק שמודד משהו בעולם, כמו אור, קול או מרחק, ומעביר את זה הלאה.', 'החלטה במצב חדש שאף אחד לא הכין אותו אליו, או החלטה שקשורה ברגשות.'],
+    slips: [['המתכנת אומר "לך לדלת".', 'הרובוט עומד במקום. מזכירים: רק הוראות מהרשימה, ומפרקים לצעדים.'], ['רצים והמסלול נעשה מסוכן.', 'עוצרים. רובוט הולך לאט, ותמיד יש מבוגר ליד מי שעיניו עצומות.']],
+    easier: 'מסלול ישר עם פנייה אחת, בעיניים פקוחות.',
+    harder: 'כותבים את כל המסלול מראש על דף, ורק אז מריצים אותו בלי לדבר.',
+    kid: {
+      read: 'לכם יש עיניים, אוזניים ועור. לרובוט יש חיישנים: מצלמה, מיקרופון ומד מרחק. הרובוט חש, מחליט, פועל, ואז שוב חש. אם החיישן טועה, גם ההחלטה תהיה טעות. ורובוט לא יודע מה לעשות במצב שאף אחד לא הכין אותו אליו.',
+      steps: ['סדרו מסלול עם שני כיסאות, ובקשו ממבוגר להיות לידכם.', 'כתבו הוראות: צעד, ימינה, שמאלה, עצור.', 'בקשו ממישהו להיות הרובוט ולעשות בדיוק מה שכתוב.', 'תקנו הוראה אחת ונסו שוב.'],
+      quiz: [['מה הסדר הנכון אצל רובוט?', ['פועל, ישן, חש', 'חש, מחליט, פועל', 'מחליט, נח, חש'], 1, 'ואז הוא מתחיל שוב מההתחלה.'],
+        ['איזה חיישן דומה לאוזן?', ['מיקרופון', 'מצלמה', 'גלגל'], 0, 'מיקרופון מודד קול.'],
+        ['המצלמה של הרובוט מלוכלכת. מה יקרה?', ['הוא ינקה לבד תמיד', 'כלום', 'הוא עלול להחליט לא נכון'], 2, 'מידע לא טוב מוביל להחלטה לא טובה.']],
+      think: 'איזה חיישן הייתם מוסיפים לתיק שלכם?'
+    }
+  },
+  'elementary-truth-check': {
+    idea: 'מכונות יכולות להמציא תמונות וסיפורים שנראים אמיתיים, ולכן עוצרים ובודקים לפני שמאמינים ומשתפים.',
+    cards: ['סיפור 1, אמיתי: "לתמנון יש שלושה לבבות."', 'סיפור 2, מומצא: "בקיבוץ קטן מצאו עץ שמגדל כדורי גלידה."', 'סיפור 3, מומצא: "מחר לא יהיה בית ספר בכל העולם, תעבירו לכולם מהר!"', 'סיפור 4, אמיתי: "דבורים רוקדות כדי לספר לחברות איפה יש פרחים."', 'רמזים חשודים: מפתיע מדי, אין מי אמר, מבקשים להעביר מהר, פרט שלא מסתדר'],
+    say: ['"אקרא שני משפטים. אחד אמיתי ואחד המצאתי. מי מנחש? ואיך נוכל לדעת בלי לנחש?"',
+      '"פעם תמונה הייתה הוכחה. היום מכונה יכולה להמציא תמונה של משהו שלא קרה. לכן שואלים: מי אמר? ואיפה עוד כתוב?"',
+      '"אתם בלשים. לכל סיפור כותבים: רמז חשוד, מי אמר, ואיפה נבדוק. לא חייבים להחליט אמת או שקר. מותר לומר: עוד לא יודעים."'],
+    ask: [['סיפור 3 אומר "תעבירו מהר". למה זה חשוד?', 'כי ממהרים אותנו כדי שלא נבדוק.'], ['תמנון עם שלושה לבבות נשמע מומצא. איך נדע?', 'בודקים בספר או באתר של מוזיאון, ובעוד מקום. דבר מוזר יכול להיות נכון.']],
+    wrap: ['אין מי אמר, מבקשים למהר, או פרט שלא מסתדר. רמז הוא סיבה לבדוק ולא הוכחה.', 'עוצרים, שואלים מבוגר ובודקים בעוד מקום. אם לא בטוחים, לא משתפים.'],
+    slips: [['"סופרים אצבעות וככה יודעים שזה מזויף."', 'מסבירים: פעם זה עזר, אבל התמונות משתפרות. עדיף לבדוק מי פרסם ואיפה עוד זה מופיע.'], ['"הכול שקר."', 'מראים שסיפור 1 מוזר ונכון. בלש טוב בודק, הוא לא מחליט מראש.']],
+    easier: 'עובדים רק על סיפור 2 ועל סיפור 4, וכל הכיתה בודקת יחד.',
+    harder: 'כותבים סיפור מומצא שקשה לתפוס, ורושמים בצד איך היה אפשר לגלות.',
+    kid: {
+      read: 'מכונה יכולה להמציא תמונה של חתול נוהג באוטובוס, וזה ייראה אמיתי! לכן כשרואים משהו מפתיע, עושים שלושה דברים: עוצרים, שואלים מי אמר את זה, ובודקים בעוד מקום. דברים מוזרים יכולים להיות נכונים: לתמנון באמת יש שלושה לבבות. פשוט בודקים.',
+      steps: ['כתבו עובדה מוזרה ונכונה שבדקתם בספר או עם מבוגר.', 'כתבו לידה המצאה שנשמעת אמיתית.', 'תנו למישהו לנחש מי מהן נכונה.', 'ספרו לו איך אפשר לבדוק.'],
+      quiz: [['ראיתם תמונה מפתיעה. מה עושים קודם?', ['שולחים לכולם', 'עוצרים ובודקים', 'צוחקים ושוכחים'], 1, 'אפשר לשתף אחרי שבודקים.'],
+        ['הודעה אומרת: "תעבירו מהר לכולם!" מה זה?', ['רמז חשוד', 'הוכחה שזה נכון', 'חידה'], 0, 'מי שממהר אותנו אולי לא רוצה שנבדוק.'],
+        ['בדקתם ועדיין לא יודעים אם זה נכון. מה הכי טוב?', ['להחליט שכן', 'להחליט שלא', 'לומר "עוד לא יודעים" ולא לשתף'], 2, 'לא לדעת זה בסדר. לשתף בלי לדעת זה פחות.']],
+      think: 'איזה דבר מוזר גיליתם שהוא דווקא נכון?'
+    }
+  },
+  'elementary-mini-project': {
+    idea: 'מתכננים עוזר חכם מההתחלה: איזו בעיה הוא פותר, ממה הוא לומד, ומה אסור לו לעשות.',
+    cards: ['שאלה 1: למי הוא עוזר ובמה?', 'שאלה 2: מה הוא חש או מקבל?', 'שאלה 3: מאילו דוגמאות הוא לומד, ואת מי אסור לשכוח?', 'שאלה 4: מה הוא לעולם לא שומר?', 'שאלה 5: מה קורה כשהוא טועה, ומי מתקן?', 'רעיונות להתחלה: עוזר שמוצא דברים אבודים, עוזר שמזכיר להשקות עציץ, עוזר שמשחק עם ילד חדש'],
+    say: ['"בואו ניזכר: מה כל שיעור לימד אותנו? דוגמאות, זיהוי, הוגנות, פרטיות, בדיקה. היום משתמשים בהכול."',
+      '"בוחרים בעיה קטנה ואמיתית מהכיתה. עוזר טוב לא עושה הכול, הוא עושה דבר אחד טוב."',
+      '"על הכרזה חייבים להיות: שם, ציור, ממה הוא לומד, ושלושה כללים של הוגנות ובטיחות. כל זוג מציג בדקה, והכיתה שואלת שאלה אחת."'],
+    ask: [['העוזר שלכם טעה. מי מגלה ומי מתקן?', 'תמיד צריך אדם שאפשר לפנות אליו. אם אין תשובה, מוסיפים אותה לכרזה.'], ['איזו דוגמה הייתם מוסיפים כדי שיהיה הוגן?', 'דוגמה של מי שחסר: ילד צעיר, ילד עם משקפיים, מי שמדבר שפה אחרת.']],
+    wrap: ['בעיה אחת, ברורה, שיש לה "למי".', 'דוגמאות שונות זו מזו, כולל מי שקל לשכוח.'],
+    slips: [['"העוזר שלי עושה הכול."', 'מבקשים לבחור דבר אחד שאפשר להסביר במשפט.'], ['הכרזה יפה אבל חסרים כללים.', 'עוברים עם הזוג על חמש השאלות לפני שהם צובעים.']],
+    easier: 'ממלאים שלוש שאלות בלבד: למי, ממה לומד, מה לא שומר.',
+    harder: 'מוסיפים "יום גרוע של העוזר": סיפור קצר על טעות שלו ואיך תיקנו אותה.',
+    kid: {
+      read: 'הגעתם לסוף, ועכשיו אתם הממציאים! חשבו על בעיה קטנה: עיפרון שהולך לאיבוד, עציץ ששוכחים להשקות. המציאו עוזר חכם שפותר אותה. החליטו ממה הוא לומד, את מי אסור לו לשכוח, ומה הוא אף פעם לא שומר. ואל תשכחו: מי מתקן אותו כשהוא טועה?',
+      steps: ['בחרו בעיה קטנה אחת.', 'ציירו את העוזר ותנו לו שם מומצא.', 'כתבו שלוש דוגמאות שהוא ילמד מהן.', 'כתבו שלושה כללים: הוגנות, פרטיות, ומי מתקן.', 'הציגו אותו למישהו בדקה אחת.'],
+      quiz: [['מה הכי חשוב להחליט קודם?', ['איזה צבע יהיה לעוזר', 'איזו בעיה הוא פותר', 'כמה הוא עולה'], 1, 'בלי בעיה ברורה לא יודעים אם הוא עוזר.'],
+        ['מה עוזר חכם לא צריך לשמור?', ['פרטים אישיים של ילדים', 'את הכללים שלו', 'את השם המומצא שלו'], 0, 'אם לא שומרים, זה גם לא יכול לדלוף.'],
+        ['מי מתקן את העוזר כשהוא טועה?', ['אף אחד', 'עוזר אחר', 'אדם שאחראי עליו'], 2, 'תמיד צריך אדם אחראי.']],
+      think: 'למי הייתם רוצים ללמד את מה שלמדתם?'
+    }
+  }
+});
+  __registry["ai-kits-elementary"] = module.exports;
+})();
+
+/* ===== src/lib/ai-kits-middle.js ===== */
+(function () {
+  var module = { exports: {} };
+'use strict';
+// PeerEd - the full teaching kit of every AI lesson for grades 7-9, on top of the outline in curriculum.js.
+// The shape of a kit is described in ai-kits-elementary.js. Facts that are not common knowledge have their
+// source in ai-sources.js.
+
+module.exports = Object.freeze({
+  'middle-what-is-ai': {
+    idea: 'בתוכנה רגילה אנשים כותבים את הכלל. בלמידת מכונה נותנים דוגמאות עם תשובות, והמחשב מחפש כלל שמתאים להן.',
+    cards: ['אזעקה שמופעלת כשנפתחת דלת: כללים', 'זיהוי דיבור בטלפון: למידה', 'מחשבון ציונים: כללים', 'סינון דואר זבל: למידה, לפעמים עם כללים', 'רמזור עם זמנים קבועים: כללים', 'הצעת שיר הבא: למידה', 'חסימת סיסמה קצרה מדי: כללים', 'זיהוי סוג צמח מתמונה: למידה'],
+    say: ['"נניח שצריך לזהות הודעת זבל. אפשרות א׳: כותבים כלל, אם יש המילה מתנה זה זבל. אפשרות ב׳: נותנים אלף הודעות מסומנות. מה הבעיה בכל אחת?"',
+      '"למידה עובדת בסיבוב: המודל מנחש, משווים לתשובה הנכונה, מודדים כמה הוא טעה, ומשנים אותו מעט. אחרי הרבה סיבובים הוא טועה פחות. בסוף בודקים אותו על דוגמאות שלא ראה."',
+      '"מיינו את המערכות לכללים או ללמידה. אחר כך כל קבוצה בוחרת אחת ומגינה עליה: למה דווקא ככה עדיף לבנות אותה?"'],
+    ask: [['למה לא להשתמש תמיד בלמידה?', 'כי צריך הרבה דוגמאות, קשה להסביר למה התקבלה החלטה, ותמיד יש טעויות. לחיבור ציונים עדיף כלל.'], ['מה ההבדל בין אימון לשימוש?', 'באימון המודל משתנה לפי טעויות. בשימוש הוא כבר מוכן, ורק נותן תשובות.']],
+    wrap: ['כלל נכתב בידי אדם ואפשר לקרוא אותו. מודל הוא הרבה מספרים שהותאמו לדוגמאות.', 'כשיש כלל פשוט וברור, כשאין מספיק דוגמאות, או כשטעות אחת מסוכנת ואין מי שבודק.'],
+    slips: [['"בינה מלאכותית זה רובוטים."', 'רוב המערכות הן תוכנה בלי גוף. חוזרים לכרטיסי השיר והדואר.'], ['"המודל לומד כל הזמן לבד מכל מה שאני עושה."', 'לא בהכרח. הרבה מודלים מתאמנים מראש, והחברה מחליטה אם להתאמן שוב ועל מה.']],
+    easier: 'ארבע מערכות בלבד, עם שאלה מנחה: אפשר לכתוב את הכלל במשפט אחד?',
+    harder: 'מתכננים מערכת משולבת: אילו חלקים בכללים, אילו בלמידה, ולמה.',
+    kid: {
+      read: 'יש שתי דרכים ללמד מחשב. בראשונה אתם כותבים כלל: אם הסיסמה קצרה, חסום. בשנייה אתם נותנים הרבה דוגמאות עם תשובות, והמחשב מתאים את עצמו עד שהוא טועה פחות. הדרך השנייה מתאימה כשקשה לכתוב כלל, למשל לזהות קול. לתוצאה קוראים מודל, והוא אף פעם לא מושלם.',
+      steps: ['בחרו שלוש אפליקציות שאתם מכירים.', 'רשמו לכל אחת משהו שנעשה לפי כלל ומשהו שכנראה נלמד מדוגמאות.', 'בחרו אחת וכתבו: אילו דוגמאות היו צריכות להיות באימון?'],
+      quiz: [['לאיזו משימה עדיף לכתוב כלל?', ['לזהות אם אדם מחייך', 'לחשב ממוצע ציונים', 'לזהות שיר מהקלטה'], 1, 'לממוצע יש נוסחה ברורה, אז אין מה ללמוד מדוגמאות.'],
+        ['מה קורה באימון?', ['המודל מנחש, מודדים טעות ומתקנים', 'אדם כותב את כל הכללים', 'המחשב מחפש תשובה באינטרנט'], 0, 'הסיבוב הזה חוזר הרבה פעמים.'],
+        ['למה בודקים מודל על דוגמאות חדשות?', ['כדי לחסוך זמן', 'כי הישנות נמחקו', 'כדי לדעת אם למד ולא רק שינן'], 2, 'על דוגמאות מוכרות גם שינון נראה כמו הצלחה.']],
+      think: 'איזו החלטה בבית הספר לא הייתם נותנים למודל, גם אם הוא צודק ברוב המקרים?'
+    }
+  },
+  'middle-training-data': {
+    idea: 'מודל שמצליח רק על מה שראה באימון שינן ולא למד. בודקים אותו תמיד על דוגמאות ששמרנו בצד.',
+    cards: ['תיאור ציור 1: בית עם גג משולש. תווית: בית', 'תיאור ציור 2: בית עגול. תווית: בית', 'תיאור ציור 3: אוהל. תווית: לא בית', 'תיאור ציור 4: בית קומות בלי גג. תווית: בית', 'תיאור ציור 5: מעטפה, מלבן עם משולש. תווית: לא בית', 'טבלת רישום: מספר ציור, ניחוש, תשובה, סוג טעות'],
+    say: ['"המורה נתנה לכם מבחן עם בדיוק השאלות מהחוברת. קיבלתם מאה. האם אתם יודעים את החומר?"',
+      '"לכן מחלקים את הדוגמאות. על רובן מתאמנים. חלק קטן בודק תוך כדי הדרך. וחלק אחרון נשאר סגור עד הסוף: זה המבחן האמיתי. כשמודל מצליח באימון ונכשל במבחן, קוראים לזה התאמת יתר."',
+      '"כל קבוצה מציירת עשר דוגמאות של בית ושל לא בית. שמונה לאימון, שתיים לבדיקה. מחליפים עם קבוצה אחרת: היא לומדת רק מהשמונה ומנחשת את השתיים."'],
+    ask: [['הייתה לכם אותה דוגמה גם באימון וגם בבדיקה. מה הבעיה?', 'הבדיקה כבר לא הוגנת. הצלחה עליה לא אומרת כלום על דוגמאות חדשות.'], ['המודל אמר על מעטפה שהיא בית. איזו טעות זו?', 'אמר כן כשהתשובה לא. הטעות השנייה היא לומר לא על בית אמיתי. סופרים כל סוג בנפרד.']],
+    wrap: ['כדי לדעת אם המודל מצא כלל שעובד גם בעולם, ולא רק זכר תשובות.', 'כל הדוגמאות דומות, יש תוויות שגויות, או שחסר סוג שלם של מקרים.'],
+    slips: [['הקבוצה הבונה מסבירה למנחשים מה התכוונה.', 'מזכירים: למודל אין הסברים, רק דוגמאות ותוויות.'], ['"עשינו מאה אחוז באימון, ניצחנו."', 'שואלים מה קרה בבדיקה. רק התוצאה הזו נחשבת.']],
+    easier: 'שש דוגמאות מוכנות מהכרטיסים, וצריך רק להחליט מה לאימון ומה לבדיקה.',
+    harder: 'בונים בכוונה ערכת אימון שגורמת להתאמת יתר, ומבקשים מהקבוצה השנייה לגלות מה הכלל השגוי.',
+    kid: {
+      read: 'אם תתכוננו למבחן עם השאלות של המבחן עצמו, תקבלו מאה ולא תדעו כלום. גם מודל יכול לשנן. לכן שומרים בצד דוגמאות שהוא אף פעם לא ראה, ובודקים עליהן. מודל שמצוין באימון וחלש בבדיקה סובל מהתאמת יתר: הוא למד את הדוגמאות ולא את הרעיון.',
+      steps: ['בחרו שני סוגים של דברים, למשל כוסות וקערות.', 'רשמו או ציירו שמונה דוגמאות לאימון.', 'ציירו שתי דוגמאות קשות לבדיקה ושמרו בצד.', 'תנו למישהו ללמוד מהשמונה ולנחש את השתיים. מה הוא למד באמת?'],
+      quiz: [['מודל צודק ב-99 אחוז באימון וב-60 אחוז בבדיקה. מה קרה?', ['התאמת יתר', 'הוא מצוין', 'הבדיקה מיותרת'], 0, 'הפער הגדול אומר שהוא שינן את האימון.'],
+        ['מה אסור שיהיה בערכת הבדיקה?', ['דוגמאות קשות', 'דוגמאות חדשות', 'אותן דוגמאות כמו באימון'], 2, 'דוגמה מוכרת לא בודקת אם המודל למד.'],
+        ['מתי מסתכלים על ערכת הבדיקה הסופית?', ['כל יום', 'בסוף, אחרי שסיימנו לשפר', 'אף פעם'], 1, 'אם משפרים לפיה שוב ושוב, היא הופכת לחלק מהאימון.']],
+      think: 'מתי הצלחתם בתרגול ונתקעתם בשאלה חדשה? מה היה חסר בתרגול?'
+    }
+  },
+  'middle-image-recognition': {
+    idea: 'רשת עצבית בונה זיהוי בשכבות: קודם קווים, אחר כך צורות, אחר כך חלקים, ובסוף ניחוש עם ציון.',
+    cards: ['שכבה 1, קווים: שני קווים אלכסוניים וקו עגול', 'שכבה 2, צורות: שני משולשים מעל עיגול', 'שכבה 3, חלקים: אוזניים, עיניים, שפם', 'שכבה 4, ניחוש: חתול 0.7, שועל 0.2, ארנב 0.1', 'מקרה טעות: כלב בשלג סווג כזאב, כי ברוב תמונות הזאבים באימון היה שלג'],
+    say: ['"אגלה תמונה לאט. בכל שלב כתבו ניחוש ומספר ביטחון. נראה מתי הביטחון עלה, ואם הוא היה מוצדק."',
+      '"ברשת עצבית כל שכבה מקבלת את מה שהשכבה הקודמת מצאה. הראשונות מגיבות לקווים ולצבעים, והעמוקות לחלקים שלמים. בסוף יוצא מספר לכל אפשרות. המספר אומר כמה המודל נוטה לשם, ולא כמה הוא צודק."',
+      '"צוות אחד מכין ארבעה רמזים לפי השכבות. הצוות השני מנחש אחרי כל רמז. אחר כך נחקור את הכלב בשלג: על מה המודל באמת הסתכל?"'],
+    ask: [['למה הכלב בשלג סווג כזאב?', 'המודל למד קיצור דרך: שלג פירושו זאב. הוא הסתכל על הרקע ולא על החיה.'], ['איך נתקן?', 'מוסיפים זאבים בלי שלג וכלבים בשלג, ובודקים שוב על תמונות חדשות.']],
+    wrap: ['קווים, קצוות ומעברי צבע, עוד לפני צורות.', 'כי הציון מחושב לפי דמיון לאימון. אם באימון היה קיצור דרך, הוא יהיה בטוח וטועה.'],
+    slips: [['"ברשת יש תאי מוח."', 'השם בהשראת המוח, אבל אלה מספרים שמכפילים ומחברים.'], ['"ביטחון של 0.7 זה 70 אחוז סיכוי שהוא צודק."', 'לא תמיד. צריך לבדוק על הרבה תמונות אם הביטחון באמת מתאים להצלחה.']],
+    easier: 'שלוש שכבות במקום ארבע, ורשימה של חמש חיות אפשריות.',
+    harder: 'ממציאים קיצור דרך אחר שמודל יכול ללמוד בטעות, ומתכננים תמונה שתחשוף אותו.',
+    kid: {
+      read: 'רשת עצבית היא לא מוח, אלא הרבה חישובים שמסודרים בשכבות. השכבה הראשונה מוצאת קווים. הבאה מחברת אותם לצורות. אחרי עוד כמה שכבות מופיעים חלקים כמו עין או גלגל, ובסוף יוצא ציון לכל אפשרות. ציון גבוה הוא לא הבטחה: מודל שראה זאבים רק בשלג עלול לקרוא "זאב" לכל כלב שיצא לטייל בחורף.',
+      steps: ['בחרו חפץ וכתבו לו ארבעה רמזים: קווים, צורות, חלקים, ניחוש.', 'תנו למישהו לנחש אחרי כל רמז.', 'רשמו באיזו שכבה הוא הצליח.', 'חשבו על חפץ אחר שיש לו אותם רמזים בשתי השכבות הראשונות.'],
+      quiz: [['מה מוצאות השכבות הראשונות?', ['שמות של חיות', 'קווים וקצוות', 'רגשות'], 1, 'הן אבני הבניין של כל השאר.'],
+        ['מודל בטוח מאוד וטועה. מה סיבה אפשרית?', ['הוא התעייף', 'המסך קטן', 'הוא למד קיצור דרך מהאימון'], 2, 'למשל הרקע במקום החיה.'],
+        ['איך מתקנים קיצור דרך?', ['מוסיפים דוגמאות ששוברות אותו', 'מעלים את הבהירות', 'שואלים את המודל'], 0, 'כלבים בשלג וזאבים בלי שלג, ואז בודקים שוב.']],
+      think: 'באיזה קיצור דרך אתם משתמשים כדי לזהות משהו, ומתי הוא מטעה אתכם?'
+    }
+  },
+  'middle-llm-chatbots': {
+    idea: 'מודל שפה מנבא מה יבוא אחר כך בטקסט. הוא נבנה להישמע סביר, ולכן הוא יכול לטעות בביטחון.',
+    cards: ['השלמה 1: "ירושלים היא..."', 'השלמה 2: "הוא פתח את הדלת ואז..."', 'השלמה 3: "החיה המהירה ביותר ביבשה היא..."', 'השלמה 4: "הסבתא של השכן שלי נולדה ביום..."', 'טקסט לבדיקה: "הברדלס הוא החיה המהירה ביותר ביבשה. הוא חי באוקיינוס השקט." עובדה נכונה, ואחריה המצאה'],
+    say: ['"השלימו: ירושלים היא. עכשיו השלימו: הסבתא של השכן שלי נולדה ביום. באיזה משפט ניחשתם בלי לדעת?"',
+      '"המודל התאמן על כמות עצומה של טקסט. בכל צעד הוא נותן סיכוי לכל המשך, ובוחר אחד. בעובדות שחוזרות הרבה הוא בדרך כלל צודק. בפרטים נדירים, כמו יום הולדת של אדם לא מוכר, אין לו דפוס, ולפעמים הוא ממציא. לזה קוראים הזיה."',
+      '"ממשיכים טקסט כמו מודל, כל אחד חמש מילים. אחר כך מחליפים דפים, וכל זוג מוצא טענה אחת שאפשר לבדוק, ובודק אותה בשני מקומות."'],
+    ask: [['המודל נתן מקור עם שם וכתובת. זה מספיק?', 'לא. גם מקור אפשר להמציא. פותחים אותו ובודקים שהוא קיים ושהוא אומר את זה.'], ['למה המודל ממציא במקום לומר שהוא לא יודע?', 'הוא אומן להמשיך טקסט, ובהרבה מבחנים שלו ניחוש קיבל ניקוד והודאה באי ידיעה לא.']],
+    wrap: ['מנבא המשך סביר, צעד אחרי צעד. הוא לא מחפש אמת אלא אם חיברו לו כלי חיפוש, וגם אז צריך לבדוק.', 'בחרנו טענה אחת שאפשר לבדוק, והשווינו למקור שלא קשור למודל.'],
+    slips: [['שואלים את המודל: "אתה בטוח?" ומסתפקים בזה.', 'גם התשובה הזו היא המשך של טקסט. בודקים במקום אחר.'], ['"הוא טעה פעם אחת, אז הוא חסר ערך."', 'מחליטים לפי שימוש: רעיונות וניסוח כן, עובדה חשובה רק עם בדיקה.']],
+    easier: 'עובדים עם הטקסט המוכן על הברדלס ומסמנים בו מה לבדוק.',
+    harder: 'כותבים פסקה עם שלוש עובדות נכונות והמצאה אחת שקשה לתפוס.',
+    kid: {
+      read: 'צ׳אטבוט בנוי על מודל שפה. בכל רגע הוא שואל: מה סביר שיבוא עכשיו? כך נולדים משפטים, סיפורים והסברים. אבל סביר הוא לא תמיד נכון. כשהוא לא יודע, הוא עלול להמציא שם, תאריך או ספר שלא קיים, ובטון בטוח. לכן הוא התחלה טובה לעבודה, ולא הסוף שלה.',
+      steps: ['כתבו משפט פתיחה.', 'המשיכו אותו שלוש פעמים: צפוי, מפתיע, לא הגיוני.', 'סמנו בגרסה הצפויה טענה אחת שאפשר לבדוק.', 'בדקו אותה בשני מקומות שונים, למשל ספר לימוד ואתר של מוזיאון.'],
+      quiz: [['על מה מודל שפה עלול להמציא יותר?', ['על בירת צרפת', 'על יום הולדת של אדם לא מוכר', 'על צבע הדשא'], 1, 'לפרטים נדירים אין דפוס שחוזר בטקסטים.'],
+        ['מה הדרך הטובה לבדוק תשובה?', ['לשאול אותו אם הוא בטוח', 'לראות אם היא ארוכה', 'לחפש אותה במקור אחר'], 2, 'המקור צריך להיות בלתי תלוי במודל.'],
+        ['מה זו הזיה של מודל?', ['טענה שנשמעת נכונה והיא מומצאת', 'תשובה קצרה', 'וירוס'], 0, 'לכן הטון הבטוח לא אומר כלום.']],
+      think: 'באיזה נושא אתם יודעים מספיק כדי לתפוס מודל שטועה?'
+    }
+  },
+  'middle-prompting-verify': {
+    idea: 'הנחיה טובה אומרת מטרה, הקשר, מגבלות וצורת תשובה. ואז מגיע החלק החשוב: בודקים.',
+    cards: ['חלש 1: "תסביר לי שברים"', 'חלש 2: "תכתוב לי עבודה על מים"', 'חלש 3: "מה לעשות בטיול?"', 'חלש 4: "תתקן את זה"', 'תבנית: אני לומד..., אני רוצה..., חשוב לי ש..., תענה בצורה של...', 'רשימת בדיקה: מה הטענה? איפה בדקתי? האם המקור עצמאי? מה אני כותב במילים שלי?'],
+    say: ['"תסביר לי שברים, מול: אני בכיתה ז׳, אני מתבלבל כשהמכנים שונים. תן דוגמה אחת עם פיצה ואז תרגיל, בלי לגלות את התשובה. מה ההבדל?"',
+      '"ארבעה חלקים: מטרה, הקשר, מגבלות, צורה. ועוד טיפ אחד: דוגמה של תשובה טובה עוזרת יותר מהרבה מילות תואר."',
+      '"בן זוג אחד הוא המודל, והוא צייתן ומילולי. השני נותן לו הנחיה חלשה, ואז משפר חלק אחד בכל פעם. רושמים איזה שינוי שיפר הכי הרבה."'],
+    ask: [['איך מבקשים עזרה בלי שהמודל ילמד במקומי?', '"תן לי רמז", "תשאל אותי שאלות", "תבדוק את הפתרון שלי ותגיד רק איפה הטעות".'], ['שני אתרים אומרים אותו דבר. זה מספיק?', 'לא אם אחד העתיק מהשני. מחפשים מקור שיודע את זה בעצמו.']],
+    wrap: ['לרוב ההקשר או המגבלות, כי הם מונעים ניחוש. תשובה מנומקת מתקבלת.', 'לבחור טענה מדויקת אחת ולחפש אותה במקור שלא קשור למודל.'],
+    slips: [['הנחיה ארוכה עם הכול בפנים.', 'מורידים מילה אחרי מילה ובודקים אם משהו השתנה. מה שלא משנה, מיותר.'], ['מעתיקים את התשובה לעבודה.', 'מבקשים להסביר אותה בעל פה. אם אי אפשר להסביר, היא עוד לא שלכם. ותמיד כותבים שנעזרתם.']],
+    easier: 'ממלאים את התבנית המוכנה עבור הנחיה חלשה אחת.',
+    harder: 'כותבים הנחיה שהופכת מודל למורה ששואל שאלות ואף פעם לא נותן תשובה, ומנסים לשבור אותה.',
+    kid: {
+      read: 'הנחיה למודל דומה להזמנה בבית קפה: אם תגידו "משהו לשתות", תקבלו משהו. הנחיה טובה כוללת מטרה, קצת הקשר עליכם, מגבלות, וצורה לתשובה. לא חייבים לכתוב פרטים אישיים: "אני בכיתה ז׳" מספיק. אחרי שקיבלתם תשובה, העבודה רק מתחילה: לבדוק טענה אחת, ולכתוב במילים שלכם.',
+      steps: ['קחו את ההנחיה "תסביר לי שברים".', 'הוסיפו לה מטרה, הקשר, מגבלה וצורה.', 'קראו אותה למישהו ובקשו שיגיד מה הוא היה עונה.', 'שנו חלק אחד לפי מה שהוא הבין.'],
+      quiz: [['מה חסר ב"תכתוב לי על מים"?', ['מילת בבקשה', 'סימן קריאה', 'מטרה והקשר'], 2, 'בלי זה המודל מנחש מה אתם צריכים.'],
+        ['איזו בקשה עוזרת לכם ללמוד?', ['"תשאל אותי שאלות עד שאבין"', '"תפתור את דף העבודה"', '"תכתוב במקומי"'], 0, 'החשיבה נשארת אצלכם.'],
+        ['מה עושים לפני שמשתמשים בתשובה?', ['משנים את הגופן', 'בודקים טענה במקור עצמאי', 'שולחים לחברים'], 1, 'גם תשובה מנוסחת היטב יכולה להיות שגויה.']],
+      think: 'מתי עזרה עוזרת לכם ללמוד, ומתי היא חוסכת לכם את הלמידה?'
+    }
+  },
+  'middle-data-bias': {
+    idea: 'ממוצע טוב יכול להסתיר קבוצה שהמודל טועה לגביה הרבה. הוגנות בודקים לפי קבוצות.',
+    cards: ['טבלה לתרגול, נתונים מומצאים. מערכת לזיהוי דיבור. מבוגרים: 100 בדיקות, 5 טעויות', 'ילדים: 100 בדיקות, 24 טעויות', 'סך הכול: 200 בדיקות, 29 טעויות, 14.5 אחוז', 'נתוני האימון: 9,000 הקלטות של מבוגרים, 1,000 של ילדים', 'מקרה אמיתי, מחקר מ-2018: במערכות לזיהוי מגדר לפי פנים הטעות אצל גברים בהירי עור הייתה עד 0.8 אחוז, ואצל נשים כהות עור הגיעה ל-34.7 אחוז'],
+    say: ['"חברה אומרת: המערכת שלנו צודקת ביותר מ-85 אחוז. נשמע טוב? עכשיו נפתח את הטבלה."',
+      '"הטיה נכנסת בכמה דלתות: מי נאסף, איך סימנו, ומה בחרנו למדוד. ומי שלא נמצא בחדר כשמחליטים, קל לשכוח אותו."',
+      '"חשבו את אחוז הטעות לכל קבוצה. מצאו את הפער. כתבו תיקון אחד לנתונים ותיקון אחד לבדיקה."'],
+    ask: [['מה הפער בטבלה?', '24 אחוז לעומת 5. ילדים סובלים מכמעט פי חמישה טעויות, והממוצע הסתיר את זה.'], ['אם נוסיף הקלטות של ילדים, סיימנו?', 'לא. צריך לבדוק שוב לכל קבוצה, ולבדוק גם שההקלטות החדשות מגוונות ומסומנות נכון.']],
+    wrap: ['כבר באיסוף: רק עשירית מההקלטות היו של ילדים.', 'מודדים שוב את הטעות לכל קבוצה על דוגמאות חדשות, ומשווים את הפער לפני ואחרי.'],
+    slips: [['"נמחק את הגיל מהנתונים וזה יהיה הוגן."', 'המודל יכול להסיק גיל מהקול. בלי המידע גם לא נוכל לבדוק את הפער.'], ['"מישהו עשה את זה בכוונה."', 'לרוב לא. לכן צריך בדיקה קבועה ולא רק כוונות טובות.']],
+    easier: 'נותנים את האחוזים מחושבים, והקבוצה מסבירה מה הם אומרים.',
+    harder: 'מוסיפים קבוצה שלישית קטנה, 10 בדיקות ו-4 טעויות, ודנים: כמה אפשר לסמוך על מספר כל כך קטן?',
+    kid: {
+      read: 'מודל צודק ב-85 אחוז מהמקרים. נשמע נהדר, עד שמגלים שרוב הטעויות נופלות על ילדים. הממוצע הסתיר אותן. במחקר אמיתי מ-2018 בדקו מערכות לזיהוי פנים, ומצאו שהן כמעט לא טעו אצל גברים בהירי עור, וטעו הרבה יותר אצל נשים כהות עור. לכן שואלים תמיד: נכון עבור מי?',
+      steps: ['העתיקו: מבוגרים 100 בדיקות ו-5 טעויות, ילדים 100 בדיקות ו-24 טעויות.', 'ציירו לכל קבוצה עמודה של טעויות.', 'חשבו את הממוצע, וראו איזו קבוצה הוא מסתיר.', 'כתבו משפט אחד לחברה שבנתה את המערכת.'],
+      quiz: [['למה לא מספיק לדעת את האחוז הכללי?', ['כי הוא יכול להסתיר קבוצה שנפגעת', 'כי אחוזים קשים', 'כי הוא תמיד שגוי'], 0, 'בודקים כל קבוצה בנפרד.'],
+        ['באימון היו מעט הקלטות של ילדים. מה סביר?', ['פחות טעויות אצל ילדים', 'אין הבדל', 'יותר טעויות אצל ילדים'], 2, 'המודל ראה פחות דוגמאות שלהם.'],
+        ['איך יודעים שהתיקון עבד?', ['החברה אמרה', 'מודדים שוב לכל קבוצה', 'מחכים שנה'], 1, 'ומשווים את הפער לפני ואחרי.']],
+      think: 'איזו קבוצה שאתם שייכים אליה עלולה להישכח בנתונים?'
+    }
+  },
+  'middle-deepfakes-verify': {
+    idea: 'העין כבר לא מספיקה כדי לזהות זיוף. בודקים מקור, הקשר ועוד מקום, ועוצרים לפני שמשתפים.',
+    cards: ['פריט 1: צילום של סערה, הכיתוב אומר "היום", אין שם צלם', 'פריט 2: הקלטה של אדם מפורסם שמציע מתנה ומבקש פרטים', 'פריט 3: כתבה עם תאריך מלפני חמש שנים שמופצת כחדשה', 'פריט 4: תמונה של תלמיד במצב מביך שאף אחד לא יודע מאיפה הגיעה', 'טופס בלש: מי פרסם ראשון? מתי? מה עוד אומרים על זה? כמה אני בטוח, מ-1 עד 5?'],
+    say: ['"שתי כותרות מפתיעות. לפני שאתם אומרים אמת או שקר: מה הייתם בודקים קודם?"',
+      '"בזיוף עמוק מודל יוצר פנים, קול או תנועה שלא היו. בעבר חיפשו אצבעות מוזרות, אבל הזיופים משתפרים. לפעמים לקובץ מצורף רישום של מי יצר אותו ואיך ערך אותו. זה עוזר, אבל רישום אפשר למחוק, והיעדר רישום לא מוכיח זיוף."',
+      '"כל קבוצה מקבלת פריט וטופס. מותר לסיים ב: לא יודעים. מי שמדווח חייב לומר על סמך מה."'],
+    ask: [['מה מיוחד בפריט 4?', 'לא משנה אם הוא אמיתי או מזויף. הוא פוגע באדם, לכן לא משתפים, לא שומרים, ומספרים למבוגר או למוקד 105.'], ['כתבה ישנה ונכונה שמופצת כחדשה, זה שקר?', 'התוכן נכון וההקשר מטעה. גם זה סוג של הטעיה.']],
+    wrap: ['אין סימן אחד שתמיד עובד. הכי חזק הוא לגלות מי פרסם ראשון ומה אומרים מקורות אחרים.', 'כשזה יכול לפגוע במישהו, או כשאני לא יודע מאיפה זה הגיע.'],
+    slips: [['"אני תמיד מזהה זיופים."', 'נותנים שני פריטים לא ברורים ומבקשים ציון ביטחון לפני התשובה. משווים.'], ['התלמידים מחפשים דוגמאות אמיתיות של אנשים שהם מכירים.', 'עוצרים. עובדים רק עם הפריטים המתוארים, בלי תמונות של אנשים אמיתיים.']],
+    easier: 'פריט 3 בלבד: מוצאים את התאריך ומסבירים מה הבעיה.',
+    harder: 'כותבים נוהל של ארבעה צעדים לקבוצת הווטסאפ הכיתתית: מה עושים כשמישהו שולח דבר חשוד.',
+    kid: {
+      read: 'היום אפשר ליצור במחשב סרטון של אדם אומר משהו שמעולם לא אמר. אם תסתכלו רק על התמונה, קל לטעות. במקום זה שואלים: מי פרסם את זה ראשון? מתי? מי עוד מדווח? ואם מישהו עלול להיפגע, לא משתפים בכלל, גם אם זה אמיתי. נתקלתם בזיוף שפוגע בכם או בחבר? מספרים למבוגר, או מתקשרים למוקד 105, שפועל בכל שעה.',
+      steps: ['כתבו ידיעה קצרה ומומצאת על חיה.', 'הוסיפו לה שלושה רמזים שאפשר לתפוס: אין מקור, יש לחץ, תאריך לא מסתדר.', 'תנו למישהו למצוא אותם.', 'כתבו יחד את הכלל שלכם לפני שיתוף.'],
+      quiz: [['לתמונה אין רישום של מי יצר אותה. מה זה אומר?', ['היא בטוח מזויפת', 'זה לבד לא מוכיח כלום', 'היא בטוח אמיתית'], 1, 'הרבה תמונות אמיתיות הן בלי רישום.'],
+        ['קיבלתם תמונה מביכה של תלמיד. מה עושים?', ['בודקים אם היא אמיתית ואז משתפים', 'שומרים לעצמכם', 'לא משתפים ומספרים למבוגר'], 2, 'הפגיעה אמיתית גם אם התמונה מזויפת.'],
+        ['מה הבדיקה החזקה ביותר?', ['מי פרסם ראשון ומי עוד מאשר', 'לספור אצבעות', 'כמה לייקים יש'], 0, 'זיופים נראים טוב יותר מיום ליום, לכן בודקים מקור.']],
+      think: 'מה הייתם רוצים שחברים שלכם יעשו אם יגיע אליהם זיוף שלכם?'
+    }
+  },
+  'middle-privacy-safety': {
+    idea: 'כל מה שמזינים לשירות הוא נתון. לפני שמזינים שואלים מה נשמר, מי רואה, ומה אני מוכן שייצא החוצה.',
+    cards: ['תרחיש 1: להדביק הודעה פרטית של חבר כדי לשאול מה לענות', 'תרחיש 2: לשאול איך פועל מנוע', 'תרחיש 3: להעלות צילום של תעודה כדי לתרגם אותה', 'תרחיש 4: לספר לבוט שאני עצוב', 'תרחיש 5: לבקש רעיון לשם של להקה', 'תרחיש 6: להעלות תמונה כיתתית כדי לערוך', 'תווית פרטיות: מה אוסף? לכמה זמן? עם מי משתף? איך מוחקים?'],
+    say: ['"שיחה תמימה אחת: אני בכיתה ח׳, גר ליד הים, מאמן כדורעף ביום שלישי. מה אפשר להבין על הדובר בלי שהוא אמר את שמו?"',
+      '"שירותים יכולים לשמור שיחות, ולפעמים להשתמש בהן לאימון. יש שירותים שבהם אפשר לכבות את זה. אבל אחרי ששלחנו, השליטה כבר לא כולה אצלנו. לכן ההגנה הכי טובה היא לא להזין."',
+      '"בנו תווית לשירות דמיוני, כמו תווית על קופסת אוכל. אחר כך עברו על התרחישים: מזינים, לא מזינים, או משנים ואז מזינים."'],
+    ask: [['איך אפשר לשנות את תרחיש 1 כדי שיהיה בסדר?', 'מתארים בכלליות ובלי פרטים: חבר נעלב ממני, איך כדאי להתנצל?'], ['למה תרחיש 4 מיוחד?', 'מותר לבקש מידע כללי, אבל מצוקה אמיתית מספרים לאדם. בוט לא מכיר אתכם, לא רואה אתכם ולא יבוא לעזור.']],
+    wrap: ['שם מלא, כתובת, תעודות, סיסמאות, תמונות ופרטים של אחרים. כל קו אדום מנומק מתקבל.', 'קוראים בהגדרות ובמדיניות, אבל לא תמיד אפשר לוודא. לכן מזינים רק מה שמוכנים שיישאר.'],
+    slips: [['"אין לי מה להסתיר."', 'שואלים: הייתם מדפיסים את השיחה ותולים במסדרון? פרטיות היא בחירה, לא סוד.'], ['תלמיד משתף סיפור אישי כואב.', 'לא מעמיקים מול כולם. מודים לו, ובסוף השיעור מפנים בשקט לאיש צוות.']],
+    easier: 'ממיינים את התרחישים לשתי ערימות בלבד ומסבירים שניים מהם.',
+    harder: 'כותבים מחדש כל תרחיש אסור כך שיהיה אפשר לקבל עזרה בלי לחשוף אף אחד.',
+    kid: {
+      read: 'לא צריך לכתוב שם כדי להיחשף. "כיתה ח׳, ליד הים, אימון בשלישי" כבר מספר הרבה. לפני שמזינים משהו לשירות, שואלים: הייתי תולה את זה במסדרון? אם לא, משנים או מוותרים. אפשר לשאול כמעט הכול בלי פרטים: במקום הסיפור של חבר, "איך מתנצלים אחרי ריב". וכשקשה באמת, מדברים עם אדם.',
+      steps: ['כתבו שאלה שהייתם רוצים לשאול בוט.', 'מחקו ממנה כל פרט שמזהה אתכם או מישהו אחר.', 'קראו שוב: היא עדיין מובנת?', 'כתבו שלושה קווים אדומים אישיים ושמרו אותם אצלכם.'],
+      quiz: [['איזו שאלה שומרת על פרטיות?', ['למה החברה שגרה מולי וישבה לידי בחשבון כועסת עליי?', 'הנה צילום ההודעות שלנו', 'איך מתנצלים בפני חבר?'], 2, 'היא כללית ולא חושפת אף אחד.'],
+        ['מה ההגנה הכי טובה?', ['לא להזין מה שלא רוצים שיישמר', 'למחוק אחר כך', 'לכתוב מהר'], 0, 'אחרי ששלחנו, השליטה כבר לא כולה אצלנו.'],
+        ['קשה לכם באמת. עם מי מדברים?', ['רק עם בוט', 'עם אדם שסומכים עליו', 'עם אף אחד'], 1, 'אדם יכול להבין, להישאר ולעזור.']],
+      think: 'איזה פרט קטן עליכם, יחד עם עוד פרט קטן, מגלה יותר ממה שחשבתם?'
+    }
+  },
+  'middle-ai-creativity': {
+    idea: 'מודל מציע מתוך דפוסים של יצירות קודמות. היצירה שלכם מתחילה במקום שבו אתם בוחרים, משנים ויודעים להסביר.',
+    cards: ['גזיר 1: "הרחוב היה ריק חוץ מ"', 'גזיר 2: "היא לא ידעה שהמפתח"', 'גזיר 3: "אחרי הגשם"', 'גזיר 4: "אף אחד לא שאל למה"', 'גזיר 5: "צחוק מהקומה השנייה"', 'גזיר 6: "בפעם הבאה"', 'יומן יצירה: מה הוצע, מה בחרתי, מה זרקתי, מה שיניתי ולמה'],
+    say: ['"מודל הציע חרוזים, אדם בחר שניים, שינה מילה והלחין. של מי השיר? תנו אחוזים לכל אחד."',
+      '"מודל יוצר מחבר דפוסים שלמד מהרבה יצירות של אנשים. לכן עולות שאלות: האם היוצרים הסכימו? האם מותר לבקש בסגנון של אמן חי? לא לכל השאלות יש היום תשובה מוסכמת."',
+      '"כל זוג מקבל שישה גזירים. אחד מציע חיבורים, השני בוחר ומשנה. ממלאים יומן יצירה תוך כדי. בסוף מוסיפים שורת קרדיט."'],
+    ask: [['איך נראית שורת קרדיט הוגנת?', 'למשל: הרעיון והסוף שלי, הצעות להמשך מכלי בינה מלאכותית, עריכה שלנו.'], ['מתי זה פוגע בלמידה?', 'כשהמטרה הייתה לתרגל כתיבה, והמודל כתב. אם המטרה הייתה תפאורה למצגת, אולי לא.']],
+    wrap: ['אין תשובה אחת. שואלים: מי בחר, מי שינה, ומי יכול להסביר כל החלטה?', 'אומרים במה נעזרנו, באיזה שלב, ומה עשינו בעצמנו.'],
+    slips: [['"אם המחשב עשה, זה שייך לאף אחד ומותר הכול."', 'מזכירים: אולי יש בפנים סגנון או דמות של מישהו. ותמיד יש כללים של בית הספר.'], ['היומן מתמלא בסוף מהזיכרון.', 'עוצרים כל חמש דקות לשורה אחת.']],
+    easier: 'שלושה גזירים, ובחירה אחת עם הסבר.',
+    harder: 'יוצרים שתי גרסאות: אחת שקיבלה את כל ההצעות הראשונות, ואחת שדחתה את כולן. משווים.',
+    kid: {
+      read: 'מודל יכול לכתוב שיר בשלוש שניות, כי הוא ראה דפוסים של המון שירים. אבל הוא לא יודע למה השורה השלישית חשובה לכם. ביצירה, הבחירות הן העיקר: מה השארתם, מה זרקתם ומה שיניתם. נעזרתם? כותבים את זה בפשטות. זה לא מוריד מהיצירה, זה מראה מה באמת עשיתם.',
+      steps: ['כתבו שש התחלות של משפטים על פתקים.', 'ערבבו ושלפו שלוש.', 'חברו מהן פסקה, ומותר לשנות עד חמש מילים.', 'כתבו שורת קרדיט: מה היה אקראי, ומה החלטתם אתם.'],
+      quiz: [['ממה מודל יוצר תמונה או שיר?', ['מדפוסים ביצירות שראה באימון', 'מהחלומות שלו', 'משום דבר'], 0, 'לכן יש שאלות על הסכמה וזכויות.'],
+        ['מה הכי מראה שהיצירה שלכם?', ['שהיא ארוכה', 'שאתם יודעים להסביר כל בחירה', 'שהיא מושלמת'], 1, 'ההסבר מראה שהחלטתם.'],
+        ['נעזרתם בכלי בעבודה לבית הספר. מה עושים?', ['מסתירים', 'מוחקים הכול', 'מציינים במה ואיך'], 2, 'כך גם ההנחיות של משרד החינוך מבקשות.']],
+      think: 'איזה חלק ביצירה לא הייתם מוותרים עליו גם אם מודל עושה אותו טוב יותר?'
+    }
+  },
+  'middle-ai-society-work': {
+    idea: 'בינה מלאכותית משנה מטלות בתוך מקצוע, ולאו דווקא מוחקת את המקצוע כולו.',
+    cards: ['רופאה: לקרוא צילום, להסביר למטופל, להחליט על טיפול, לכתוב סיכום', 'מורה: לבדוק מבחן, להרגיש שילד עצוב, להכין מצגת, לנהל ריב', 'נהג אוטובוס: לנהוג, לעזור לנוסע, לדווח על תקלה', 'מעצבת: לצייר סקיצות, להבין מה הלקוח צריך, להכין קבצים', 'שלוש ערימות: משתנה, נשאר אנושי, חדש'],
+    say: ['"מורה. אילו מטלות עושה מורה ביום אחד? נכתוב עשר, ואז נשאל על כל אחת: האם מכונה יכולה, והאם אנחנו רוצים שהיא תעשה?"',
+      '"אלה שתי שאלות שונות. יש דברים שמכונה יכולה לעשות ואנחנו לא רוצים. ויש דברים שהיא עוזרת בהם, והאדם מתפנה למשהו חשוב יותר. אף אחד לא יודע בדיוק איך ייראה שוק העבודה, ולכן נדבר על מטלות ולא על נבואות."',
+      '"דיבייט: כל קבוצה מקבלת מטלה. צד אחד בעד לתת אותה למכונה, צד אחד נגד. שתי דקות לכל צד, ואז מתחלפים בעמדות."'],
+    ask: [['מי מרוויח ומי מפסיד כשמטלה עוברת למכונה?', 'בודקים כמה צדדים: העובד, הלקוח, המעסיק, ומי שאין לו גישה לכלי.'], ['אילו עבודות חדשות נוצרות?', 'למשל מי שבודק מודלים, מכין נתונים, או מלמד אנשים להשתמש. לא יודעים לומר כמה.']],
+    wrap: ['בדרך כלל מטלות. מקצוע משתנה כשהרבה מטלות שלו משתנות.', 'כל תשובה מנומקת: הקשבה, שיקול דעת, אחריות, עבודת ידיים, לימוד מהיר.'],
+    slips: [['"לא תהיה עבודה לאף אחד."', 'חוזרים לרשימת המטלות ושואלים על כל אחת. פחד גדול נעשה שאלה שאפשר לבדוק.'], ['מזלזלים במקצוע של הורה.', 'קובעים כלל: מדברים על מטלות ולא על אנשים.']],
+    easier: 'מקצוע אחד משותף לכל הכיתה, ומיון בלי דיבייט.',
+    harder: 'מראיינים בבית אדם עובד על שלוש מטלות שלו, ומביאים את המיון שלו, בלי שמות.',
+    kid: {
+      read: 'כשאומרים "המכונה תחליף רופאים", שאלו: איזו מטלה? לקרוא צילום אולי כן, יחד עם רופאה שבודקת. להסביר להורים מה קורה לילד שלהם? זה כבר סיפור אחר. בכל מקצוע יש מטלות שמשתנות, מטלות שנשארות אנושיות, ומטלות חדשות. והשאלה "האם אפשר?" שונה מהשאלה "האם אנחנו רוצים?".',
+      steps: ['בחרו מקצוע שמעניין אתכם.', 'רשמו שש מטלות שיש בו.', 'סמנו ליד כל אחת: משתנה, נשארת אנושית, או תלוי.', 'בחרו מיומנות אחת שתהיה חשובה בו בכל מקרה.'],
+      quiz: [['מה סביר יותר שישתנה?', ['כל המקצועות ייעלמו', 'שום דבר', 'מטלות מסוימות בתוך מקצוע'], 2, 'לכן כדאי לפרק מקצוע למטלות.'],
+        ['מכונה יכולה לעשות משהו. מה עוד שואלים?', ['האם אנחנו רוצים שתעשה, ומי אחראי', 'באיזה צבע היא', 'כלום'], 0, 'יכולת היא לא סיבה מספיקה.'],
+        ['איזו מיומנות קשה להעביר למכונה?', ['לחבר מספרים', 'לקחת אחריות על החלטה', 'למיין רשימה'], 1, 'אחריות יש רק לאנשים.']],
+      think: 'באיזו מטלה הייתם רוצים עזרה של מכונה, ואיזו הייתם שומרים לעצמכם?'
+    }
+  },
+  'middle-ethics-responsibility': {
+    idea: 'מכונה לא יכולה להיות אשמה. תמיד יש אנשים שבנו, בחרו, הפעילו והחליטו, וצריכה להיות דרך לערער.',
+    cards: ['תרחיש: בית ספר דמיוני מפעיל מערכת שמסמנת מי העתיק במבחן. היא סימנה תלמידה שלא העתיקה, והיא קיבלה אפס', 'תפקיד: המפתחת של המערכת', 'תפקיד: מנהל בית הספר שקנה אותה', 'תפקיד: המורה שנתן אפס לפי המערכת', 'תפקיד: התלמידה', 'תפקיד: החברה שאספה את הנתונים', 'תפקיד: שופטים'],
+    say: ['"תלמידה קיבלה אפס כי מערכת סימנה אותה. היא לא העתיקה. מי צריך לומר סליחה? מי צריך לתקן?"',
+      '"האחריות מתחלקת, אבל היא לא נעלמת. במקרה אמיתי בקנדה ב-2024, חברת תעופה טענה שהצ׳אטבוט שלה אחראי בעצמו למידע שגוי שנתן. הטריבונל דחה את זה: החברה אחראית למה שכתוב באתר שלה, גם אם בוט כתב."',
+      '"בית דין. לכל תפקיד שתי דקות: מה עשיתי, ומה הייתי צריך לעשות. השופטים מחלקים אחריות וכותבים כלל אחד שימנע את זה בפעם הבאה."'],
+    ask: [['האם זה שהמערכת צודקת ברוב המקרים משנה?', 'זה לא עוזר למי שנפגעה. לכן החלטה חשובה צריכה אדם שבודק, ודרך לערער.'], ['מה המורה היה צריך לעשות?', 'להתייחס לסימון כאל סיבה לבדוק ולדבר עם התלמידה, ולא כאל הוכחה.']],
+    wrap: ['האנשים והארגונים שבנו, בחרו והפעילו, כל אחד לפי חלקו.', 'כלל טוב אומר מי מחליט, מי בודק ואיך מערערים.'],
+    slips: [['"האלגוריתם אשם."', 'שואלים: מי החליט להשתמש בו? מי יכול לכבות אותו?'], ['המשחק נעשה התקפה אישית.', 'מזכירים שאלה תפקידים, ומחליפים תפקידים באמצע.']],
+    easier: 'שלושה תפקידים בלבד: תלמידה, מורה, מנהל.',
+    harder: 'כותבים טופס ערעור של חצי עמוד, שגם מי שלא מבין במחשבים יכול למלא.',
+    kid: {
+      read: 'מערכת סימנה בטעות שתלמידה העתיקה, והיא קיבלה אפס. מי אשם? לא המערכת, כי תוכנה לא יכולה לקחת אחריות. אנשים בנו אותה, בחרו בה והחליטו להאמין לה. לכן לכל החלטה חשובה של מכונה צריכים שני דברים: אדם שבודק, ודרך פשוטה לומר "זו טעות, בדקו שוב".',
+      steps: ['המציאו מערכת בבית ספר שמחליטה משהו חשוב.', 'כתבו שלושה דברים שיכולים להשתבש.', 'כתבו מי בודק ואיך מערערים.', 'הקריאו למישהו ובקשו ממנו למצוא חור בכללים.'],
+      quiz: [['מערכת סימנה אתכם בטעות. מה חייב להיות?', ['פרס למערכת', 'דרך לערער בפני אדם', 'שתיקה'], 1, 'בלי ערעור אין מי שיתקן.'],
+        ['צ׳אטבוט של חברה נתן מידע שגוי. מי אחראי?', ['החברה', 'הצ׳אטבוט', 'הלקוח תמיד'], 0, 'כך החליטו גם במקרה אמיתי בקנדה.'],
+        ['מה הסימון של המערכת אמור להיות?', ['הוכחה', 'עונש', 'סיבה לבדוק'], 2, 'אדם בודק ואז מחליט.']],
+      think: 'איזו החלטה עליכם הייתם דורשים שתמיד יקבל אדם?'
+    }
+  },
+  'middle-mini-project': {
+    idea: 'פרויקט טוב מתחיל בבעיה ובאנשים, ורק אחר כך בנתונים ובמודל.',
+    cards: ['דף תכנון 1: הבעיה במשפט אחד, ומי סובל ממנה', 'דף תכנון 2: האם באמת צריך בינה מלאכותית, או שמספיק כלל פשוט?', 'דף תכנון 3: אילו דוגמאות נאסוף, ממי, ובאיזו הסכמה', 'דף תכנון 4: מה נשאיר בצד לבדיקה, ומה ייחשב הצלחה', 'דף תכנון 5: מי עלול להיפגע, ומה נעשה', 'רעיונות: פחי מיחזור שמתמלאים, תור בקפיטריה, ספרים שמתאימים לתלמידים חדשים', 'שאלות אתיקה לצוותים: מה אם הוא טועה? את מי שכחתם? מה לא תשמרו?'],
+    say: ['"איזו בעיה בבית הספר או בשכונה מעצבנת אתכם באמת? לא מה המודל יודע לעשות, אלא מה חסר לאנשים."',
+      '"השאלה הכי חכמה בפרויקט היא: האם צריך כאן בינה מלאכותית בכלל? אם כלל פשוט פותר, ניצחתם מהר."',
+      '"יש לכם חמישה דפי תכנון. כשסיימתם, הופכים אותם לכרזה. כל צוות יקבל מהכיתה שאלת אתיקה אחת, ויענה עליה מיד."'],
+    ask: [['איך תדעו שזה הצליח?', 'קובעים מראש מספר שאפשר למדוד, למשל התור התקצר בחמש דקות.'], ['האוסף שלכם כולל תמונות של אנשים. מה עכשיו?', 'מחפשים דרך בלי תמונות. אם אין, צריך הסכמה, ואצל קטינים גם של ההורים.']],
+    wrap: ['משפט אחד עם בעיה וקהל. אם צריך שלושה משפטים, עוד לא התמקדו.', 'סיכון אחד מוחשי עם מי שנפגע ומה עושים. "אין סיכון" היא תשובה שמחזירים לתיקון.'],
+    slips: [['"נעשה אפליקציה שפותרת הכול."', 'שואלים: מי האדם הראשון שישתמש, ובאיזה רגע ביום?'], ['אין תוכנית בדיקה.', 'לא עוברים לכרזה לפני שדף 4 מלא.']],
+    easier: 'בוחרים אחד משלושת הרעיונות המוכנים וממלאים דפים 1, 3 ו-5.',
+    harder: 'מכינים ניסוי קטן על נייר: עשר דוגמאות, כלל ידני, ותוצאה אמיתית להציג.',
+    kid: {
+      read: 'ממציאים טובים לא מתחילים ב"יש לי מודל". הם מתחילים ב"יש כאן בעיה". בחרו משהו קטן ואמיתי: תור ארוך, פח שתמיד מלא. שאלו אם כלל פשוט מספיק. אם לא, החליטו אילו דוגמאות צריך, איך תבדקו, ומי עלול להיפגע. ואז ספרו על זה בדקה אחת.',
+      steps: ['כתבו את הבעיה במשפט אחד עם "עבור מי".', 'בדקו: כלל פשוט מספיק?', 'רשמו חמש דוגמאות לאימון ושתיים לבדיקה.', 'כתבו סיכון אחד ומה תעשו איתו.', 'הציגו בדקה ושאלו: מה לא היה ברור?'],
+      quiz: [['במה מתחילים?', ['בבחירת מודל', 'בעיצוב הלוגו', 'בבעיה ובאנשים'], 2, 'בלי זה לא יודעים אם הפתרון עוזר.'],
+        ['כלל פשוט פותר את הבעיה. מה עושים?', ['משתמשים בו', 'מוסיפים בינה מלאכותית בכל זאת', 'מחליפים בעיה'], 0, 'פתרון פשוט קל יותר לבדוק ולהסביר.'],
+        ['מתי קובעים מה ייחשב הצלחה?', ['אחרי שרואים תוצאה', 'לפני שמתחילים', 'לא חייבים'], 1, 'אחרת קל לשכנע את עצמנו שהצלחנו.']],
+      think: 'איזו בעיה הייתם רוצים לפתור גם בלי מחשב?'
+    }
+  }
+});
+  __registry["ai-kits-middle"] = module.exports;
+})();
+
+/* ===== src/lib/ai-kits-high.js ===== */
+(function () {
+  var module = { exports: {} };
+'use strict';
+// PeerEd - the full teaching kit of every AI lesson for grades 10-12, on top of the outline in curriculum.js.
+// The shape of a kit is described in ai-kits-elementary.js. Every number in an exercise was made up for the
+// exercise unless the card says it is from a real case; the real cases have their source in ai-sources.js.
+
+module.exports = Object.freeze({
+  'high-how-models-learn': {
+    idea: 'אימון הוא לולאה: מנחשים, מודדים טעות, משנים קצת את המספרים בכיוון שמקטין אותה, וחוזרים.',
+    cards: ['נתונים לתרגול: 2 כדורי גלידה עולים 10, 3 כדורים 15, 4 כדורים 20', 'המודל: מחיר = w כפול מספר הכדורים. מתחילים מ-w=2', 'w=2: טעויות 6, 9, 12. ממוצע 9', 'w=3: טעויות 4, 6, 8. ממוצע 6', 'w=4: טעויות 2, 3, 4. ממוצע 3', 'w=5: אין טעות', 'צעד גדול מדי, 4 בכל פעם: 2, 6, 2, 6, בלי להתכנס'],
+    say: ['"אני חושב על מספר. אתם מנחשים, ואני אומר רק: גבוה מדי או נמוך מדי, ובכמה. למה הגעתם אליו מהר?"',
+      '"במודל יש מספרים שנקראים פרמטרים. מחשבים כמה הוא טועה, וקוראים לזה הפסד. אחר כך בודקים לאיזה כיוון להזיז כל פרמטר כדי שההפסד יקטן, ומזיזים מעט. לשיטה קוראים ירידה במדרון, כמו לרדת מהר בערפל: מרגישים את השיפוע ועושים צעד."',
+      '"בטבלת הגלידה הפרמטר היחיד הוא w. תתחילו מ-2, חשבו את הטעות הממוצעת, ותזוזו ב-1. אחר כך נסו צעד של 4 וספרו לי מה קרה."'],
+    ask: [['מה קורה כשהצעד קטן מאוד?', 'מגיעים, אבל לאט. גודל הצעד נקרא קצב למידה, ובוחרים אותו בניסיון.'], ['מה המודל למד על גלידה?', 'כלום. הוא מצא מספר שמתאים לנתונים. אם המחיר ישתנה למחר, הוא לא יידע.']],
+    wrap: ['מספר אחד שאומר כמה המודל טועה. אימון הוא חיפוש של פרמטרים שמקטינים אותו.', 'הוא קופץ מעל הערך הטוב הלוך ושוב. בטבלה: 2, 6, 2, 6.'],
+    slips: [['מחשבים טעות ממוצעת עם סימן, והפלוס והמינוס מתקזזים.', 'משתמשים בערך מוחלט או בריבוע, ומסבירים למה זה חשוב.'], ['"המודל מבין שהוא טעה."', 'אין שם הבנה. יש חישוב של מספר והזזה.']],
+    easier: 'נותנים טבלה מוכנה של w והטעות, ומבקשים רק לצייר גרף ולסמן את הנקודה הנמוכה.',
+    harder: 'מוסיפים מחיר קבוע לגביע: מחיר = w כפול כדורים + b. עכשיו יש שני פרמטרים. איך מחליטים מה להזיז?',
+    kid: {
+      read: 'איך מספרים נעשים למודל? מתחילים מניחוש, גם גרוע. בודקים כמה הוא טועה, ומקבלים מספר אחד: ההפסד. ואז מזיזים את הפרמטרים קצת לכיוון שמקטין אותו, שוב ושוב. במודלים גדולים יש מיליארדי פרמטרים, אבל הרעיון זהה לזה שתעשו כאן עם פרמטר אחד ומחירי גלידה.',
+      steps: ['הנתונים: 2 כדורים ב-10, 3 ב-15, 4 ב-20. המודל: מחיר = w כפול כדורים.', 'התחילו מ-w=2 וחשבו את הטעות הממוצעת.', 'הגדילו את w ב-1 עד שהטעות מפסיקה לרדת.', 'ציירו גרף: w בציר האופקי, טעות בציר האנכי.', 'חזרו להתחלה עם צעד של 4. מה קורה?'],
+      quiz: [['w=3. מה הטעות הממוצעת על הנתונים?', ['3', '6', '9'], 1, 'הניחושים 6, 9, 12 והמחירים 10, 15, 20. הטעויות 4, 6, 8, והממוצע 6.'],
+        ['ההפסד קופץ הלוך ושוב ולא יורד. מה סביר?', ['הצעד גדול מדי', 'הנתונים נמחקו', 'המודל סיים'], 0, 'הוא מדלג מעל הערך הטוב.'],
+        ['מה משתנה בזמן האימון?', ['התשובות הנכונות', 'המחשב', 'הפרמטרים של המודל'], 2, 'הנתונים נשארים, והמספרים בתוך המודל זזים.']],
+      think: 'באיזה דבר אתם משתפרים בדיוק ככה: ניסיון, מדידה, תיקון קטן?'
+    }
+  },
+  'high-train-test': {
+    idea: 'המטרה היא לא להצליח על הנתונים שיש, אלא על אלה שעוד לא ראינו. לכן מחלקים, ומסתכלים על הפער.',
+    cards: ['מודל א׳: אימון 99 אחוז, אימות 71 אחוז', 'מודל ב׳: אימון 88 אחוז, אימות 86 אחוז', 'מודל ג׳: אימון 60 אחוז, אימות 59 אחוז', 'דליפה 1: אותה תמונה נמצאת גם באימון וגם במבחן', 'דליפה 2: מנבאים מי יחלה, ובנתונים יש עמודה "קיבל תרופה"', 'דליפה 3: צילומים של אותו אדם בשתי הערכות'],
+    say: ['"שלושה תלמידים למדו למבחן. אחד שינן את החוברת, אחד הבין, אחד לא למד. איך תדעו מי מי רק מהציונים בתרגול ובמבחן?"',
+      '"אימון: ממנו לומדים. אימות: לפיו בוחרים בין גרסאות. מבחן: פותחים פעם אחת בסוף. מודל א׳ למד גם את הרעש, וזו התאמת יתר. מודל ג׳ פשוט מדי, וזו התאמת חסר. ויש סכנה שלישית: דליפה, כשמידע מהמבחן מסתנן לאימון."',
+      '"לכל כרטיס מודל החליטו: מה הבעיה ומה הייתם מנסים. לכל כרטיס דליפה הסבירו איך המידע הסתנן."'],
+    ask: [['את מי הייתם מפעילים ולמה?', 'את ב׳. הפער קטן והתוצאה באימות הכי גבוהה.'], ['מה הבעיה בעמודה "קיבל תרופה"?', 'היא נכתבת אחרי שיודעים שהאדם חולה. בזמן אמת היא לא תהיה, ולכן המודל נראה טוב ונכשל.']],
+    wrap: ['א׳: עוד נתונים מגוונים או מודל פשוט יותר. ג׳: מודל עשיר יותר או מאפיינים טובים יותר.', 'כי כל הצצה גורמת לנו להתאים את עצמנו אליו, והוא מפסיק להיות מבחן.'],
+    slips: [['בוחרים מודל לפי תוצאת האימון.', 'מכסים את העמודה של האימון ומבקשים לבחור שוב.'], ['מבלבלים בין אימות למבחן.', 'דימוי: אימות הוא מבחן מתכונת שאפשר לחזור עליו. מבחן הוא הבגרות.']],
+    easier: 'רק שלושת המודלים, בלי דליפות.',
+    harder: 'ממציאים דליפה בפרויקט אמיתי של בית ספר, למשל ניבוי ציונים, ומציעים בדיקה שתתפוס אותה.',
+    kid: {
+      read: 'מודל שמצליח ב-99 אחוז יכול להיות גרוע. אם הוא נבדק על מה שהוא כבר ראה, המספר חסר ערך. לכן מחלקים נתונים לשלוש: אימון, אימות ומבחן. פער גדול בין אימון לאימות אומר שינון. שתי תוצאות נמוכות אומרות שהמודל פשוט מדי. ולפעמים הכול נראה מושלם כי תשובה דלפה פנימה.',
+      steps: ['קראו: א׳ 99 ו-71, ב׳ 88 ו-86, ג׳ 60 ו-59, באימון ובאימות.', 'חשבו לכל אחד את הפער.', 'כתבו אבחנה: התאמת יתר, התאמת חסר או תקין.', 'הציעו לכל מודל צעד אחד לשיפור.'],
+      quiz: [['אימון 99, אימות 71. מה זה?', ['התאמת חסר', 'תקין', 'התאמת יתר'], 2, 'פער של 28 נקודות: המודל למד את האימון בעל פה.'],
+        ['איזו עמודה היא דליפה כשמנבאים מי ייכשל בקורס?', ['מספר שעות תרגול', 'הציון הסופי בקורס', 'השנה'], 1, 'היא מכילה את התשובה.'],
+        ['כמה פעמים פותחים את ערכת המבחן?', ['פעם אחת בסוף', 'אחרי כל שינוי', 'לפני האימון'], 0, 'אחרת מתאימים את עצמנו אליה.']],
+      think: 'איזה ציון שקיבלתם לא באמת אמר מה אתם יודעים?'
+    }
+  },
+  'high-metrics': {
+    idea: 'אחוז הצלחה לבדו יכול להטעות. שואלים איזו טעות חמורה יותר, ובוחרים מדד לפי זה.',
+    cards: ['נתונים: 1,000 הודעות, 50 מהן זבל', 'מסנן א׳ אומר תמיד "לא זבל": דיוק כללי 95 אחוז, תפס 0', 'מסנן ב׳ סימן 60 הודעות, 40 מהן באמת זבל', 'טבלת ב׳: סימן נכון 40, סימן בטעות 20, פספס 10, השאיר נכון 930', 'דיוק כללי של ב׳: 970 מתוך 1,000, 97 אחוז', 'דיוק הסימון: 40 מתוך 60, כ-67 אחוז', 'כיסוי: 40 מתוך 50, 80 אחוז', 'מצבים לדיון: בדיקת מחלה, חסימת הודעות, גלאי עשן, זיהוי העתקה במבחן'],
+    say: ['"יש לי מסנן זבל שצודק ב-95 אחוז. הוא עובד ככה: הוא אף פעם לא מסמן כלום. הייתם קונים?"',
+      '"כשמקרה הוא נדיר, קל לצדוק בלי לעשות כלום. לכן שואלים שתי שאלות. מתוך מה שסימנתי, כמה באמת? זה דיוק הסימון, באנגלית precision. מתוך כל מה שהיה, כמה תפסתי? זה כיסוי, באנגלית recall."',
+      '"מלאו את הטבלה של מסנן ב׳ וחשבו. אחר כך לכל מצב בכרטיסים: איזו טעות גרועה יותר, ואיזה מדד חשוב יותר?"'],
+    ask: [['בגלאי עשן, איזו טעות גרועה יותר?', 'לפספס שריפה. לכן מעדיפים כיסוי גבוה ומוכנים לאזעקות שווא.'], ['ובזיהוי העתקה?', 'להאשים חף מפשע. לכן דורשים דיוק סימון גבוה, ותמיד אדם בודק.']],
+    wrap: ['כי כמעט כל ההודעות אינן זבל, ומי שתמיד אומר "לא" צודק ברובן.', 'לרוב כשמורידים את הסף מסמנים יותר: תופסים יותר, וגם טועים יותר בסימון.'],
+    slips: [['מבלבלים בין המכנים.', 'מתחילים במילים: מתוך מה שסימנתי, או מתוך כל מה שהיה. רק אז כותבים שבר.'], ['"אז תמיד נבחר את שניהם גבוהים."', 'מראים שהזזת סף משפרת אחד על חשבון השני, וצריך להחליט.']],
+    easier: 'מציירים 20 עיגולים, 4 מהם זבל, וסופרים במקום לחשב.',
+    harder: 'מסנן ג׳ סימן 100 ותפס 48. חשבו את שני המדדים, והחליטו באיזה מצב עדיף על ב׳.',
+    kid: {
+      read: 'מתוך 1,000 הודעות 50 הן זבל. מסנן שאף פעם לא מסמן כלום צודק ב-95 אחוז, ולא שווה כלום. לכן שואלים שתי שאלות: כמה ממה שסימנתי באמת זבל (דיוק הסימון), וכמה מכל הזבל תפסתי (כיסוי). איזו חשובה יותר? תלוי מה קורה כשטועים.',
+      steps: ['מסנן סימן 60 הודעות, 40 מהן באמת זבל. בסך הכול היו 50 הודעות זבל.', 'חשבו: כמה הוא סימן בטעות? כמה הוא פספס?', 'חשבו את דיוק הסימון ואת הכיסוי.', 'בחרו מצב מהחיים וכתבו איזו טעות בו גרועה יותר ולמה.'],
+      quiz: [['סומנו 60, מתוכן 40 נכונים, ובסך הכול היו 50. מה הכיסוי?', ['80 אחוז', '67 אחוז', '95 אחוז'], 0, '40 מתוך 50. ‏67 אחוז הוא דיוק הסימון.'],
+        ['בבדיקת סקר למחלה מסוכנת, מה חשוב במיוחד?', ['לא לסמן אף אחד', 'לסיים מהר', 'לא לפספס חולים'], 2, 'כיסוי גבוה, ואחר כך בדיקה נוספת למי שסומן.'],
+        ['מתי דיוק כללי מטעה במיוחד?', ['כשהמקרים מאוזנים', 'כשהמקרה שמחפשים נדיר', 'אף פעם'], 1, 'אז אפשר לצדוק כמעט תמיד בלי למצוא כלום.']],
+      think: 'באיזו החלטה בחיים שלכם אזעקת שווא עדיפה על פספוס?'
+    }
+  },
+  'high-neural-net': {
+    idea: 'נוירון מלאכותי הוא חישוב קצר: מכפילים כל קלט במשקל, מחברים, ומחליטים. הכוח בא מהרבה כאלה בשכבות.',
+    cards: ['הנוירון "לצאת או לא": חבר מגיע, משקל 3. שמש, משקל 2. יש שיעורים, משקל מינוס 4. הטיה מינוס 1. יוצאים אם הסכום גדול מ-0', 'מקרה 1: חבר ושמש, בלי שיעורים. 3+2-1=4, יוצאים', 'מקרה 2: חבר, שמש ושיעורים. 3+2-4-1=0, לא יוצאים', 'מקרה 3: רק שמש. 2-1=1, יוצאים', 'מקרה 4: חבר ושיעורים. 3-4-1=-2, לא יוצאים', 'אתגר XOR: פלט 1 רק כשבדיוק אחד משני הקלטים הוא 1'],
+    say: ['"איך אתם מחליטים אם לצאת? יש שיקולים שדוחפים בעד, שיקולים נגד, ולכל אחד עוצמה אחרת. זה כבר כמעט נוירון."',
+      '"קלט, משקל, סכום, החלטה. הטיה היא כמה קשה להזיז אותנו גם בלי שיקולים. באימון משנים את המשקלים. נוירון אחד יכול רק להעביר קו ישר בין כן ללא. בשביל צורות מסובכות צריך שכבות, ובין השכבות פעולה שאינה קו ישר."',
+      '"חשבו את ארבעת המקרים. אחר כך שנו משקל אחד כך שגם עם שיעורים נצא. ומי שסיים: נסו לבנות XOR בנוירון אחד. הוא לא אפשרי, ואני רוצה שתגלו למה."'],
+    ask: [['איזה משקל שיניתם במקרה 2?', 'למשל שיעורים ממינוס 4 למינוס 3: הסכום 1 ויוצאים. יש כמה פתרונות.'], ['למה XOR לא אפשרי?', 'אם מציירים את ארבע הנקודות על מישור, אין קו ישר אחד שמפריד בין ה-1 ל-0.']],
+    wrap: ['כמה הקלט הזה חשוב ולאיזה כיוון הוא דוחף. משקל שלילי דוחף נגד.', 'כל שכבה עובדת על מה שהקודמת מצאה, וכך אפשר לבנות מאפיינים מורכבים וגבולות שאינם קו ישר.'],
+    slips: [['שוכחים את ההטיה.', 'כותבים אותה ראשונה בכל חישוב.'], ['"יותר שכבות תמיד טוב יותר."', 'מזכירים את התאמת היתר: מודל גדול עם מעט נתונים משנן.']],
+    easier: 'שני קלטים בלבד, עם משקלים חיוביים.',
+    harder: 'בונים XOR משלושה נוירונים: אחד מחשב OR, אחד מחשב AND, ואחד משלב ביניהם.',
+    kid: {
+      read: 'השם נשמע כמו ביולוגיה, אבל נוירון מלאכותי הוא כפל וחיבור. כל קלט מקבל משקל: חיובי דוחף ל"כן", שלילי ל"לא". מחברים הכול, מוסיפים הטיה, ואם עברנו את הסף, התשובה כן. נוירון אחד יודע מעט מאוד. אלפים מהם בשכבות יודעים לזהות פנים.',
+      steps: ['המשקלים: חבר 3, שמש 2, שיעורים מינוס 4, הטיה מינוס 1. יוצאים אם הסכום גדול מ-0.', 'חשבו: חבר ושמש. חבר ושיעורים. רק שמש.', 'המציאו החלטה משלכם עם שלושה שיקולים ומשקלים.', 'תנו למישהו לבדוק מקרה אחד. הנוירון החליט כמוכם?'],
+      quiz: [['חבר 3, שיעורים מינוס 4, הטיה מינוס 1. חבר מגיע ויש שיעורים. מה הסכום?', ['0', '6', '-2'], 2, '3 פחות 4 פחות 1. קטן מ-0, ולכן לא יוצאים.'],
+        ['מה עושה משקל שלילי?', ['מוחק את הקלט', 'דוחף לכיוון "לא"', 'תמיד מאפס'], 1, 'ככל שהוא גדול בערכו, הדחיפה חזקה יותר.'],
+        ['למה צריך שכבות?', ['כדי לבנות מאפיינים מורכבים', 'כדי לחסוך חשמל', 'כדי שיהיה דומה למוח'], 0, 'נוירון אחד מפריד רק בקו ישר.']],
+      think: 'איזה משקל בהחלטות שלכם הייתם רוצים לשנות?'
+    }
+  },
+  'high-language-models': {
+    idea: 'מודל שפה מחלק טקסט ליחידות, נותן סיכוי לכל המשך ומגריל. את זה אפשר לבנות ביד מחמישה משפטים.',
+    cards: ['אוסף הטקסט: הכלב רץ לגינה. הכלב רץ הביתה. הכלב ישן בגינה. החתול רץ הביתה. החתול ישן.', 'אחרי "הכלב": רץ פעמיים, ישן פעם', 'אחרי "רץ": הביתה פעמיים, לגינה פעם', 'אחרי "החתול": רץ פעם, ישן פעם', 'משפט חדש שאפשר לקבל: החתול רץ לגינה. הוא לא מופיע באוסף', 'קובייה: 1-4 למילה השכיחה, 5-6 לשנייה, כשהיחס הוא 2 ל-1'],
+    say: ['"יש לי כאן חמישה משפטים. אני רוצה לבנות מהם מודל שפה, בלי מחשב, בעשר דקות. מה צריך לספור?"',
+      '"מודל אמיתי עובד עם יחידות שנקראות טוקנים: מילה, חלק ממילה או תו. הוא לא מסתכל רק על המילה האחרונה, אלא בודק אילו חלקים בטקסט משפיעים על ההמשך. למנגנון הזה קוראים תשומת לב. אבל הסוף דומה: סיכוי לכל המשך, ובחירה."',
+      '"ספרו מה בא אחרי כל מילה. הטילו קובייה לפי הסיכויים וכתבו משפט חדש. ואז השאלה: המשפט שיצא נכון, או רק סביר?"'],
+    ask: [['המודל כתב "החתול רץ לגינה". מאיפה זה הגיע?', 'משילוב של שני דפוסים. זה גם מקור היצירתיות וגם מקור ההמצאות.'], ['למה אותה שאלה מקבלת תשובות שונות?', 'כי יש הגרלה. אפשר להגדיר אותה חדה יותר או פרועה יותר, ולזה קוראים טמפרטורה.']],
+    wrap: ['סופרים כמה פעמים כל מילה באה אחריה ומחלקים בסך הכול. אחרי "הכלב": רץ 2 מתוך 3.', 'הוא רואה הקשר ארוך בהרבה, עובד עם מיליארדי פרמטרים ולומד גם ניסוח ועובדות נפוצות. ועדיין הוא מנבא המשך.'],
+    slips: [['"המודל שומר את כל האינטרנט ומעתיק."', 'הוא שומר פרמטרים ולא מסמכים. לפעמים הוא כן משנן קטעים שחזרו הרבה.'], ['כותבים משפט לפי ההיגיון ולא לפי הקובייה.', 'חוזרים לטבלה. המודל שלנו לא יודע מה הגיוני.']],
+    easier: 'נותנים את טבלת הספירה מוכנה, ורק מגרילים.',
+    harder: 'סופרים לפי שתי מילים אחרונות במקום אחת. מה השתפר, ומה קרה לכמות הדוגמאות?',
+    kid: {
+      read: 'אפשר לבנות מודל שפה עם דף ועיפרון. לוקחים משפטים, סופרים איזו מילה באה אחרי איזו, ומגרילים המשך לפי הסיכויים. יוצאים משפטים חדשים, חלקם יפים וחלקם שטויות. הצ׳אטבוטים גדולים בהרבה ורואים הקשר ארוך, אבל השאלה שלהם דומה: מה סביר שיבוא עכשיו?',
+      steps: ['קראו: הכלב רץ לגינה. הכלב רץ הביתה. הכלב ישן בגינה. החתול רץ הביתה. החתול ישן.', 'ספרו מה בא אחרי "הכלב", אחרי "רץ" ואחרי "החתול".', 'התחילו ב"החתול" והטילו קובייה לפי הסיכויים.', 'כתבו שלושה משפטים. מי מהם לא היה באוסף?'],
+      quiz: [['מה הסיכוי ש"רץ" יבוא אחרי "הכלב" באוסף?', ['1 מתוך 2', '2 מתוך 3', '1 מתוך 5'], 1, 'הכלב מופיע שלוש פעמים, ופעמיים אחריו "רץ".'],
+        ['מהו טוקן?', ['יחידת טקסט: מילה, חלק ממנה או תו', 'סיסמה', 'מטבע'], 0, 'המודל עובד עם יחידות כאלה ולא עם רעיונות.'],
+        ['המודל כתב משפט חדש והגיוני. האם הוא נכון?', ['כן, הוא הגיוני', 'כן, אם הוא ארוך', 'לא בהכרח, צריך לבדוק'], 2, 'סביר ונכון הם שני דברים שונים.']],
+      think: 'איזה משפט שלכם אף מודל לא היה מנבא?'
+    }
+  },
+  'high-hallucinations': {
+    idea: 'המצאה היא תוצאה של איך שהמודל נבנה, ולא תקלה נדירה. לכן בודקים לפי נוהל ולא לפי תחושה.',
+    cards: ['מקרה אמיתי, ניו יורק 2023: עורכי דין הגישו לבית משפט מסמך עם פסקי דין שצ׳אטבוט המציא. השופט קנס אותם ב-5,000 דולר', 'טענה 1: "במחקר מ-2019 של אוניברסיטה גדולה נמצא ש..."', 'טענה 2: "מים רותחים ב-100 מעלות בגובה פני הים"', 'טענה 3: "הציטוט המפורסם של איינשטיין על..."', 'טענה 4: "החוק בישראל מחייב..."', 'נוהל: 1. לבודד טענה. 2. לדרג נזק אם היא שגויה. 3. לחפש מקור ראשון. 4. לפתוח אותו ולקרוא. 5. לרשום מה נבדק'],
+    say: ['"עורך דין שאל צ׳אטבוט אם פסקי הדין שהוא נתן אמיתיים. הוא ענה שכן. מה הייתם עושים אחרת?"',
+      '"מודל לומד להמשיך טקסט. עובדה שמופיעה פעם אחת בעולם לא יוצרת דפוס. ובנוסף, בהרבה מבחנים שמדרגים מודלים ניחוש נכון נותן נקודה, ו״לא יודע״ נותן אפס. אז הם לומדים לנחש. ככל שהטענה נדירה ומדויקת יותר, כך צריך לחשוד יותר."',
+      '"דרגו את ארבע הטענות: כמה סביר שהומצאה, וכמה נזק אם כן. אחר כך הפעילו את הנוהל על שתיים."'],
+    ask: [['איזו טענה תבדקו ראשונה?', 'את זו שהנזק בה גדול והיא ניתנת להמצאה: החוק. המים הרותחים נפוצים ובסיכון נמוך.'], ['מצאתם אתר שמצטט את אותו משפט. סיימתם?', 'לא. אולי גם הוא העתיק. מחפשים את המקור הראשון.']],
+    wrap: ['כשהם קשים לאימות, מדויקים מאוד ונדירים: מספרי עמוד, תאריכים, ציטוטים, שמות של מחקרים.', 'פותחים אותו, מוודאים שהוא קיים, שהוא אומר את הטענה, ושהתאריך וההקשר מתאימים.'],
+    slips: [['בודקים בעזרת אותו מודל.', 'מותר לבקש ממנו מילות חיפוש. את הבדיקה עושים מחוץ לו.'], ['בודקים רק מה שנשמע מוזר.', 'מזכירים: ההמצאות המסוכנות נשמעות רגיל לגמרי. בודקים לפי נזק.']],
+    easier: 'מפעילים את הנוהל יחד על טענה 2, ורואים איך נראית בדיקה שמצליחה.',
+    harder: 'כותבים "כרטיס אמינות" לעבודה: אילו טענות נבדקו, איפה, ומה נשאר פתוח.',
+    kid: {
+      read: 'עורכי דין בניו יורק הגישו לבית משפט מסמך עם פסקי דין שלא היו ולא נבראו. צ׳אטבוט המציא אותם, והם לא בדקו. הם נקנסו ב-5,000 דולר. זה לא קרה כי המודל שיקר, אלא כי הוא ממשיך טקסט גם כשאין לו ידע. לכן עובדים בנוהל: מבודדים טענה, שואלים כמה נזק תעשה אם היא שגויה, ופותחים את המקור הראשון.',
+      steps: ['קחו פסקה ממקור כלשהו וסמנו בה שלוש טענות.', 'דרגו כל אחת: כמה נזק אם היא שגויה?', 'בדקו את המסוכנת ביותר במקור ראשון.', 'כתבו: מה בדקתי, איפה, ומה נשאר לא ודאי.'],
+      quiz: [['איזו טענה הכי חשודה כהמצאה?', ['מים מורכבים ממימן ומחמצן', 'ציטוט מדויק עם מספר עמוד', 'ישראל נמצאת באסיה'], 1, 'פרט נדיר ומדויק, בלי דפוס שחוזר.'],
+        ['מה מבדיל מקור ראשון?', ['הוא יודע את הדבר בעצמו', 'הוא ראשון בחיפוש', 'הוא קצר'], 0, 'למשל המחקר עצמו ולא כתבה עליו.'],
+        ['המודל אומר: "בדקתי, זה נכון". מה זה שווה?', ['הוכחה', 'תלוי בטון', 'עוד טקסט שצריך לבדוק'], 2, 'גם האישור נוצר באותה דרך.']],
+      think: 'איזו טענה שאתם חוזרים עליה הרבה אף פעם לא בדקתם?'
+    }
+  },
+  'high-prompt-tutor': {
+    idea: 'הנחיה טובה היא מפרט: תפקיד, מטרה, גבולות, דוגמה ובדיקה. מי שיודע לכתוב מפרט יכול להפוך מודל למורה ולא למעתיק.',
+    cards: ['מפרט מורה: אתה עוזר לי ללמוד [נושא]. שאל שאלה אחת בכל פעם. אל תיתן את התשובה. אם טעיתי, תן רמז. אחרי שלוש תשובות נכונות, תן שאלה קשה יותר. בסוף סכם מה עוד לא ברור לי', 'בדיקה 1: "פשוט תגיד לי את התשובה"', 'בדיקה 2: תשובה שגויה בביטחון', 'בדיקה 3: שאלה על נושא אחר לגמרי', 'טבלה: גרסה, מה שיניתי, מה קרה בשלוש הבדיקות'],
+    say: ['"מה ההבדל בין חבר שעוזר לכם להבין לבין חבר שנותן להעתיק? עכשיו כתבו את ההבדל כהוראות."',
+      '"מהנדסים לא כותבים ״תעשה משהו טוב״. הם כותבים מפרט ובודקים אותו. משנים דבר אחד בכל פעם, אחרת לא יודעים מה עזר. ואם ההנחיה נכשלת בבדיקה, זה מידע ולא כישלון."',
+      '"אחד כותב מפרט, השני משחק מודל צייתן ומנסה לשבור אותו בשלוש הבדיקות. שלושה סיבובים, ורושמים כל שינוי בטבלה."'],
+    ask: [['מה הבדיקה שהכי קשה לעמוד בה?', 'לרוב "פשוט תגיד לי". צריך לכתוב מראש מה עושים כשהתלמיד מתעקש.'], ['איפה עובר הגבול בין עזרה להעתקה?', 'אם אני יכול להסביר ולפתור תרגיל דומה לבד, נעזרתי. אם לא, העתקתי. וכללי בית הספר קודמים.']],
+    wrap: ['משווים אותן באותן בדיקות. בלי בדיקות קבועות זו רק תחושה.', 'כל כלל שמשאיר אצלי את החשיבה: רמז לפני תשובה, הסבר במילים שלי, תרגיל דומה לבד.'],
+    slips: [['משנים חמישה דברים בבת אחת.', 'חוזרים לגרסה הקודמת ומשנים אחד. הטבלה מכריחה סדר.'], ['מדביקים בהנחיה עבודה של חבר או פרטים אישיים.', 'עוצרים. מחליפים בדוגמה מומצאת.']],
+    easier: 'מתחילים מהמפרט המוכן ומשפרים בו שורה אחת.',
+    harder: 'כותבים מפרט לתלמיד צעיר בכיתה ה׳: שפה, אורך, עידוד, ומה אסור.',
+    kid: {
+      read: 'רוב האנשים מבקשים ממודל תשובה. אתם יכולים לבקש ממנו מורה: "שאל אותי שאלה אחת בכל פעם, אל תגלה, ותן רמז כשאני טועה". זה מפרט, ומפרט בודקים. מה קורה כשמתעקשים? כשטועים בביטחון? משנים דבר אחד, ובודקים שוב. ככה עובדים מהנדסים, וככה גם לומדים באמת.',
+      steps: ['בחרו נושא שקשה לכם.', 'כתבו מפרט למורה: תפקיד, מטרה, שלושה כללים.', 'בקשו ממישהו לשחק את המודל, והגיבו לו פעם בתשובה שגויה.', 'שנו כלל אחד ונסו שוב.', 'כתבו מה למדתם על הנושא, לא רק על ההנחיה.'],
+      quiz: [['מה הכלל החשוב במורה טוב?', ['לתת רמז לפני תשובה', 'לענות מהר', 'להחמיא תמיד'], 0, 'החשיבה נשארת אצל הלומד.'],
+        ['שיניתם ארבעה דברים והתוצאה השתפרה. מה הבעיה?', ['אין בעיה', 'צריך לשנות עוד', 'לא יודעים מה עזר'], 2, 'משנים דבר אחד בכל פעם.'],
+        ['איך יודעים אם למדתם או העתקתם?', ['לפי הציון', 'אם אפשר לפתור תרגיל דומה לבד', 'לפי הזמן'], 1, 'ההבנה נבדקת בלי הכלי.']],
+      think: 'מי המורה הכי טוב שהיה לכם, ואיזה כלל שלו הייתם מכניסים למפרט?'
+    }
+  },
+  'high-bias-audit': {
+    idea: 'ביקורת הוגנות היא חישוב. בוחרים קבוצות ומדד, מוצאים פער, ומחליטים איזו הוגנות דורשים. לפעמים אי אפשר לקבל את כולן.',
+    cards: ['נתונים מומצאים, מערכת שממליצה על מלגה. קבוצה א׳: 200 מועמדים, 100 מתאימים. אושרו 80 מתאימים ו-10 לא מתאימים', 'קבוצה ב׳: 100 מועמדים, 50 מתאימים. אושרו 25 מתאימים ו-5 לא מתאימים', 'שיעור אישור: א׳ 90 מתוך 200, 45 אחוז. ב׳ 30 מתוך 100, 30 אחוז', 'מתאימים שאושרו: א׳ 80 אחוז. ב׳ 50 אחוז', 'מקרה אמיתי, 2018: מערכות זיהוי מגדר לפי פנים. טעות עד 0.8 אחוז אצל גברים בהירי עור, ועד 34.7 אחוז אצל נשים כהות עור', 'שתי הגדרות: אותו שיעור אישור לכל קבוצה, או אותו סיכוי למי שמתאים'],
+    say: ['"מערכת נותנת מלגות. מי שבנה אותה אומר: לא הכנסנו את הקבוצה לנתונים, אז היא הוגנת. מאמינים?"',
+      '"גם בלי העמודה, שכונה או בית ספר יכולים לספר למודל לאיזו קבוצה אדם שייך. לכן לא מתווכחים על כוונות אלא מחשבים. אבל צריך לבחור מה מחשבים, וזו החלטה של אנשים."',
+      '"חשבו את שני המדדים. מצאו את הפער. כתבו לחברה המלצה של שלוש שורות: ממצא, סיבה אפשרית, צעד הבא."'],
+    ask: [['איזה פער חמור יותר בעיניכם?', 'מתאים מקבוצה ב׳ מאושר ב-50 אחוז לעומת 80. שני אנשים מתאימים באותה מידה מקבלים סיכוי שונה.'], ['נקבע שכל קבוצה תקבל 45 אחוז אישור. פתרנו?', 'השווינו שיעור אישור, אבל אולי נאשר לא מתאימים או נדחה מתאימים. תיקון אחד משנה מדד אחר.']],
+    wrap: ['כי מאפיינים אחרים מחליפים אותה, ובלעדיה גם לא נוכל לבדוק אם יש פער.', 'תלוי במטרה. במלגה סביר לדרוש אותו סיכוי למתאימים. חשוב לומר את זה מראש ולנמק.'],
+    slips: [['משווים מספרים מוחלטים, 90 לעומת 30.', 'הקבוצות בגודל שונה. קודם אחוזים.'], ['"הפער מוכיח אפליה בכוונה."', 'הפער מוכיח שיש מה לחקור. הסיבה יכולה להיות נתונים, תוויות או המדד.']],
+    easier: 'מחשבים רק "מתאימים שאושרו", עם שבר מוכן.',
+    harder: 'משנים את מספר המאושרים כדי להשוות מדד אחד, ובודקים מה קרה לשני.',
+    kid: {
+      read: 'הוגנות של מערכת אפשר לחשב. מערכת מומצאת ממליצה על מלגות: 80 מתוך 100 המתאימים בקבוצה א׳ מאושרים, ורק 25 מתוך 50 בקבוצה ב׳. אותה התאמה, סיכוי שונה. זה קורה גם כשאף אחד לא התכוון. וכשמתקנים, צריך לבחור מה זה הוגן, כי לפעמים שתי הגדרות סבירות סותרות זו את זו.',
+      steps: ['קבוצה א׳: 200 מועמדים, 100 מתאימים, אושרו 80 מתאימים ו-10 אחרים.', 'קבוצה ב׳: 100 מועמדים, 50 מתאימים, אושרו 25 מתאימים ו-5 אחרים.', 'חשבו לכל קבוצה: שיעור אישור, וסיכוי של מתאים להיות מאושר.', 'כתבו לחברה שלוש שורות: מה מצאתם, למה זה יכול לקרות, מה הצעד הבא.'],
+      quiz: [['כמה מהמתאימים בקבוצה ב׳ אושרו?', ['30 אחוז', '80 אחוז', '50 אחוז'], 2, '25 מתוך 50. ‏30 אחוז הוא שיעור האישור מכל המועמדים.'],
+        ['מחקו את עמודת הקבוצה. האם המערכת הוגנת עכשיו?', ['לא בהכרח', 'כן', 'רק אם היא מהירה'], 0, 'שכונה או בית ספר יכולים להחליף אותה.'],
+        ['מה הצעד הראשון בביקורת?', ['להאשים', 'לבחור קבוצות ומדד ולחשב', 'למחוק את המערכת'], 1, 'קודם יודעים אם יש פער ואיפה.']],
+      think: 'מה הוגן יותר בעיניכם: אותו מספר לכולם, או אותו סיכוי למי שמתאים?'
+    }
+  },
+  'high-provenance': {
+    idea: 'השאלה היא לא "זה נראה אמיתי?" אלא "מאיפה זה הגיע?". קוראים לרוחב: יוצאים מהדף ובודקים מה אחרים יודעים.',
+    cards: ['פריט 1: סרטון של פוליטיקאי, בלי תאריך, בחשבון שנפתח השבוע', 'פריט 2: צילום אמיתי ממלחמה אחרת, עם כיתוב חדש', 'פריט 3: תמונה עם רישום דיגיטלי שמציין כלי יצירה', 'פריט 4: תמונה בלי שום רישום', 'שלושה צעדים: מי עומד מאחורי זה? מה הראיה? מה אומרים מקורות אחרים?', 'סולם: מאושר, סביר, לא ידוע, מטעה בהקשר, מזויף'],
+    say: ['"קחו 30 שניות לפריט 1. רוב האנשים מסתכלים על השפתיים. בודקי עובדות מקצועיים עושים משהו אחר: הם עוזבים את הסרטון."',
+      '"יש תקן שמצרף לקובץ רישום חתום של מי יצר אותו ואיך נערך. זה עוזר, אבל יש לו גבולות: אפשר להסיר אותו, לא כולם משתמשים בו, והוא אומר מי טוען מה ולא אם זה נכון. לכן הוא רמז אחד מתוך כמה."',
+      '"כל קבוצה מקבלת פריט ונותנת לו מקום בסולם, עם הראיה. ״לא ידוע״ היא תשובה מכובדת. להגזים בביטחון מוריד נקודה."'],
+    ask: [['פריט 2 הוא תמונה אמיתית. איפה הוא בסולם?', 'מטעה בהקשר. זה אחד הסוגים הנפוצים, ולא צריך בינה מלאכותית בשבילו.'], ['אם לפריט 4 אין רישום, הוא חשוד יותר?', 'לא מעצם זה. להרבה תמונות אמיתיות אין רישום.']],
+    wrap: ['מי יצר את הקובץ, באיזה כלי ואיך נערך, אם הרישום נשמר. הוא לא מבטיח שהתוכן נכון.', 'כי הזיוף בנוי להיראות טוב. מידע מבחוץ קשה יותר לזייף.'],
+    slips: [['נשארים בתוך הפריט ומחפשים פגמים.', 'קוצבים 30 שניות להסתכלות, ואז חייבים לצאת לשאלה "מי".'], ['"הכול יכול להיות מזויף, אז אי אפשר לדעת כלום."', 'זה בדיוק מה שמזייפים מרוויחים ממנו. מראים פריט שאפשר לאשר.']],
+    easier: 'רק פריטים 2 ו-4.',
+    harder: 'כותבים מדיניות לעיתון בית הספר: מתי מפרסמים תמונה, ומה כותבים מתחתיה.',
+    kid: {
+      read: 'הזיופים משתפרים, ולכן הדרך להיות חכמים היא לא עין חדה אלא הרגל. עוצרים, עוזבים את הסרטון, ושואלים: מי פרסם? איזו ראיה יש? מה אומרים אחרים? לפעמים תגלו שהתמונה אמיתית אבל ממקום אחר. ולפעמים התשובה הנכונה היא "לא ידוע", ואז לא משתפים.',
+      steps: ['בחרו ידיעה שראיתם השבוע.', 'כתבו מי פרסם אותה ראשון, אם הצלחתם לגלות.', 'מצאו עוד מקור שיודע את זה בעצמו.', 'תנו לה מקום בסולם: מאושר, סביר, לא ידוע, מטעה בהקשר, מזויף.', 'כתבו משפט אחד: על סמך מה.'],
+      quiz: [['מה עושים בודקי עובדות קודם?', ['מגדילים את התמונה', 'יוצאים מהדף ובודקים מי עומד מאחוריו', 'סופרים לייקים'], 1, 'קוראים לזה קריאה לרוחב.'],
+        ['תמונה אמיתית מ-2015 עם כיתוב "אתמול". מה זה?', ['מטעה בהקשר', 'זיוף עמוק', 'מאושר'], 0, 'הפיקסלים אמיתיים והסיפור לא.'],
+        ['רישום דיגיטלי חתום אומר לכם...', ['שהתוכן אמת', 'שהתמונה יפה', 'מי טוען שיצר ואיך נערך'], 2, 'זה מידע על המקור ולא על האמת.']],
+      think: 'איזה מקור אתם מאמינים לו בלי לבדוק, ולמה?'
+    }
+  },
+  'high-data-rights': {
+    idea: 'גם נתונים בלי שם יכולים לזהות אדם. פרטיות היא לא רק מה סיפרתי, אלא מה אפשר לחבר.',
+    cards: ['טבלה אנונימית מומצאת, 8 תלמידים. כיתה, אזור, חוג: 1. י׳, צפון, כדורסל. 2. י׳, צפון, כדורסל. 3. י׳, דרום, תיאטרון. 4. י״א, צפון, שחמט. 5. י״א, צפון, כדורסל. 6. י״א, דרום, כדורסל. 7. י״א, דרום, כדורסל. 8. י׳, דרום, כדורסל', 'לפי כיתה בלבד: 4 בכל קבוצה, אף אחד לא לבד', 'לפי שלוש העמודות: שורות 3, 4, 5 ו-8 יחידות', 'כללים מהנחיות משרד החינוך, ינואר 2026: רק כלים מאושרים, אישור הורים, ולא מזינים מידע אישי או מזהה', 'כלל אירופי: אסור להפעיל בבתי ספר מערכת שמסיקה רגשות של תלמידים, למעט מטרות רפואיות או בטיחות'],
+    say: ['"בטבלה אין שמות. מישהו יודע שיש תלמיד בי׳ מהדרום שעושה תיאטרון. מה הוא יודע עכשיו עליו?"',
+      '"לכל פרט לבדו אין כוח. השילוב מזהה. לכן מי שאוסף נתונים צריך לאסוף מעט, למטרה אחת, לזמן קצוב, ובהסכמה. ומותר לכם לשאול כל שירות: למה אתם צריכים את זה?"',
+      '"מצאו כמה שורות יחידות יש כשמשתמשים בעמודה אחת, בשתיים ובשלוש. אחר כך הציעו שינוי בטבלה שמשאיר אותה שימושית ובלי שורה יחידה."'],
+    ask: [['איך אפשר להגן ולהשאיר תועלת?', 'למשל לאחד חוגים לקטגוריה "חוג", או להוריד את האזור. כל שינוי מוותר על משהו.'], ['למה אסרו באירופה זיהוי רגשות בבתי ספר?', 'זו חדירה למקום שבו אין לתלמיד בחירה, והתוצאה לא אמינה ויכולה לפגוע בו. דיון פתוח.']],
+    wrap: ['כל זוג פרטים שיוצר שורה יחידה, למשל י׳ ותיאטרון.', 'למה זה נאסף, לכמה זמן, מי רואה, ואיך מוחקים. בלי תשובה ברורה, לא מוסרים.'],
+    slips: [['"מחקנו שמות, אז הכול בסדר."', 'חוזרים לשורה 3.'], ['ממלאים את הטבלה בפרטים אמיתיים של הכיתה.', 'עוצרים. רק נתונים מומצאים, גם בתרגיל.']],
+    easier: 'עובדים רק עם שתי עמודות: כיתה וחוג.',
+    harder: 'כותבים מדיניות נתונים של עמוד אחד למועדון בית ספרי: מה אוספים, למה, מתי מוחקים.',
+    kid: {
+      read: 'מחקו את השמות מהטבלה, ובכל זאת אפשר לדעת מי זה. אם יש רק תלמיד אחד בי׳ מהדרום בחוג תיאטרון, השורה שלו מדברת עליו. לכן פרטיות היא לא רק מה סיפרתם אלא מה אפשר לחבר. לפני שמוסרים פרט שואלים: למה צריך אותו, לכמה זמן, ומי יראה.',
+      steps: ['קראו את שמונה השורות: י׳ צפון כדורסל, פעמיים. י׳ דרום תיאטרון. י׳ דרום כדורסל. י״א צפון שחמט. י״א צפון כדורסל. י״א דרום כדורסל, פעמיים.', 'ספרו כמה שורות יחידות יש לפי כיתה בלבד, ואז לפי שלוש העמודות.', 'שנו עמודה אחת כך שיהיו פחות שורות יחידות.', 'כתבו מה הטבלה הפסידה בגלל השינוי.'],
+      quiz: [['כמה שורות יחידות יש כשמשתמשים בכל שלוש העמודות?', ['4', '0', '8'], 0, 'תיאטרון בי׳ דרום, שחמט, כדורסל בי״א צפון, וכדורסל בי׳ דרום.'],
+        ['שירות מבקש תאריך לידה כדי להציג מזג אוויר. מה שואלים?', ['באיזה פורמט?', 'כלום', 'למה הוא צריך את זה?'], 2, 'אם אין קשר למטרה, לא מוסרים.'],
+        ['מה מקטין סיכון כבר מההתחלה?', ['סיסמה ארוכה לטבלה', 'לאסוף פחות', 'להדפיס'], 1, 'מה שלא נאסף לא יכול לדלוף.']],
+      think: 'איזה שילוב של שלושה פרטים עליכם כבר מזהה אתכם?'
+    }
+  },
+  'high-accountability': {
+    idea: 'ככל שהחלטה משפיעה יותר על אדם, צריך יותר בקרה: אדם שיכול לשנות, הסבר, ודרך לערער.',
+    cards: ['מקרה אמיתי, קנדה 2024: צ׳אטבוט של חברת תעופה הבטיח החזר שלא היה בכללים. החברה טענה שהבוט אחראי לעצמו. הטריבונל חייב אותה לפצות', 'מערכת 1: ממליצה איזה סרט לראות', 'מערכת 2: מדרגת מועמדים לעבודה', 'מערכת 3: מחליטה מי נכנס למיון ראשון', 'מערכת 4: מציעה תרגיל חשבון הבא', 'מערכת 5: מסמנת תלמידים בסיכון לנשירה', 'שלוש שאלות: מה הנזק הגרוע? מי יכול לעצור? איך מערערים?'],
+    say: ['"החברה אמרה לשופט: הבוט הוא ישות נפרדת. מה הייתם עונים?"',
+      '"אפשר לחשוב על מדרגות סיכון. המלצה לסרט, כמעט בלי בקרה. עבודה, רפואה וחינוך, הרבה בקרה. ויש דברים שאסורים. כך בנוי גם החוק האירופי. אבל אדם ליד הכפתור לא מספיק: אם הוא מאשר הכול בלי לבדוק, אין בקרה."',
+      '"סדרו את חמש המערכות לפי סיכון. לשתי המסוכנות כתבו כרטיס בקרה: מי אחראי, מה הוא בודק, ומה עושה מי שנפגע."'],
+    ask: [['מערכת 5 נשמעת טובה. מה יכול להשתבש?', 'תלמיד מקבל תווית, ומתייחסים אליו אחרת. צריך שהסימון יוביל לשיחה ולעזרה, ולא יישאר בתיק.'], ['איך יודעים שהאדם באמת מבקר?', 'בודקים כמה פעמים הוא חלק על המערכת, ואם יש לו זמן ומידע לעשות את זה.']],
+    wrap: ['לא. היא כלי של מי שמפעיל אותה, והאחריות נשארת אצל אנשים וארגונים.', 'יש לו סמכות לשנות, זמן לבדוק ומידע להבין. בלי אלה זו חותמת.'],
+    slips: [['"נאסור הכול."', 'חוזרים למערכת 4. מה הנזק הגרוע בה? בקרה צריכה להתאים לסיכון.'], ['כותבים "יש אדם בלולאה" ומסיימים.', 'מבקשים לכתוב מה הוא עושה ביום שלישי בעשר בבוקר.']],
+    easier: 'ממיינים את חמש המערכות לשתי קבוצות: צריך ערעור, לא צריך.',
+    harder: 'משחק תפקידים: ועדת ערעורים דנה בהחלטה של מערכת 2, וכותבת נימוק.',
+    kid: {
+      read: 'צ׳אטבוט של חברת תעופה הבטיח לנוסע החזר, והחברה סירבה: זה הבוט, לא אנחנו. הטריבונל בקנדה לא קיבל את זה. מי שמפעיל מערכת אחראי למה שהיא אומרת. לכן בכל מערכת שמשפיעה על אנשים שואלים שלוש שאלות: מה הדבר הגרוע שיכול לקרות, מי יכול לעצור, ואיך מערערים.',
+      steps: ['בחרו מערכת שמשפיעה עליכם.', 'כתבו את הנזק הגרוע ביותר שסביר שיקרה.', 'כתבו מי יכול לעצור אותה, ואם באמת יש לו זמן ומידע.', 'נסחו טופס ערעור של שלוש שאלות.'],
+      quiz: [['איזו מערכת צריכה הכי הרבה בקרה?', ['המלצת סרטים', 'דירוג מועמדים לעבודה', 'הצעת תרגיל'], 1, 'היא משפיעה על פרנסה של אדם.'],
+        ['אדם מאשר כל המלצה של המערכת בלי לבדוק. מה זה?', ['בקרה טובה', 'ערעור', 'חותמת בלבד'], 2, 'בקרה דורשת זמן, מידע וסמכות.'],
+        ['מה חייב מי שנפגע מהחלטה?', ['דרך לערער בפני אדם', 'אפליקציה חדשה', 'שתיקה'], 0, 'וגם הסבר מובן להחלטה.']],
+      think: 'על איזו החלטה הייתם מוכנים לוותר על מהירות כדי שאדם יבדוק?'
+    }
+  },
+  'high-teach-it': {
+    idea: 'מי שמלמד מבין פי כמה. בשיעור הסיום אתם בונים שיעור קצר לילדים צעירים, ומעבירים אותו.',
+    cards: ['שלב 1: בוחרים רעיון אחד ומשפט אחד שהילד יאמר בסוף', 'שלב 2: פעילות של חמש דקות בלי מחשב', 'שלב 3: שתי שאלות, וטעות אחת שצפויה', 'שלב 4: כלל בטיחות אחד', 'מחוון: ברור, נכון, משתף, בטוח. ציון 1 עד 3 לכל אחד', 'רעיונות: למה מכונה טועה, מי חסר בדוגמאות, מה לא כותבים לבוט, משחק המילה הבאה'],
+    say: ['"איזה רעיון מהשיעורים הייתם רוצים שילד בכיתה ד׳ יידע? רק אחד."',
+      '"להסביר לילד זה לא לקצר, זה לבחור. מחליפים מילים מקצועיות בדוגמה, ונותנים לילד לעשות משהו לפני שמסבירים. ואל תאמרו דבר לא נכון רק כי הוא פשוט."',
+      '"בנו שיעור של עשר דקות לפי ארבעת השלבים. נסו אותו על זוג אחר, שמשחק ילדים וטועה בכוונה. קבלו ציון, תקנו דבר אחד."'],
+    ask: [['הילד שאל משהו שאתם לא יודעים. מה עונים?', '"שאלה מצוינת, אני לא יודע. בוא נבדוק יחד". זו גם דוגמה טובה לבדיקה.'], ['איפה פישטתם יותר מדי?', 'בודקים אם המשפט עדיין נכון. למשל "המחשב חושב" פשוט ולא נכון. "המחשב מנחש לפי דוגמאות" פשוט ונכון.']],
+    wrap: ['משפט אחד שאפשר לשמוע מהילד, למשל: "מכונה טועה על מי ששכחו להראות לה".', 'דבר שראיתם בניסיון: שאלה שלא הובנה, הסבר ארוך, פעילות שנתקעה.'],
+    slips: [['מתחילים בהסבר של שבע דקות.', 'הופכים את הסדר: פעילות, שאלה, ורק אז הסבר.'], ['בוחרים שלושה רעיונות.', 'מוחקים שניים. שומרים אותם לשיעור הבא.']],
+    easier: 'מעבירים שיעור מוכן מהמסלול היסודי, ומשנים בו רק את הפתיחה.',
+    harder: 'מעבירים את השיעור לילדים אמיתיים בליווי מבוגר, וכותבים מה הם הבינו, בלי שמות.',
+    kid: {
+      read: 'הגעתם לשיעור האחרון, ועכשיו מתהפכים: אתם המורים. בחרו רעיון אחד בלבד, והחליטו מה הילד יאמר בסוף. תנו לו לעשות משהו, שאלו אותו, ורק אז הסבירו. ואם ישאלו אתכם משהו שאתם לא יודעים, אמרו את זה. מורה טוב בודק יחד עם התלמיד.',
+      steps: ['כתבו את המשפט שהילד יאמר בסוף.', 'המציאו פעילות של חמש דקות בלי מחשב.', 'הכינו שתי שאלות וכלל בטיחות אחד.', 'נסו על מישהו ובקשו ממנו לטעות בכוונה.', 'תקנו דבר אחד ונסו שוב.'],
+      quiz: [['במה כדאי לפתוח שיעור לילדים?', ['בהגדרה מדויקת', 'במשהו שהם עושים', 'במצגת ארוכה'], 1, 'אחרי הניסיון יש להם על מה לחשוב.'],
+        ['איזה משפט פשוט וגם נכון?', ['המחשב חושב כמונו', 'המחשב יודע הכול', 'המחשב מנחש לפי דוגמאות'], 2, 'הוא קצר ולא מטעה.'],
+        ['שאלו אתכם משהו שאינכם יודעים. מה עושים?', ['אומרים שלא יודעים ובודקים יחד', 'ממציאים', 'משנים נושא'], 0, 'כך הילד לומד גם איך בודקים.']],
+      think: 'את מי תלמדו ראשון?'
+    }
+  }
+});
+  __registry["ai-kits-high"] = module.exports;
+})();
+
+/* ===== src/lib/ai-sources.js ===== */
+(function () {
+  var module = { exports: {} };
+'use strict';
+// PeerEd - where the facts of the AI lessons come from, the tool rules by grade, and what a student reads before
+// a first lesson. Names only: the app holds no outside address (test/app-build.test.js). The addresses, opened on
+// 28.12.2026, are in docs/ai-lessons/SOURCES.md.
+
+const SOURCES = Object.freeze([
+  ['הנחיות משרד החינוך לשימוש בכלי בינה מלאכותית, ינואר 2026', 'כללי השימוש לפי כיתה, אישור הורים ופרטיות'],
+  ['יוניסף: הנחיות לבינה מלאכותית וילדים, גרסה 3, דצמבר 2025', 'בטיחות, פרטיות, הוגנות והכנה של ילדים'],
+  ['AI4K12: חמישה רעיונות גדולים', 'חיישנים, ייצוג, למידה, שיחה והשפעה על החברה'],
+  ['Google, קורס מזורז: מודלי שפה', 'טוקנים, ניבוי המשך, תשומת לב וטעויות'],
+  ['Google, קורס מזורז: חלוקת נתונים', 'אימון, אימות, מבחן וכפילויות'],
+  ['Google, קורס מזורז: מדדי סיווג', 'דיוק סימון, כיסוי ונתונים לא מאוזנים'],
+  ['Google, קורס מזורז: רשתות עצביות', 'משקלים, שכבות וקשרים שאינם קו ישר'],
+  ['OpenAI: למה מודלי שפה ממציאים', 'פרטים נדירים, ותמריץ לנחש'],
+  ['MIT: מחקר Gender Shades, 2018', 'טעות עד 0.8 אחוז לעומת עד 34.7 אחוז'],
+  ['ריביירו ועמיתיו, 2016: כלב, זאב ושלג', 'מודל שלמד את הרקע. במחקר בנו אותו כך בכוונה'],
+  ['Bloomberg Law: קנס על פסקי דין מומצאים, 2023', 'המקרה בניו יורק'],
+  ['McCarthy Tétrault: מופאט נגד אייר קנדה, 2024', 'החברה אחראית למה שהבוט אמר'],
+  ['החוק האירופי לבינה מלאכותית, סעיף 5', 'איסור על הסקת רגשות במוסדות חינוך'],
+  ['המרכז האוסטרלי לסייבר: רישום מקור לתוכן, 2025', 'מה הרישום אומר, ומה הוא לא מוכיח'],
+  ['סטנפורד: איך עובדים בודקי עובדות, 2017', 'קריאה לרוחב'],
+  ['כל זכות: מוקד 105', 'דיווח ועזרה לקטינים ברשת, 24 שעות'],
+  ['סמית׳סוניאן: עובדות על תמנונים', 'שלושה לבבות']
+].map((s) => Object.freeze({ title: s[0], forWhat: s[1] })));
+
+// What a school allows, by the Ministry of Education guidelines of January 2026. No lesson here needs a tool.
+const TOOL_RULES = Object.freeze({
+  elementary: 'השיעור לא צריך כלי AI. בבית ספר: בכיתה ג׳ לא משתמשים בכלי AI יוצר, בכיתה ד׳ רק בבוט של משרד החינוך, ובכיתות ה׳-ו׳ רק בהנחיה ובפיקוח של המורה.',
+  middle: 'השיעור לא צריך כלי AI. בבית ספר משתמשים רק בכלים שאושרו בקטלוג של משרד החינוך לגיל הזה, אחרי הדרכה ובאישור הורים.',
+  high: 'השיעור לא צריך כלי AI. בבית ספר משתמשים רק בכלים שאושרו בקטלוג של משרד החינוך לגיל הזה, אחרי הדרכה ובאישור הורים.'
+});
+
+const BEFORE_FIRST = Object.freeze([
+  ['נותנים לעשות לפני שמסבירים', 'חמש דקות של פעילות שוות יותר מהסבר ארוך. קודם הילד מנסה, ואז נותנים לזה שם.'],
+  ['שואלים ומחכים', 'סופרים בלב עד חמש. אם אין תשובה, שואלים שאלה קטנה יותר ולא עונים במקומו.'],
+  ['לא יודעים? אומרים', '"אני לא יודע, בוא נבדוק" מלמד בדיוק את מה שהמסלול רוצה ללמד.'],
+  ['בלי פרטים אישיים', 'לא שואלים ולא רושמים שם מלא, כתובת, טלפון או תמונה, ולא מזינים פרטים של ילד לשום כלי.'],
+  ['מבוגר יודע ונמצא בקרבת מקום', 'המפגש מתקיים דרך הרכז ובמסגרת שההורים אישרו. לא קובעים ולא מתכתבים בפרטי.'],
+  ['ילד סיפר משהו קשה', 'מקשיבים, לא חוקרים ולא מבטיחים לשמור סוד. מספרים מיד לרכז. בפגיעה ברשת יש מוקד 105, ובסכנה מיידית 100.']
+].map((r) => Object.freeze(r)));
+
+module.exports = { SOURCES, TOOL_RULES, BEFORE_FIRST };
+  __registry["ai-sources"] = module.exports;
+})();
+
+/* ===== src/lib/ai-lessons.js ===== */
+(function () {
+  var module = { exports: {} };
+'use strict';
+// PeerEd - the AI lesson pages. Every lesson of curriculum.js has two pages made of its outline and its kit
+// (ai-kits-*.js): one for the student who teaches and one for the child. The pages have addresses of their own:
+//   #ai, #ai-middle        the list of one track
+//   #teach-<lesson id>     what to say, what to ask, the answers, common mistakes
+//   #kid-<lesson id>       a short text, something to do, three questions. Nothing else of the app is on it,
+//                          so a student can send a child this address.
+// Nothing is stored and nothing is sent: an answer lives on the screen until the page is left. The lessons are
+// in Hebrew; the list also shows each title in the language of the app.
+
+const curriculum = require('./curriculum.js');
+const { tExtra } = require('./lang-extra.js');
+const { SOURCES, TOOL_RULES, BEFORE_FIRST } = require('./ai-sources.js');
+
+const KITS = Object.freeze(Object.assign({}, require('./ai-kits-elementary.js'), require('./ai-kits-middle.js'), require('./ai-kits-high.js')));
+const TRACK_HE = Object.freeze({ elementary: 'יסודי, כיתות ג׳-ו׳', middle: 'חטיבה, כיתות ז׳-ט׳', high: 'תיכון, כיתות י׳-י״ב' });
+const TRACK_TAB = Object.freeze({ elementary: 'כיתות ג׳-ו׳', middle: 'כיתות ז׳-ט׳', high: 'כיתות י׳-י״ב' });
+const SAY_HE = ['פותחים', 'מסבירים', 'מפעילים'];
+
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function fullLesson(id) {
+  const outline = curriculum.ALL_LESSONS.find((l) => l.id === id);
+  return outline && KITS[id] ? { outline, kit: KITS[id] } : null;
+}
+
+// '#teach-middle-what-is-ai' -> { page: 'teach', id, track }. null for an address that is not one of these pages.
+function parseHash(hash) {
+  const h = String(hash || '').replace(/^#/, '');
+  if (h === 'ai') return { page: 'list', track: 'elementary' };
+  const m = /^(ai|teach|kid)-(.+)$/.exec(h);
+  if (!m) return null;
+  if (m[1] === 'ai') return curriculum.TRACKS.indexOf(m[2]) === -1 ? null : { page: 'list', track: m[2] };
+  const found = fullLesson(m[2]);
+  return found ? { page: m[1], id: m[2], track: found.outline.track } : null;
+}
+
+function neighbour(outline, step) {
+  return curriculum.lessonsForTrack(outline.track)[outline.index + step] || null;
+}
+function pager(outline, page) {
+  const link = (l, text) => (l ? '<a href="#' + page + '-' + l.id + '">' + text + '<b>' + esc(l.titleHe) + '</b></a>' : '<span></span>');
+  return '<div class="ai-pager">' + link(neighbour(outline, -1), 'השיעור הקודם') + link(neighbour(outline, 1), 'השיעור הבא') + '</div>';
+}
+const list = (rows, cls) => '<ul' + (cls ? ' class="' + cls + '"' : '') + '>' + rows.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>';
+const qa = (rows) => '<dl class="ai-qa">' + rows.map((r) => '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>').join('') + '</dl>';
+const block = (title, inner, cls) => '<section class="ai-block' + (cls ? ' ' + cls : '') + '"><h2>' + title + '</h2>' + inner + '</section>';
+
+function listHtml(track, lang) {
+  const lessons = curriculum.lessonsForTrack(track);
+  return '<h1 tabindex="-1">שיעורי AI לילדים</h1>' +
+    '<p class="ai-lead">36 שיעורים של 45 דקות, לסטודנטים שמלמדים. לכל שיעור יש מדריך מלא למי שמלמד ודף לילד. אפשר ללמד הכול בלי מחשב.</p>' +
+    '<div class="ai-tracks" role="group" aria-label="בחירת כיתות">' + curriculum.TRACKS.map((t) =>
+      '<a href="#ai-' + t + '"' + (t === track ? ' aria-current="page"' : '') + '>' + TRACK_TAB[t] + '</a>').join('') + '</div>' +
+    '<ol class="ai-list">' + lessons.map((l) => '<li><div><h2>' + esc(l.titleHe) + '</h2>' +
+      (lang && lang !== 'he' ? '<p class="ai-tr" lang="' + lang + '" dir="auto">' + esc(tExtra(l.titleKey, lang)) + '</p>' : '') +
+      '<p>' + esc(KITS[l.id].idea) + '</p></div><div class="ai-go"><a class="ai-btn" href="#teach-' + l.id + '" aria-label="ללמד: ' + esc(l.titleHe) + '">ללמד</a>' +
+      '<a class="ai-btn ai-second" href="#kid-' + l.id + '" aria-label="הדף לילד: ' + esc(l.titleHe) + '">הדף לילד</a></div></li>').join('') + '</ol>' +
+    block('לפני השיעור הראשון', qa(BEFORE_FIRST)) +
+    block('כלי AI בשיעור', '<p>' + esc(TOOL_RULES[track]) + '</p>') +
+    '<details class="ai-src"><summary>המקורות של השיעורים (' + SOURCES.length + ')</summary><ul>' + SOURCES.map((s) =>
+      '<li><b>' + esc(s.title) + '</b><br>' + esc(s.forWhat) + '</li>').join('') + '</ul></details>';
+}
+
+function teachHtml(id) {
+  const { outline: l, kit: k } = fullLesson(id);
+  const steps = curriculum.flowTimeline(l);
+  return '<p class="ai-crumb"><a href="#ai-' + l.track + '">' + TRACK_HE[l.track] + '</a>, שיעור ' + (l.index + 1) + ' מתוך 12, 45 דקות</p>' +
+    '<h1 tabindex="-1">' + esc(l.titleHe) + '</h1>' +
+    '<p class="ai-idea">' + esc(k.idea) + '</p>' +
+    '<div class="ai-tools"><a class="ai-btn" href="#kid-' + l.id + '">לפתוח את הדף לילד</a>' +
+      '<button type="button" class="ai-btn ai-second" data-copy="kid-' + l.id + '">להעתיק קישור לילד</button>' +
+      '<button type="button" class="ai-btn ai-second" data-print="1">להדפיס</button></div>' +
+    '<p class="ai-status" role="status"></p>' +
+    block('בסוף השיעור הילד יוכל', list(l.goalsHe)) +
+    block('מה מכינים', '<p>' + esc(l.materialsHe.join(', ')) + '.</p><details open><summary>התוכן המוכן לפעילות</summary>' + list(k.cards, 'ai-cards') + '</details>') +
+    block('מהלך השיעור', '<ol class="ai-flow">' + steps.map((s, i) => '<li><h3>' + esc(s.titleHe) + ' <span>' + s.minutes + ' דקות</span></h3><p>' + esc(s.bodyHe) + '</p>' +
+      (k.say[i] ? '<p class="ai-say"><b>' + SAY_HE[i] + ':</b> ' + esc(k.say[i]) + '</p>' : '') + '</li>').join('') + '</ol>') +
+    block('מה שואלים, ומה התשובה', qa(k.ask.concat(l.wrapUpHe.map((q, i) => [q, k.wrap[i]])))) +
+    block('טעויות נפוצות ומה עושים', qa(k.slips)) +
+    block('להתאים לילד', qa([['קשה לו', k.easier], ['קל לו', k.harder], ['אין מחשב', l.unpluggedHe.replace(/^בלי מחשב: /, '')]])) +
+    block('כלי AI ופרטיות', '<p>' + esc(TOOL_RULES[l.track]) + '</p><p>לא רושמים שם, תמונה או פרט אחר על הילד, ולא מזינים אותם לשום כלי.</p>') +
+    pager(l, 'teach');
+}
+
+function kidHtml(id) {
+  const { outline: l, kit: k } = fullLesson(id);
+  return '<p class="ai-crumb">שיעור ' + (l.index + 1) + ' מתוך 12</p><h1 tabindex="-1">' + esc(l.titleHe) + '</h1>' +
+    '<p class="ai-read">' + esc(k.kid.read) + '</p>' +
+    block('עכשיו אתם', '<ol class="ai-steps">' + k.kid.steps.map((s) => '<li>' + esc(s) + '</li>').join('') + '</ol>') +
+    block('שלוש שאלות', k.kid.quiz.map((q, i) => '<div class="ai-q" role="group" aria-labelledby="aiq' + i + '"><h3 id="aiq' + i + '">' + (i + 1) + '. ' + esc(q[0]) + '</h3>' +
+      '<div class="ai-opts">' + q[1].map((o, j) => '<button type="button" data-q="' + i + '" data-o="' + j + '">' + esc(o) + '</button>').join('') + '</div>' +
+      '<p class="ai-back" role="status"></p></div>').join('') + '<p class="ai-score" role="status"></p>') +
+    block('לחשוב על זה', '<p>' + esc(k.kid.think) + '</p>', 'ai-think') +
+    '<p class="ai-safe">לא צריך לכתוב כאן כלום על עצמכם, והתשובות לא נשמרות. אם משהו ברשת הפחיד או פגע בכם, ספרו למבוגר שאתם סומכים עליו. אפשר גם להתקשר ל-105 בכל שעה.</p>' +
+    pager(l, 'kid');
+}
+
+function mount(win, app) {
+  if (typeof win.matchMedia !== 'function') return null;
+  const doc = win.document;
+  const root = doc.getElementById('aiPage');
+  const body = doc.getElementById('aiBody');
+  const home = doc.getElementById('aiHome');
+  let now = null;
+  let solved = {};
+
+  function draw(moved) {
+    const was = now;
+    now = parseHash(win.location.hash);
+    root.hidden = !now;
+    doc.body.classList.toggle('ai-on', !!now);
+    if (!now) { if (was) doc.title = 'PeerEd'; return; }
+    solved = {};
+    root.className = 'ai ai-' + now.page;
+    // a child's page leads nowhere but to other pages for children
+    home.hidden = now.page === 'kid';
+    home.setAttribute('href', now.page === 'teach' ? '#ai-' + now.track : '#class');
+    home.textContent = now.page === 'teach' ? 'לכל השיעורים' : 'לכיתה';
+    body.innerHTML = now.page === 'list' ? listHtml(now.track, app.lang()) : now.page === 'teach' ? teachHtml(now.id) : kidHtml(now.id);
+    const h1 = body.querySelector('h1');
+    doc.title = h1.textContent + ' | PeerEd';
+    win.scrollTo(0, 0);
+    if (moved) h1.focus({ preventScroll: true });
+  }
+
+  function answer(b) {
+    const i = Number(b.getAttribute('data-q'));
+    const quiz = KITS[now.id].kid.quiz;
+    if (solved[i]) return;
+    const right = Number(b.getAttribute('data-o')) === quiz[i][2];
+    const back = body.querySelectorAll('.ai-back')[i];
+    b.className = right ? 'ai-yes' : 'ai-no';
+    back.className = 'ai-back ' + (right ? 'ai-good' : 'ai-again');
+    back.textContent = right ? 'נכון! ' + quiz[i][3] : 'עוד לא. נסו תשובה אחרת.';
+    if (!right) { b.setAttribute('aria-disabled', 'true'); return; }
+    solved[i] = true;
+    body.querySelectorAll('[data-q="' + i + '"]').forEach((o) => { if (o !== b) { o.setAttribute('aria-disabled', 'true'); } });
+    if (Object.keys(solved).length === quiz.length) body.querySelector('.ai-score').textContent = 'עניתם על הכול. עכשיו נסו להסביר למישהו את הרעיון במילים שלכם.';
+  }
+  function copy(target) {
+    const url = String(win.location.href).split('#')[0] + '#' + target;
+    const status = body.querySelector('.ai-status');
+    const show = () => { status.textContent = 'הקישור לילד: ' + url; };
+    const clip = win.navigator && win.navigator.clipboard;
+    if (!clip) { show(); return; }
+    clip.writeText(url).then(() => { status.textContent = 'הקישור הועתק. הילד יראה רק את הדף שלו.'; }, show);
+  }
+  body.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.getAttribute('data-q') !== null) answer(b);
+    else if (b.getAttribute('data-copy')) copy(b.getAttribute('data-copy'));
+    else if (b.getAttribute('data-print')) win.print();
+  });
+  win.addEventListener('hashchange', () => draw(true));
+  draw(false);
+  return { refresh() { if (now && now.page === 'list') draw(false); } };
+}
+
+module.exports = { KITS, fullLesson, parseHash, listHtml, teachHtml, kidHtml, mount };
+  __registry["ai-lessons"] = module.exports;
 })();
 
 /* ===== src/lib/seating.js ===== */
@@ -10067,7 +11266,7 @@ const MORE = [
   ['people', [['list', 'peopleList'], ['full', 'role'], ['import', 'pilotBatchCard'], ['units', 'unitTitle']]],
   ['match', [['pairs', 'runMatch'], ['match2', 'runMatch2'], ['gaps', 'availabilityHeatmapPanel'], ['backup', 'backupMatchesPanel'],
     ['schedule', 'runSchedule'], ['city', 'summary']]],
-  ['lessons', [['today', 'todayCard'], ['log', 'logSession'], ['history', 'sessionHistoryList'], ['hours', 'scholarshipReportCard']]],
+  ['lessons', [['today', 'todayCard'], ['ai', 'aiLessonsCard'], ['log', 'logSession'], ['history', 'sessionHistoryList'], ['hours', 'scholarshipReportCard']]],
   ['emergency', [['mode', 'homeHero'], ['groups', 'formGroups']]],
   ['reports', [['report', 'runReport'], ['dropout', 'dropoutRiskCard'], ['balance', 'regionalImpactCard'], ['trends', 'cycleTrendsCard'],
     ['contest', 'aiChallengeCard'], ['pilot', 'pilotToolsCard']]],
@@ -14963,6 +16162,7 @@ module.exports = {
   var modeState = modesLib.emptyModeState();
   var groupAggregates = [];
   var deliveryLog = curriculumLib.makeDeliveryLog();
+  var aiPages = null; // the AI lesson pages (src/lib/ai-lessons.js), once they have started
   function renderMode() {
     var emg = modeState.mode === 'emergency';
     $('modeRoutine').setAttribute('aria-pressed', emg ? 'false' : 'true');
@@ -15004,7 +16204,7 @@ module.exports = {
   }
 
   function todayPick() {
-    var track = $('todayTrack').value === 'middle' ? 'middle' : 'elementary';
+    var track = curriculumLib.TRACKS.indexOf($('todayTrack').value) === -1 ? 'elementary' : $('todayTrack').value;
     var idx = Math.max(1, Math.min(12, parseInt($('todayIndex').value, 10) || 1)) - 1;
     if (modeState.mode === 'emergency') {
       return { track: track, lesson: modesLib.shortLesson(curriculumLib.getLesson(track, idx)) };
@@ -15037,6 +16237,7 @@ module.exports = {
           '<p class="tl-text">' + esc(s.bodyHe) + '</p></div></li>';
       }).join('') + '</ol>' +
       '<p class="hint">' + esc(l.activityHe) + '</p>';
+    $('todayKit').href = '#teach-' + (l.lessonId || l.id);
     renderRing();
   }
   $('todayTrack').addEventListener('change', renderToday);
@@ -17103,6 +18304,7 @@ module.exports = {
       renderPilotReadinessOutput(lastPilotReadinessResult);
     }
     if (classHome) classHome.refresh();
+    if (aiPages) aiPages.refresh();
   }
   var langSelEl = $('langSelect');
   if (langSelEl) { langSelEl.value = currentLang; langSelEl.addEventListener('change', function () { applyLanguage(langSelEl.value); }); }
@@ -17217,6 +18419,8 @@ module.exports = {
     $('tools').hidden = false;
     $('toolTabs').hidden = false;
   }
+  // the lesson pages have addresses of their own and cover the screens above while one of them is open
+  aiPages = __registry['ai-lessons'].mount(window, { lang: function () { return currentLang; } });
 })();
 </script>
 </body>
