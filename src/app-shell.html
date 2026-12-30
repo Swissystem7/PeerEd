@@ -6375,6 +6375,9 @@ body.ai-on :is(#klass,#tools,#toolTabs){display:none}
     (el.closest('.card') || el).scrollIntoView();
     if (/^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(el.tagName)) el.focus({ preventScroll: true });
   }
+  // the lesson pages have addresses of their own and cover the other screens while one of them is open. They start
+  // before the class map, so that on the way back the map is on the screen again before it measures its width.
+  aiPages = __registry['ai-lessons'].mount(window, { lang: function () { return currentLang; } });
   // the two typefaces of src/fonts (SIL OFL 1.1), put here by the build so the app stays one file
   __registry['class-home'].loadFonts(window, /*CLASS_FONTS*/[]);
   classHome = __registry['class-home'].mount(window, {
@@ -6441,8 +6444,6 @@ body.ai-on :is(#klass,#tools,#toolTabs){display:none}
     $('tools').hidden = false;
     $('toolTabs').hidden = false;
   }
-  // the lesson pages have addresses of their own and cover the screens above while one of them is open
-  aiPages = __registry['ai-lessons'].mount(window, { lang: function () { return currentLang; } });
 })();
 </script>
 </body>

@@ -120,3 +120,18 @@ test('today\'s lesson leads to its own full page, in every track', () => {
   $('todayTrack').value = 'high'; $('todayIndex').value = '4'; $('todayTrack').fire('change');
   assert.equal($('todayKit').href || $('todayKit').getAttribute('href'), '#teach-high-neural-net');
 });
+
+test('back from a lesson page, the class map is measured only after it is on the screen again', () => {
+  const $ = openClass({ calm: true });
+  const floor = $('klFloor');
+  const wide = floor.clientWidth;
+  assert.ok(wide > 0);
+  let measuredHidden = null;
+  Object.defineProperty(floor, 'clientWidth', { configurable: true, get() { measuredHidden = $.doc.body.classList.contains('ai-on'); return measuredHidden ? 0 : wide; } });
+  for (const from of ['teach-middle-what-is-ai', 'kid-high-bias-audit', 'ai-elementary']) {
+    $.go(from);
+    measuredHidden = null;
+    $.go('class');
+    assert.equal(measuredHidden, false, from);
+  }
+});
