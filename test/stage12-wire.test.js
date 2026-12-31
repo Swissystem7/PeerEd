@@ -42,8 +42,10 @@ test('stage12: SW registration is guarded to same-origin http(s) and never fetch
   assert.ok(shell.includes("'service' + 'Worker' in navigator"), 'feature detect (split spelling, as in pwa.js)');
   assert.ok(!shell.includes('serviceWorker'), 'registration API spelled in parts, like the libs do');
   assert.ok(shell.includes("location.protocol === 'https:'"), 'https guard');
-  assert.ok(shell.includes('pwaLib.swSource()'), 'worker source from pwa lib');
-  assert.ok(shell.includes('pwaLib.manifestJson()'), 'manifest from pwa lib');
+  assert.ok(shell.includes("register('sw.js')"), 'the real sw.js file is registered (a Blob-URL worker is refused by browsers)');
+  assert.ok(shell.includes("swLink.href = 'manifest.webmanifest'"), 'the real manifest file is linked from the registration block');
+  assert.ok(!shell.includes('pwaLib.swSource()'), 'no Blob-URL worker source remains');
+  assert.ok(!shell.includes('pwaLib.manifestJson()'), 'no Blob-URL manifest remains');
   assert.ok(!shell.includes('fetch('), 'no fetch added');
   assert.ok(!shell.includes('XMLHttpRequest'), 'no XHR added');
   assert.ok(!shell.includes('src="http'), 'no external script');

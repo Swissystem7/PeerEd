@@ -6,6 +6,7 @@
 <meta name="description" content="PeerEd — שידוך סטודנטים לתלמידים לפי אזור, זמינות ומקצוע. בלי פרטים אישיים, בלי שרת.">
 <title>PeerEd</title>
 <link rel="icon" href="data:,">
+<meta name="theme-color" content="#0f1117">
 <style>
   :root { --bg:#fff7dc; --card:#fffdf6; --line:#7d6c45; --ink:#12372a; --muted:#475569;
           --key:#0F766E; --warm:#9A3412; --bad:#B91C1C; --ok:#0f6b4b; --hero:#164a37; --act:#c9184f; --emg:#9A3412; }
@@ -11774,17 +11775,20 @@ module.exports = {
       nextStepLib = __registry['next-step'], seatingLib = __registry.seating,
       pairChallenge = __registry['pair-challenge'];
   var $ = function (id) { return document.getElementById(id); };
-  // Offline PWA registration (stage 12): same-origin http(s) only. On file:// or without the API this
-  // is a silent no-op, so the single file keeps working opened from disk. A refused Blob-URL worker is
-  // caught and the app stays fully usable without a worker.
+  // Offline PWA registration: same-origin http(s) only. The manifest and the worker are REAL files
+  // next to this one (manifest.webmanifest, sw.js) — a Blob-URL worker is refused by browsers, so
+  // the stage-12 blob registration never installed anything. The link is created here instead of
+  // written as static markup: this file loads nothing from outside itself (the offline rule the
+  // tests enforce), and the manifest and worker are an enhancement layer that exists only when
+  // the app is served over http(s). On file:// this is a silent no-op.
   try {
     if (typeof navigator !== 'undefined' && 'service' + 'Worker' in navigator && typeof location !== 'undefined' &&
-        (location.protocol === 'https:' || location.protocol === 'http:') && pwaLib) {
+        (location.protocol === 'https:' || location.protocol === 'http:')) {
       var swLink = document.createElement('link');
       swLink.rel = 'manifest';
-      swLink.href = URL.createObjectURL(new Blob([pwaLib.manifestJson()], { type: 'application/json' }));
+      swLink.href = 'manifest.webmanifest';
       document.head.appendChild(swLink);
-      navigator['service' + 'Worker'].register(URL.createObjectURL(new Blob([pwaLib.swSource()], { type: 'text/javascript' }))).catch(function () {});
+      navigator['service' + 'Worker'].register('sw.js').catch(function () {});
     }
   } catch (e) { /* offline worker is optional; the single file works without it */ }
 
