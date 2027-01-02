@@ -11,7 +11,7 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 // dependency order: a module may only require one listed before it
-const ORDER = ['sentry', 'i18n', 'regions', 'retention', 'audit-report', 'cycle-manager', 'profile', 'match', 'match2', 'capacity', 'schedule', 'semester', 'attendance', 'reports', 'validator', 'curriculum', 'unit', 'approval', 'session', 'import-availability', 'wizard-link', 'pwa', 'backup', 'modes', 'pair-challenge', 'next-step', 'lang-he', 'lang-ar', 'lang-ru', 'lang-extra', 'seating', 'class-art', 'class-example', 'class-home', 'flow', 'guide-he', 'store', 'tabnav', 'contact'];
+const ORDER = ['sentry', 'i18n', 'regions', 'retention', 'audit-report', 'cycle-manager', 'profile', 'match', 'match2', 'capacity', 'schedule', 'semester', 'attendance', 'reports', 'validator', 'curriculum', 'unit', 'approval', 'session', 'import-availability', 'wizard-link', 'pwa', 'backup', 'modes', 'pair-challenge', 'next-step', 'lang-he', 'lang-ar', 'lang-ru', 'lang-extra', 'ai-kits-elementary', 'ai-kits-middle', 'ai-kits-high', 'ai-sources', 'ai-lessons', 'seating', 'class-art', 'class-example', 'class-home', 'flow', 'guide-he', 'store', 'tabnav', 'contact'];
 const MARKER = '/*MODULES*/';
 // The class map's stylesheet and typefaces are files of their own under src/ and go into the shell here.
 const CSS_MARKER = '/*CLASS_CSS*/';

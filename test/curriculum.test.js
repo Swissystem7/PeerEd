@@ -9,11 +9,12 @@ const {
 const { findPersonalData, findProfanity } = require('../src/lib/validator.js');
 const { tExtra, verifyExtraParity } = require('../src/lib/lang-extra.js');
 
-test('curriculum: two tracks, 12 lessons each, full 45-minute shape, clean text', () => {
-  assert.deepEqual(TRACKS, ['elementary', 'middle']);
+test('curriculum: three tracks, 12 lessons each, full 45-minute shape, clean text', () => {
+  assert.deepEqual(TRACKS, ['elementary', 'middle', 'high']);
   assert.deepEqual(TRACK_GRADES.elementary, [3, 4, 5, 6]);
   assert.deepEqual(TRACK_GRADES.middle, [7, 8, 9]);
-  assert.equal(ALL_LESSONS.length, 24);
+  assert.deepEqual(TRACK_GRADES.high, [10, 11, 12]);
+  assert.equal(ALL_LESSONS.length, 36);
   for (const track of TRACKS) {
     const list = lessonsForTrack(track);
     assert.equal(list.length, 12, track);
@@ -31,14 +32,14 @@ test('curriculum: two tracks, 12 lessons each, full 45-minute shape, clean text'
       assert.deepEqual(findProfanity(text), [], l.id);
     });
   }
-  assert.throws(() => lessonsForTrack('high'), /invalid track/);
+  assert.throws(() => lessonsForTrack('college'), /invalid track/);
   assert.throws(() => getLesson('elementary', 12), /invalid lesson index/);
   assert.throws(() => lessonById('nope'), /unknown lesson id/);
 });
 
-test('curriculum: required topics in both tracks; grade routing', () => {
+test('curriculum: required topics in the two younger tracks; grade routing', () => {
   const ids = (t) => lessonsForTrack(t).map((l) => l.id).join(' ');
-  for (const t of TRACKS) {
+  for (const t of ['elementary', 'middle']) {
     const s = ids(t);
     assert.match(s, /what-is-ai/); assert.match(s, /image-recognition/); assert.match(s, /data-bias/); assert.match(s, /mini-project/);
   }
@@ -46,7 +47,8 @@ test('curriculum: required topics in both tracks; grade routing', () => {
   assert.match(ids('middle'), /llm-chatbots/); assert.match(ids('middle'), /privacy-safety/);
   assert.equal(trackForGrade(3), 'elementary'); assert.equal(trackForGrade(6), 'elementary');
   assert.equal(trackForGrade(7), 'middle'); assert.equal(trackForGrade(9), 'middle');
-  assert.throws(() => trackForGrade(2), /invalid grade/);
+  assert.equal(trackForGrade(10), 'high'); assert.equal(trackForGrade(12), 'high');
+  assert.throws(() => trackForGrade(2), /invalid grade/); assert.throws(() => trackForGrade(13), /invalid grade/);
   assert.equal(tExtra('cur.today', 'he'), 'השיעור של היום');
   assert.equal(verifyExtraParity().ok, true);
 });
