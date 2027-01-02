@@ -8138,75 +8138,94 @@ function storedGate(id, what, check) {
 // Rebuild a queue from stored JSON (localStorage, a file). Every unit goes through makeUnit again and
 // every reason through the text gate, so a record edited on disk cannot bring personal data or a
 // forged status into the app. Anything that does not fit is an error, not a silent drop.
-function loadQueue(data) {
+function assertStoredQueueShape(data) {
   if (data === null || typeof data !== 'object' || Array.isArray(data)
     || data.entries === null || typeof data.entries !== 'object' || Array.isArray(data.entries)) {
     throw new Error('invalid stored queue');
   }
-  // a key next to the entries (a coordinator name, a school) is refused like one inside an entry
-  const queueKeys = Object.keys(data);
-  for (let k = 0; k < queueKeys.length; k += 1) {
-    if (QUEUE_FIELDS.indexOf(queueKeys[k]) === -1) throw new Error(PERSONAL_DATA_ERROR);
+}
+
+// One gate for both levels of the stored queue: a key the flow never writes is refused with the
+// personal-data message, at the top level and inside an entry alike.
+function assertKnownKeys(obj, fields) {
+  const keys = Object.keys(obj);
+  for (let k = 0; k < keys.length; k += 1) {
+    if (fields.indexOf(keys[k]) === -1) throw new Error(PERSONAL_DATA_ERROR);
   }
+}
+
+function storedEntryDecidedBy(entry, raw, id) {
+  if (raw.status !== 'pending') {
+    // the flow records only that the role decided; a name written there on disk (or the role
+    // missing) is a record it never wrote, refused like any other, not quietly repaired to the role
+    if (raw.decidedBy !== APPROVER_ROLE) {
+      throw new Error('invalid stored entry: decidedBy is not the approver role: ' + id);
+    }
+    entry.decidedBy = APPROVER_ROLE;
+  } else if (raw.decidedBy !== undefined) {
+    // nobody has decided a pending unit; a decider on one is a record the flow never writes, refused
+    // like a reason on it, so a forged half-decision does not load as an ordinary pending unit
+    throw new Error('invalid stored entry: decidedBy on a unit that is still pending: ' + id);
+  }
+}
+
+function storedEntryReason(entry, raw, id) {
+  if (raw.status === 'rejected') {
+    if (typeof raw.reason !== 'string') {
+      throw new Error('invalid stored entry: rejected without a reason: ' + id);
+    }
+    // the same rule as the unit: reject() wrote the text the gate returns, so a stored reason is that
+    // text exactly, and one the gate would change (padding, doubled spaces) is a record the flow never
+    // wrote - refused, not quietly cleaned on the way in
+    const reason = storedGate(id, 'reason', () => assertCleanText(raw.reason, { maxLength: REASON_MAX_LENGTH }));
+    if (reason !== raw.reason) {
+      throw new Error('invalid stored entry: bad reason for ' + id + ': not the text reject() wrote');
+    }
+    entry.reason = reason;
+  } else if (raw.reason !== undefined) {
+    // a reason belongs to a rejection only; one on a pending or approved unit is not a record the
+    // flow could have written, so it is refused rather than dropped
+    throw new Error('invalid stored entry: reason on a unit that was not rejected: ' + id);
+  }
+}
+
+// One stored entry, revalidated field by field exactly as the flow wrote it, or refused.
+function loadStoredEntry(id, raw) {
+  if (raw === null || typeof raw !== 'object') throw new Error('invalid stored entry: ' + id);
+  assertKnownKeys(raw, ENTRY_FIELDS);
+  const unit = storedGate(id, 'unit', () => assertUnit(raw.unit));
+  if (unit.id !== id) throw new Error('invalid stored entry: id mismatch for ' + id);
+  if (STATUSES.indexOf(raw.status) === -1) throw new Error('invalid stored entry: bad status for ' + id);
+  if (!Number.isInteger(raw.revision) || raw.revision < 1 || !Number.isInteger(raw.seq) || raw.seq < 1
+    || raw.seq > MAX_SEQ) {
+    throw new Error('invalid stored entry: bad revision or seq for ' + id);
+  }
+  const entry = { unit: unit, status: raw.status, revision: raw.revision, seq: raw.seq };
+  storedEntryDecidedBy(entry, raw, id);
+  storedEntryReason(entry, raw, id);
+  return Object.freeze(entry);
+}
+
+function loadQueue(data) {
+  assertStoredQueueShape(data);
+  // a key next to the entries (a coordinator name, a school) is refused like one inside an entry
+  assertKnownKeys(data, QUEUE_FIELDS);
   const ids = Object.keys(data.entries);
   const entries = {};
   const seen = new Set();
   let maxSeq = 0;
   for (let i = 0; i < ids.length; i += 1) {
-    const raw = data.entries[ids[i]];
-    if (raw === null || typeof raw !== 'object') throw new Error('invalid stored entry: ' + ids[i]);
-    const rawKeys = Object.keys(raw);
-    for (let k = 0; k < rawKeys.length; k += 1) {
-      if (ENTRY_FIELDS.indexOf(rawKeys[k]) === -1) throw new Error(PERSONAL_DATA_ERROR);
-    }
-    const unit = storedGate(ids[i], 'unit', () => assertUnit(raw.unit));
-    if (unit.id !== ids[i]) throw new Error('invalid stored entry: id mismatch for ' + ids[i]);
-    if (STATUSES.indexOf(raw.status) === -1) throw new Error('invalid stored entry: bad status for ' + ids[i]);
-    if (!Number.isInteger(raw.revision) || raw.revision < 1 || !Number.isInteger(raw.seq) || raw.seq < 1
-      || raw.seq > MAX_SEQ) {
-      throw new Error('invalid stored entry: bad revision or seq for ' + ids[i]);
-    }
-    const entry = { unit: unit, status: raw.status, revision: raw.revision, seq: raw.seq };
-    if (raw.status !== 'pending') {
-      // the flow records only that the role decided; a name written there on disk (or the role
-      // missing) is a record it never wrote, refused like any other, not quietly repaired to the role
-      if (raw.decidedBy !== APPROVER_ROLE) {
-        throw new Error('invalid stored entry: decidedBy is not the approver role: ' + ids[i]);
-      }
-      entry.decidedBy = APPROVER_ROLE;
-    } else if (raw.decidedBy !== undefined) {
-      // nobody has decided a pending unit; a decider on one is a record the flow never writes, refused
-      // like a reason on it, so a forged half-decision does not load as an ordinary pending unit
-      throw new Error('invalid stored entry: decidedBy on a unit that is still pending: ' + ids[i]);
-    }
-    if (raw.status === 'rejected') {
-      if (typeof raw.reason !== 'string') {
-        throw new Error('invalid stored entry: rejected without a reason: ' + ids[i]);
-      }
-      // the same rule as the unit: reject() wrote the text the gate returns, so a stored reason is that
-      // text exactly, and one the gate would change (padding, doubled spaces) is a record the flow never
-      // wrote - refused, not quietly cleaned on the way in
-      const reason = storedGate(ids[i], 'reason', () => assertCleanText(raw.reason, { maxLength: REASON_MAX_LENGTH }));
-      if (reason !== raw.reason) {
-        throw new Error('invalid stored entry: bad reason for ' + ids[i] + ': not the text reject() wrote');
-      }
-      entry.reason = reason;
-    } else if (raw.reason !== undefined) {
-      // a reason belongs to a rejection only; one on a pending or approved unit is not a record the
-      // flow could have written, so it is refused rather than dropped
-      throw new Error('invalid stored entry: reason on a unit that was not rejected: ' + ids[i]);
-    }
+    const entry = loadStoredEntry(ids[i], data.entries[ids[i]]);
     // the counter is the order every device shows the queue in, so two entries cannot share a number
-    if (seen.has(raw.seq)) throw new Error('invalid stored entry: seq already used: ' + ids[i]);
-    seen.add(raw.seq);
-    entries[unit.id] = Object.freeze(entry);
-    if (raw.seq > maxSeq) maxSeq = raw.seq;
+    if (seen.has(entry.seq)) throw new Error('invalid stored entry: seq already used: ' + ids[i]);
+    seen.add(entry.seq);
+    entries[entry.unit.id] = entry;
+    if (entry.seq > maxSeq) maxSeq = entry.seq;
   }
   const nextSeq = Number.isInteger(data.nextSeq) && data.nextSeq > maxSeq && data.nextSeq <= MAX_SEQ + 1
     ? data.nextSeq : maxSeq + 1;
   return Object.freeze({ nextSeq: nextSeq, entries: Object.freeze(entries) });
 }
-
 module.exports = {
   APPROVER_ROLE,
   REASON_MAX_LENGTH,
